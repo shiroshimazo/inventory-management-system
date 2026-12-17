@@ -30,10 +30,7 @@ export default function LowStockAlerts({ products }: { products: InventoryProduc
                     {product.quantity} on hand · Reorder level {product.reorderLevel}
                   </p>
                 </div>
-                <Badge
-                  variant='outline'
-                  className={`borderline-chip ${product.quantity === 0 ? 'text-destructive' : 'text-foreground'}`}
-                >
+                <Badge variant={product.quantity === 0 ? 'destructive' : 'warning'}>
                   {product.quantity === 0 ? 'Out of stock' : 'Low stock'}
                 </Badge>
               </li>

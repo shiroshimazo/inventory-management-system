@@ -83,14 +83,7 @@ export default function CategoriesTable() {
         enableSorting: false,
         enableGlobalFilter: false,
         cell: ({ row }) => (
-          <Badge
-            variant='secondary'
-            className={
-              row.original.status === 'Active'
-                ? 'rounded-[12px] border-(--up-border) bg-(--up-bg) text-(--up-text)'
-                : 'bg-muted text-muted-foreground rounded-[12px]'
-            }
-          >
+          <Badge variant={row.original.status === 'Active' ? 'success' : 'secondary'}>
             {row.original.status}
           </Badge>
         )

@@ -7,7 +7,6 @@
 }
 
 .purchase-orders [data-slot='button'],
-.purchase-orders [data-slot='badge'],
 .purchase-orders [data-slot='input'],
 .purchase-orders [data-slot='select-trigger'],
 .purchase-orders[data-slot='dialog-content'],
@@ -18,9 +17,6 @@
 
 .purchase-orders [data-slot='button'] {
   border-radius: var(--radius-button);
-}
-.purchase-orders [data-slot='badge'] {
-  border-radius: var(--radius-chip);
 }
 .purchase-orders[data-slot='dialog-content'],
 .purchase-orders[data-slot='select-content'] {

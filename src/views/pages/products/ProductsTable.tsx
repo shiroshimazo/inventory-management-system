@@ -41,13 +41,8 @@ import {
 } from '@/components/ui/dialog'
 import AddProductDialog from './AddProductDialog'
 import ProductsSummary from './ProductsSummary'
-const statusVariants = { 'Out of stock': 'destructive', 'Low stock': 'secondary', 'In stock': 'outline' } as const
 
-const statusClasses = {
-  'In stock': 'bg-[#142c1a] text-[#2ab34c]',
-  'Low stock': 'bg-[#33250e] text-[#ff9f0a]',
-  'Out of stock': 'bg-[#331716] text-[#ff453a]'
-}
+const statusVariants = { 'Out of stock': 'destructive', 'Low stock': 'warning', 'In stock': 'success' } as const
 
 type ProductDialogState = { mode: 'add' } | { mode: 'edit'; product: FruitProduct }
 
@@ -112,11 +107,7 @@ export default function ProductsTable() {
         enableGlobalFilter: false,
         cell: ({ row }) => {
           const status = getStockStatus(row.original)
-          return (
-            <Badge variant={statusVariants[status]} className={`rounded-[12px] ${statusClasses[status]}`}>
-              {status}
-            </Badge>
-          )
+          return <Badge variant={statusVariants[status]}>{status}</Badge>
         }
       },
       {

@@ -74,6 +74,7 @@
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 12px;
+  --radius-chip: 6px;
   --sidebar: #eeeeee;
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -136,10 +137,8 @@
 
   --up-text: #166534;
   --up-bg: #e8f5ec;
-  --up-border: #bfe3cb;
   --down-text: #b91c1c;
   --down-bg: #fcebeb;
-  --down-border: #f2c4c4;
 
   --focus-border: #111111;
   --error-border: #b91c1c;
@@ -147,7 +146,6 @@
   --radius-card: var(--radius);
   --radius-input: var(--radius);
   --radius-button: var(--radius);
-  --radius-chip: var(--radius);
 
   /* Map borderline tokens onto the shadcn utilities used by dashboard components. */
   --foreground: var(--text-primary);
@@ -180,10 +178,8 @@
 
   --up-text: #4ade80;
   --up-bg: #12261a;
-  --up-border: #1f4a30;
   --down-text: #f87171;
   --down-bg: #2a1414;
-  --down-border: #5a2323;
 
   --focus-border: #8a8a8a;
   --error-border: #f87171;
@@ -194,12 +190,6 @@
   border-radius: var(--radius-card);
   background-image: linear-gradient(to bottom, var(--surface), var(--surface-gradient-end));
   box-shadow: inset 0 0 0 1px var(--border-inner);
-}
-
-.borderline-chip {
-  border: 1px solid var(--border-inner);
-  border-radius: var(--radius-chip);
-  background-color: var(--surface);
 }
 
 .input-default {

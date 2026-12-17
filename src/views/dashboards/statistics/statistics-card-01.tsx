@@ -2,7 +2,6 @@ import { AreaSparkline, LineSparkline, type SparklineBaseProps } from '@/compone
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
-import { cn } from '@/lib/utils'
 import type { Statistic, StatisticsPoint } from './StatisticsData'
 
 type StatisticsCardProps = {
@@ -11,10 +10,10 @@ type StatisticsCardProps = {
 }
 
 const trendStyles = {
-  up: { color: 'var(--up-text)', badge: 'border-(--up-border) bg-(--up-bg) text-(--up-text)' },
-  down: { color: 'var(--down-text)', badge: 'border-(--down-border) bg-(--down-bg) text-(--down-text)' },
-  flat: { color: 'var(--text-muted)', badge: 'text-muted-foreground' }
-}
+  up: { color: 'var(--up-text)', badge: 'success' },
+  down: { color: 'var(--down-text)', badge: 'destructive' },
+  flat: { color: 'var(--text-muted)', badge: 'secondary' }
+} as const
 
 const sparklineComponents = { area: AreaSparkline, line: LineSparkline }
 const sparklineHeight = 36
@@ -49,7 +48,7 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
         <div className='flex flex-wrap items-baseline gap-x-2 gap-y-1'>
           <span className='text-2xl font-semibold tabular-nums'>{formatValue(selectedValue)}</span>
           {data.length > 0 && (
-            <Badge variant='outline' className={cn('tabular-nums', trend.badge)}>
+            <Badge variant={trend.badge} className='tabular-nums'>
               <span className='sr-only'>Mock change </span>
               {deltaSign}
               {formatValue(Math.abs(delta))}
