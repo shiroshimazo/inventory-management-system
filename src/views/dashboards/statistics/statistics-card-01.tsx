@@ -15,7 +15,7 @@ const trendStyles = {
   flat: { color: 'var(--text-muted)', badge: 'secondary' }
 } as const
 
-const sparklineHeight = 36
+const sparklineHeight = 60
 const snappyHoverSpring = { stiffness: 600, damping: 45 }
 const countFormatter = new Intl.NumberFormat()
 const formatCount = (value: number) => countFormatter.format(value)
@@ -49,10 +49,10 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
           </Badge>
         )}
       </CardHeader>
-      <CardContent className='mt-auto flex min-w-0 flex-col gap-2'>
+      <CardContent className='mt-auto flex min-w-0 flex-wrap items-end gap-2'>
         <span className='text-2xl font-semibold tabular-nums'>{formatValue(selectedValue)}</span>
         {data.length > 0 && (
-          <div className='relative rounded-sm focus-within:outline focus-within:outline-(--focus-border)'>
+          <div className='relative ml-auto w-1/2 min-w-0 rounded-sm focus-within:outline focus-within:outline-(--focus-border)'>
             <AreaSparkline
               data={data}
               dataKey='value'
