@@ -35,26 +35,26 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
   }
 
   return (
-    <Card size='sm' className='borderline borderline-surface min-w-0 gap-2 pb-6'>
+    <Card size='sm' className='borderline borderline-surface min-h-[187px] min-w-0 gap-2 pb-1'>
       <CardHeader className='border-b border-(--divider)'>
         <h2 className='flex items-center gap-2 font-medium wrap-anywhere'>
           <HugeiconsIcon icon={icon} className='size-4 shrink-0' aria-hidden='true' />
           {label}
         </h2>
       </CardHeader>
-      <CardContent className='@container flex min-w-0 flex-col gap-2'>
-        <div className='flex min-h-8 flex-wrap items-center gap-x-[5px] tabular-nums'>
-          <span className='text-2xl font-semibold @max-[220px]:text-lg @max-[160px]:text-base'>
-            {formatValue(selectedValue)}
-          </span>
+      <CardContent className='@container flex min-w-0 flex-col gap-1'>
+        <div className='flex flex-col gap-1 tabular-nums'>
+          <span className='text-3xl leading-8 font-semibold tracking-tight'>{formatValue(selectedValue)}</span>
           {data.length > 0 && (
-            <div className='flex min-w-min flex-1 flex-wrap items-center gap-x-[5px]'>
-              <Badge variant={trend.badge}>
+            <div className='flex flex-wrap items-center gap-x-[5px]'>
+              <Badge variant={trend.badge} className='@max-[160px]:px-1'>
                 <span className='sr-only'>Mock change </span>
                 {deltaSign}
                 {formatValue(Math.abs(delta))}
               </Badge>
-              <span className='text-muted-foreground text-xs leading-3 whitespace-nowrap'>vs last day</span>
+              <span className='text-muted-foreground text-xs leading-3 whitespace-nowrap @max-[160px]:tracking-tight'>
+                vs last day
+              </span>
             </div>
           )}
         </div>
