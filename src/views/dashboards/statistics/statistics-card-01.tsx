@@ -36,23 +36,21 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
 
   return (
     <Card size='sm' className='borderline borderline-surface min-w-0'>
-      <CardHeader className='border-b border-(--divider)'>
-        <h2 className='flex items-center gap-2 font-medium'>
+      <CardHeader className='flex justify-between gap-2 border-b border-(--divider)'>
+        <h2 className='flex items-center gap-2 font-medium wrap-anywhere'>
           <HugeiconsIcon icon={icon} className='size-4 shrink-0' aria-hidden='true' />
           {label}
         </h2>
+        {data.length > 0 && (
+          <Badge variant={trend.badge} className='tabular-nums'>
+            <span className='sr-only'>Mock change </span>
+            {deltaSign}
+            {formatValue(Math.abs(delta))}
+          </Badge>
+        )}
       </CardHeader>
       <CardContent className='mt-auto flex min-w-0 flex-col gap-2'>
-        <div className='flex flex-wrap items-baseline gap-x-2 gap-y-1'>
-          <span className='text-2xl font-semibold tabular-nums'>{formatValue(selectedValue)}</span>
-          {data.length > 0 && (
-            <Badge variant={trend.badge} className='tabular-nums'>
-              <span className='sr-only'>Mock change </span>
-              {deltaSign}
-              {formatValue(Math.abs(delta))}
-            </Badge>
-          )}
-        </div>
+        <span className='text-2xl font-semibold tabular-nums'>{formatValue(selectedValue)}</span>
         {data.length > 0 && (
           <div className='relative rounded-sm focus-within:outline focus-within:outline-(--focus-border)'>
             <AreaSparkline
