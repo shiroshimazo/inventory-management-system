@@ -1,19 +1,9 @@
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts'
+import { Area, AreaChart } from '@/components/charts/area-chart'
+import { Grid } from '@/components/charts/grid'
+import { ChartTooltip } from '@/components/charts/tooltip/chart-tooltip'
+import { XAxis } from '@/components/charts/x-axis'
 import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card'
-import {
-  type ChartConfig,
-  ChartContainer,
-  ChartLegend,
-  ChartLegendContent,
-  ChartTooltip,
-  ChartTooltipContent
-} from '@/components/ui/chart'
 import { getStockMovementData, type StockMovement } from '@/views/dashboards/InventoryMockData'
-
-const chartConfig = {
-  stockIn: { label: 'Stock-in', color: 'var(--primary)' },
-  stockOut: { label: 'Stock-out', color: 'var(--muted-foreground)' }
-} satisfies ChartConfig
 
 const dateFormatter = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
 const formatDate = (date: string) => dateFormatter.format(new Date(`${date}T00:00:00Z`))
@@ -35,28 +25,31 @@ export default function StockMovementChart({ movements, dates }: { movements: St
           </p>
         ) : (
           <>
-            <ChartContainer
-              config={chartConfig}
-              className='[&_.recharts-surface:focus-visible]:outline-primary aspect-auto min-h-72 w-full flex-1 [&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:-outline-offset-2 [&_.recharts-surface:focus-visible]:outline-solid'
-              aria-label='Daily stock-in and stock-out units'
+            <AreaChart
+              className='min-h-72 flex-1'
+              animationDuration={200}
+              data={chartData.map(day => ({
+                date: new Date(`${day.date}T00:00:00`),
+                'Stock-in': day.stockIn,
+                'Stock-out': day.stockOut
+              }))}
             >
-              <BarChart accessibilityLayer aria-label='Daily stock-in and stock-out units' data={chartData} barGap={4}>
-                <CartesianGrid vertical={false} />
-                <XAxis dataKey='date' tickFormatter={formatDate} tickLine={false} axisLine={false} minTickGap={16} />
-                <YAxis allowDecimals={false} tickLine={false} axisLine={false} width={32} />
-                <ChartTooltip
-                  content={
-                    <ChartTooltipContent
-                      className='borderline-surface'
-                      labelFormatter={label => formatDate(String(label))}
-                    />
-                  }
-                />
-                <ChartLegend content={<ChartLegendContent />} />
-                <Bar dataKey='stockIn' fill='var(--color-stockIn)' radius={[4, 4, 0, 0]} isAnimationActive={false} />
-                <Bar dataKey='stockOut' fill='var(--color-stockOut)' radius={[4, 4, 0, 0]} isAnimationActive={false} />
-              </BarChart>
-            </ChartContainer>
+              <Grid horizontal />
+              <Area dataKey='Stock-in' fill='var(--chart-line-primary)' fillOpacity={0.3} fadeEdges />
+              <Area dataKey='Stock-out' fill='var(--chart-line-secondary)' fillOpacity={0.3} fadeEdges />
+              <XAxis />
+              <ChartTooltip />
+            </AreaChart>
+            <div className='flex justify-center gap-4 text-xs'>
+              <span className='flex items-center gap-2'>
+                <span className='bg-chart-line-primary size-2 rounded-full' />
+                Stock-in
+              </span>
+              <span className='flex items-center gap-2'>
+                <span className='bg-chart-line-secondary size-2' />
+                Stock-out
+              </span>
+            </div>
             <div className='sr-only'>
               <table>
                 <caption>Daily stock movement in units</caption>
