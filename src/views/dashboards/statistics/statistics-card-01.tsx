@@ -35,8 +35,8 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
   }
 
   return (
-    <Card size='sm' className='borderline borderline-surface min-h-[187px] min-w-0 gap-2 pb-1'>
-      <CardHeader className='border-b border-(--divider)'>
+    <Card size='sm' className='borderline borderline-surface min-w-0 gap-2 pb-2'>
+      <CardHeader className='grow border-b border-(--divider)'>
         <h2 className='flex items-center gap-2 font-medium wrap-anywhere'>
           <HugeiconsIcon icon={icon} className='size-4 shrink-0' aria-hidden='true' />
           {label}
