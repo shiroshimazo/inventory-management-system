@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Alert02Icon, ClipboardIcon, PackageIcon, PackageRemoveIcon } from '@hugeicons/core-free-icons'
+import { Alert02Icon, ClipboardIcon, Money01Icon, PackageIcon, PackageRemoveIcon } from '@hugeicons/core-free-icons'
+import { getSaleTotal, priceFormatter, seedSales } from '@/views/pages/sales/SalesData'
 import { withMockStatisticsHistory } from '@/views/dashboards/statistics/StatisticsData'
 import StatisticsGrid from '@/views/dashboards/statistics/StatisticsGrid'
 import LowStockAlerts from '@/views/dashboards/widgets/LowStockAlerts'
@@ -14,7 +15,9 @@ import {
 } from '@/views/dashboards/InventoryMockData'
 
 const summary = getInventorySummary(inventoryProducts, purchaseOrders)
+const revenue = seedSales.reduce((total, sale) => total + getSaleTotal(sale), 0)
 const statistics = withMockStatisticsHistory([
+  { icon: Money01Icon, label: 'Revenue', value: revenue, formatValue: priceFormatter.format },
   { icon: PackageIcon, label: 'Total Products', value: summary.totalProducts },
   { icon: Alert02Icon, label: 'Low Stock Items', value: summary.lowStockItems, trend: 'down' },
   { icon: PackageRemoveIcon, label: 'Out of Stock', value: summary.outOfStock, trend: 'down' },
@@ -28,9 +31,9 @@ function InventoryDashboard() {
         <h1 id='inventory-dashboard-title' className='text-3xl font-semibold'>
           Inventory dashboard
         </h1>
-        <p className='text-muted-foreground text-sm'>Mock data · Snapshot 10 Nov 2026</p>
+        <p className='text-muted-foreground text-sm'>Mock data · Inventory snapshot 10 Nov 2026 · Revenue from all sales</p>
       </header>
-      <StatisticsGrid label='Inventory statistics' statistics={statistics} className='sm:grid-cols-2 xl:grid-cols-4' />
+      <StatisticsGrid label='Inventory statistics' statistics={statistics} className='sm:grid-cols-2 xl:grid-cols-5' />
       <div className='grid items-stretch gap-6 xl:grid-cols-3'>
         <LowStockAlerts products={inventoryProducts} />
         <div className='min-w-0 xl:col-span-2'>
