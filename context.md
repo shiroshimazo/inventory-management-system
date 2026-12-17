@@ -22,7 +22,7 @@ Validation runs on blur and submit, then updates touched fields as users type. P
 
 Visible tables across the admin panels and demos use the rounded surface, double border, plain headers, and compact rows from Recent stock movements. Wide data tables scroll within their panel.
 
-KPI cards use the same Borderline surfaces and trend colors on Dashboard, Reports, Products, Categories, Sales, Purchase Orders, and Suppliers. Counts and rates use lines, and currency totals use gradient areas. Each sparkline has 24 mock points anchored to the current summary value. The badge shows change across the series. Hover or keyboard scrubbing moves a gradient crosshair with a quick spring and updates cards in the same visible row. Leaving the chart restores the latest value.
+KPI cards use the same Borderline surfaces and trend colors on Dashboard, Reports, Products, Categories, Sales, Purchase Orders, and Suppliers. All KPI sparklines use a gradient fill below the trend line. Each sparkline has 24 mock points anchored to the current summary value. The badge shows change across the series. Hover or keyboard scrubbing moves a gradient crosshair with a quick spring and updates cards in the same visible row. Leaving the chart restores the latest value.
 
 ## Products preview
 

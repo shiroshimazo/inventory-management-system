@@ -9,7 +9,7 @@ export default function SalesSummary({ sales }: { sales: Sale[] }) {
   const summary = withMockStatisticsHistory([
     { label: 'Sales records', value: sales.length, icon: Invoice01Icon },
     { label: 'Units sold', value: unitsSold, icon: BoxesIcon },
-    { label: 'Total sales', value: salesTotal, icon: Money01Icon, kind: 'area', formatValue: priceFormatter.format }
+    { label: 'Total sales', value: salesTotal, icon: Money01Icon, formatValue: priceFormatter.format }
   ])
 
   return <StatisticsGrid label='Sales summary' statistics={summary} className='md:grid-cols-3' />

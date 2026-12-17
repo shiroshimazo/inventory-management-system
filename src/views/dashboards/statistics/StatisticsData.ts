@@ -7,7 +7,6 @@ export type Statistic = {
   icon: IconSvgElement
   value: number
   data: readonly StatisticsPoint[]
-  kind?: 'area' | 'line'
   formatValue?: (value: number) => string
 }
 

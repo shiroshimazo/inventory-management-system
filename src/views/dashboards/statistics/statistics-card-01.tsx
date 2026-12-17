@@ -1,4 +1,4 @@
-import { AreaSparkline, LineSparkline, type SparklineBaseProps } from '@/components/charts/sparkline'
+import { AreaSparkline, type SparklineBaseProps } from '@/components/charts/sparkline'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
@@ -15,14 +15,13 @@ const trendStyles = {
   flat: { color: 'var(--text-muted)', badge: 'secondary' }
 } as const
 
-const sparklineComponents = { area: AreaSparkline, line: LineSparkline }
 const sparklineHeight = 36
 const snappyHoverSpring = { stiffness: 600, damping: 45 }
 const countFormatter = new Intl.NumberFormat()
 const formatCount = (value: number) => countFormatter.format(value)
 
 export default function StatisticsCard({ statistic, sparklineProps }: StatisticsCardProps) {
-  const { label, icon, value, data, kind = 'line', formatValue = formatCount } = statistic
+  const { label, icon, value, data, formatValue = formatCount } = statistic
   const latest = data.at(-1)?.value ?? value
   const delta = latest - (data[0]?.value ?? latest)
   const trend = trendStyles[delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat']
@@ -30,7 +29,6 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
   const lastIndex = data.length - 1
   const selectedIndex = sparklineProps.hoverIndex ?? lastIndex
   const selectedValue = data[selectedIndex]?.value ?? latest
-  const Sparkline = sparklineComponents[kind]
 
   function selectPoint(index: number | null) {
     sparklineProps.onHoverChange?.(index, index === null ? null : (data[index] ?? null))
@@ -57,7 +55,7 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
         </div>
         {data.length > 0 && (
           <div className='relative rounded-sm focus-within:outline focus-within:outline-(--focus-border)'>
-            <Sparkline
+            <AreaSparkline
               data={data}
               dataKey='value'
               height={sparklineHeight}
@@ -66,7 +64,7 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
               animate={false}
               crosshair='gradient'
               springConfig={snappyHoverSpring}
-              {...(kind === 'area' && { fill: 'gradient' as const })}
+              fill='gradient'
               {...sparklineProps}
             />
             <input

@@ -34,7 +34,6 @@ export default function ReportsSummary({
       icon: ShoppingCart01Icon,
       label: 'Sales',
       value: sales.revenueCentavos,
-      kind: 'area',
       formatValue: formatCentavos
     },
     { icon: ClipboardIcon, label: 'Orders', value: sales.orderCount, formatValue: formatCount },
@@ -42,14 +41,12 @@ export default function ReportsSummary({
       icon: ShoppingCart01Icon,
       label: 'Avg order',
       value: sales.averageOrderCentavos,
-      kind: 'line',
       formatValue: formatCentavos
     },
     {
       icon: PackageIcon,
       label: 'Stock value',
       value: inventory.inventoryValueCentavos,
-      kind: 'area',
       formatValue: formatCentavos
     },
     { icon: PackageIcon, label: 'Units', value: inventory.totalUnits, formatValue: formatCount },
@@ -61,7 +58,7 @@ export default function ReportsSummary({
       formatValue: formatCount,
       trend: 'down'
     },
-    { icon: ClipboardIcon, label: 'PO spend', value: poSpendCentavos, kind: 'area', formatValue: formatCentavos }
+    { icon: ClipboardIcon, label: 'PO spend', value: poSpendCentavos, formatValue: formatCentavos }
   ])
 
   return <StatisticsGrid label='Report statistics' statistics={statistics} className='sm:grid-cols-2 xl:grid-cols-4' />
