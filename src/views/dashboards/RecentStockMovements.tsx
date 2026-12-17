@@ -66,7 +66,7 @@ export default function RecentStockMovements({
                       <p className='text-muted-foreground text-xs'>{product?.sku ?? movement.productId}</p>
                     </TableCell>
                     <TableCell>
-                      <Badge variant='outline'>
+                      <Badge variant={movement.type === 'in' ? 'success' : 'destructive'}>
                         {movement.type === 'in' ? 'Stock-in' : 'Stock-out'}
                       </Badge>
                     </TableCell>
