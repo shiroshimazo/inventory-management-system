@@ -38,5 +38,11 @@ export default function ProductsSummary({ products }: { products: FruitProduct[]
     { label: 'Out of stock', value: statusCounts['Out of stock'], icon: PackageOutOfStockIcon, trend: 'down' }
   ])
 
-  return <StatisticsGrid label='Inventory summary' statistics={summary} className='sm:grid-cols-2 xl:grid-cols-5' />
+  return (
+    <StatisticsGrid
+      label='Inventory summary'
+      statistics={summary}
+      className='sm:grid-cols-2 xl:grid-cols-5 xl:max-2xl:auto-rows-[minmax(227px,auto)]'
+    />
+  )
 }

@@ -21,7 +21,7 @@ const statistics = withMockStatisticsHistory([
   { icon: PackageIcon, label: 'Total Products', value: summary.totalProducts },
   { icon: Alert02Icon, label: 'Low Stock Items', value: summary.lowStockItems, trend: 'down' },
   { icon: PackageRemoveIcon, label: 'Out of Stock', value: summary.outOfStock, trend: 'down' },
-  { icon: ClipboardIcon, label: 'Pending Purchase Orders', value: summary.pendingPurchaseOrders }
+  { icon: ClipboardIcon, label: 'Pending Orders', value: summary.pendingPurchaseOrders }
 ])
 
 function InventoryDashboard() {
@@ -33,7 +33,11 @@ function InventoryDashboard() {
         </h1>
         <p className='text-muted-foreground text-sm'>Mock data · Inventory snapshot 10 Nov 2026 · Revenue from all sales</p>
       </header>
-      <StatisticsGrid label='Inventory statistics' statistics={statistics} className='sm:grid-cols-2 xl:grid-cols-5' />
+      <StatisticsGrid
+        label='Inventory statistics'
+        statistics={statistics}
+        className='sm:grid-cols-2 xl:auto-rows-[minmax(227px,auto)] xl:grid-cols-5 2xl:auto-rows-[minmax(207px,auto)]'
+      />
       <div className='grid items-stretch gap-6 xl:grid-cols-3'>
         <LowStockAlerts products={inventoryProducts} />
         <div className='min-w-0 xl:col-span-2'>
