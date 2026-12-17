@@ -15,7 +15,7 @@ import {
 
 const summary = getInventorySummary(inventoryProducts, purchaseOrders)
 const statistics = withMockStatisticsHistory([
-  { icon: PackageIcon, label: 'Total Products', value: summary.totalProducts },
+  { icon: PackageIcon, label: 'Total Products', value: summary.totalProducts, kind: 'area' },
   { icon: Alert02Icon, label: 'Low Stock Items', value: summary.lowStockItems, trend: 'down' },
   { icon: PackageRemoveIcon, label: 'Out of Stock', value: summary.outOfStock, trend: 'down' },
   { icon: ClipboardIcon, label: 'Pending Purchase Orders', value: summary.pendingPurchaseOrders }
