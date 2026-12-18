@@ -9,10 +9,12 @@ import {
 } from '@tanstack/react-table'
 import {
   Add01Icon,
+  ArchiveIcon,
   ArrowDown01Icon,
   ArrowUp01Icon,
   ArrowUpDownIcon,
   Cancel01Icon,
+  Edit02Icon,
   MoreHorizontalSquare01Icon,
   Search01Icon
 } from '@hugeicons/core-free-icons'
@@ -136,9 +138,11 @@ export default function ProductsTable() {
                 className='min-h-11'
                 onClick={() => setProductDialog({ mode: 'edit', product: row.original })}
               >
+                <HugeiconsIcon icon={Edit02Icon} aria-hidden='true' />
                 Edit
               </DropdownMenuItem>
               <DropdownMenuItem className='min-h-11' onClick={() => setArchivingProduct(row.original)}>
+                <HugeiconsIcon icon={ArchiveIcon} aria-hidden='true' />
                 Archive
               </DropdownMenuItem>
             </DropdownMenuContent>
