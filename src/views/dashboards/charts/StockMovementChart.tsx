@@ -35,18 +35,18 @@ export default function StockMovementChart({ movements, dates }: { movements: St
               }))}
             >
               <Grid horizontal />
-              <Area dataKey='Stock-in' fill='var(--chart-line-primary)' fillOpacity={0.3} fadeEdges />
-              <Area dataKey='Stock-out' fill='var(--chart-line-secondary)' fillOpacity={0.3} fadeEdges />
+              <Area dataKey='Stock-in' fill='var(--up-text)' fillOpacity={0.3} fadeEdges />
+              <Area dataKey='Stock-out' fill='var(--down-text)' fillOpacity={0.3} fadeEdges />
               <XAxis />
-              <ChartTooltip />
+              <ChartTooltip datePillAnimation='static' />
             </AreaChart>
             <div className='flex justify-center gap-4 text-xs'>
               <span className='flex items-center gap-2'>
-                <span className='bg-chart-line-primary size-2 rounded-full' />
+                <span className='size-2 rounded-full bg-(--up-text)' />
                 Stock-in
               </span>
               <span className='flex items-center gap-2'>
-                <span className='bg-chart-line-secondary size-2' />
+                <span className='size-2 bg-(--down-text)' />
                 Stock-out
               </span>
             </div>
