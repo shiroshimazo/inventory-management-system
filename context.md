@@ -18,7 +18,7 @@ Validation runs on blur and submit, then updates touched fields as users type. P
 
 ## Dashboard preview
 
-`/dashboard` uses the Borderline tokens from `ai-workflow/09-DESIGN-TOKENS.md`, defined once in `src/index.css` under `.borderline`. The light palette is the default. The dark palette applies under `.dark`. Cards and the chart tooltip use a double border (outer plus inset inner line), a subtle surface gradient in light mode, and the shared radius token. Stock movement badges use the Borderline chip style. The page heading uses `text-3xl`. Dark mode uses a #161616 page, solid #1e1e1e cards and tables, and #2c2c2c table row dividers. Chart tooltips retain their gradient. In both themes the admin shell (header, sidebar, content area) also uses the Borderline page background.
+`/dashboard` uses the Borderline tokens from `ai-workflow/09-DESIGN-TOKENS.md`, defined once in `src/index.css` under `.borderline`. The light palette is the default. The dark palette applies under `.dark`. Cards and the chart tooltip use a double border (outer plus inset inner line), a subtle surface gradient in light mode, and the shared radius token. Stock movement badges use the Borderline chip style. The page heading uses `text-3xl`. Dark mode uses a #161616 page, solid #1e1e1e cards and tables, and #2c2c2c table row dividers. Chart tooltips retain their gradient. The header and content area use the page background in both themes. The sidebar matches cards in dark mode and the page in light mode.
 
 Visible tables across the admin panels and demos use the rounded surface, double border, plain headers, and compact rows from Recent stock movements. Wide data tables scroll within their panel.
 
