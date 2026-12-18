@@ -142,7 +142,7 @@ export default function ProductsTable() {
                 Edit
               </DropdownMenuItem>
               <DropdownMenuItem className='min-h-11' onClick={() => setArchivingProduct(row.original)}>
-                <HugeiconsIcon icon={ArchiveIcon} aria-hidden='true' />
+                <HugeiconsIcon icon={ArchiveIcon} strokeWidth={1.5} aria-hidden='true' />
                 Archive
               </DropdownMenuItem>
             </DropdownMenuContent>

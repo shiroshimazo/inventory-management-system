@@ -427,7 +427,7 @@ function MobileSidebar({
         }}
         className={cn(
           'pointer-events-auto fixed inset-y-0 flex h-dvh w-(--sidebar-width-mobile) max-w-[88vw] flex-col overflow-hidden',
-          'border-border bg-background shadow-2xl will-change-transform',
+          'border-border bg-(--page-bg) shadow-2xl will-change-transform',
           side === 'left' ? 'left-0 border-r' : 'right-0 border-l',
           !context.openMobile && 'pointer-events-none',
           className
@@ -507,7 +507,7 @@ export const AnimatedSidebar = forwardRef<HTMLElement, AnimatedSidebarProps>(fun
         }}
         transition={context.reduce ? REDUCED_TRANSITION : PANEL_TRANSITION}
         className={cn(
-          'bg-background sticky top-0 flex h-svh w-full flex-col overflow-hidden',
+          'bg-(--page-bg) sticky top-0 flex h-svh w-full flex-col overflow-hidden',
           collapsible === 'offcanvas' && 'w-[var(--sidebar-width)]',
           variant === 'sidebar' && (side === 'left' ? 'border-border border-r' : 'border-border border-l'),
           variant === 'floating' && 'border-border m-2 h-[calc(100svh-1rem)] rounded-[12px] border shadow-sm',
@@ -629,7 +629,7 @@ export const AnimatedSidebarInset = forwardRef<HTMLElement, AnimatedSidebarInset
       ref={forwardedRef}
       data-slot='sidebar-inset'
       className={cn(
-        'bg-background relative flex min-h-svh min-w-0 flex-1 flex-col',
+        'bg-(--page-bg) relative flex min-h-svh min-w-0 flex-1 flex-col',
         'md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-[12px] md:peer-data-[variant=inset]:shadow-sm',
         className
       )}

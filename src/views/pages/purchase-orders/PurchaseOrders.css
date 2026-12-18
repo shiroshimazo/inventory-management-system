@@ -3,7 +3,7 @@
   --accent: var(--surface);
   --accent-foreground: var(--text-primary);
   --destructive: var(--down-text);
-  --primary-foreground: var(--page-bg);
+  --primary-foreground: var(--background);
 }
 
 .purchase-orders [data-slot='button'],
@@ -58,7 +58,7 @@
   outline-offset: 2px;
 }
 .purchase-orders [data-slot='table-row'] {
-  border-color: var(--divider);
+  border-color: var(--table-divider, var(--divider));
 }
 
 @media (prefers-reduced-motion: reduce) {
