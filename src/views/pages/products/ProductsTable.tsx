@@ -13,12 +13,12 @@ import {
   ArrowUp01Icon,
   ArrowUpDownIcon,
   Cancel01Icon,
-  Delete01Icon,
-  Edit04Icon,
+  MoreHorizontalSquare01Icon,
   Search01Icon
 } from '@hugeicons/core-free-icons'
 import { toast } from 'sonner'
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -54,11 +54,15 @@ const filterFruits: FilterFn<FruitProduct> = (row, _columnId, filterValue) => {
 
 export default function ProductsTable() {
   const [products, setProducts] = useState(() => fruitProducts)
+  const [archivedIds, setArchivedIds] = useState<string[]>([])
+  const activeProducts = useMemo(
+    () => products.filter(product => !archivedIds.includes(product.id)),
+    [products, archivedIds]
+  )
   const [productDialog, setProductDialog] = useState<ProductDialogState | null>(null)
-  const [deletingProduct, setDeletingProduct] = useState<FruitProduct | null>(null)
+  const [archivingProduct, setArchivingProduct] = useState<FruitProduct | null>(null)
   const addButtonRef = useRef<HTMLButtonElement>(null)
-  const editButtonRef = useRef<HTMLButtonElement>(null)
-  const deleteReturnFocusRef = useRef<HTMLButtonElement>(null)
+  const actionsButtonRef = useRef<HTMLButtonElement>(null)
   const searchInputRef = useRef<HTMLInputElement>(null)
   const [globalFilter, setGlobalFilter] = useState('')
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
@@ -116,41 +120,36 @@ export default function ProductsTable() {
         enableSorting: false,
         enableGlobalFilter: false,
         cell: ({ row }) => (
-          <div className='flex items-center gap-1'>
-            <Button
-              type='button'
-              variant='ghost'
-              size='icon'
-              className='size-11'
-              aria-label={`Edit ${row.original.name}`}
-              onClick={event => {
-                editButtonRef.current = event.currentTarget
-                setProductDialog({ mode: 'edit', product: row.original })
-              }}
+          <DropdownMenu
+            onOpenChange={(open, details) => {
+              if (open && details.trigger instanceof HTMLButtonElement) actionsButtonRef.current = details.trigger
+            }}
+          >
+            <DropdownMenuTrigger
+              render={<Button type='button' variant='ghost' size='icon' className='size-11' />}
+              aria-label={`Actions for ${row.original.name}`}
             >
-              <HugeiconsIcon icon={Edit04Icon} className='size-4' aria-hidden='true' />
-            </Button>
-            <Button
-              type='button'
-              variant='ghost'
-              size='icon'
-              className='text-destructive hover:bg-destructive/10 hover:text-destructive size-11'
-              aria-label={`Remove ${row.original.name}`}
-              onClick={event => {
-                deleteReturnFocusRef.current = event.currentTarget
-                setDeletingProduct(row.original)
-              }}
-            >
-              <HugeiconsIcon icon={Delete01Icon} className='size-4' aria-hidden='true' />
-            </Button>
-          </div>
+              <HugeiconsIcon icon={MoreHorizontalSquare01Icon} className='size-5' aria-hidden='true' />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align='end'>
+              <DropdownMenuItem
+                className='min-h-11'
+                onClick={() => setProductDialog({ mode: 'edit', product: row.original })}
+              >
+                Edit
+              </DropdownMenuItem>
+              <DropdownMenuItem className='min-h-11' onClick={() => setArchivingProduct(row.original)}>
+                Archive
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         )
       }
     ],
     []
   )
   const table = useReactTable({
-    data: products,
+    data: activeProducts,
     columns,
     state: { sorting, globalFilter, columnFilters },
     onColumnFiltersChange: setColumnFilters,
@@ -180,12 +179,12 @@ export default function ProductsTable() {
     )
   }
 
-  function removeProduct() {
-    if (!deletingProduct) return
-    setProducts(current => current.filter(item => item.id !== deletingProduct.id))
-    deleteReturnFocusRef.current = null
-    setDeletingProduct(null)
-    toast.success('Product removed.')
+  function archiveProduct() {
+    if (!archivingProduct) return
+    setArchivedIds(current => [...current, archivingProduct.id])
+    actionsButtonRef.current = null
+    setArchivingProduct(null)
+    toast.success('Product archived.')
     requestAnimationFrame(() => searchInputRef.current?.focus())
   }
 
@@ -201,7 +200,7 @@ export default function ProductsTable() {
 
   return (
     <div className='min-w-0 space-y-4'>
-      <ProductsSummary products={products} />
+      <ProductsSummary products={activeProducts} />
       <div className='flex flex-wrap items-center gap-2'>
         <div className='relative w-full min-w-0 sm:max-w-xs'>
           <label htmlFor='product-search' className='sr-only'>
@@ -254,7 +253,7 @@ export default function ProductsTable() {
               product={productDialog.mode === 'edit' ? productDialog.product : undefined}
               onSaveProduct={saveProduct}
               onClose={() => setProductDialog(null)}
-              returnFocus={productDialog.mode === 'edit' ? editButtonRef : addButtonRef}
+              returnFocus={productDialog.mode === 'edit' ? actionsButtonRef : addButtonRef}
             />
           )}
         </Dialog>
@@ -307,9 +306,7 @@ export default function ProductsTable() {
               table.getRowModel().rows.map(row => (
                 <TableRow key={row.id}>
                   {row.getVisibleCells().map(cell => (
-                    <TableCell key={cell.id}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
+                    <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
                   ))}
                 </TableRow>
               ))
@@ -326,19 +323,21 @@ export default function ProductsTable() {
           </TableBody>
         </Table>
       </div>
-      <Dialog open={deletingProduct !== null} onOpenChange={open => !open && setDeletingProduct(null)}>
-        {deletingProduct && (
-          <DialogContent finalFocus={deleteReturnFocusRef} className='sm:max-w-md'>
+      <Dialog open={archivingProduct !== null} onOpenChange={open => !open && setArchivingProduct(null)}>
+        {archivingProduct && (
+          <DialogContent finalFocus={actionsButtonRef} className='sm:max-w-md'>
             <DialogHeader>
-              <DialogTitle className='text-xl font-semibold'>Remove product</DialogTitle>
-              <DialogDescription>Remove {deletingProduct.name}? This cannot be undone.</DialogDescription>
+              <DialogTitle className='text-xl font-semibold'>Archive product</DialogTitle>
+              <DialogDescription>
+                Archive {archivingProduct.name}? This hides it from the products list.
+              </DialogDescription>
             </DialogHeader>
             <div className='flex flex-col-reverse gap-2 sm:flex-row sm:justify-end'>
-              <Button type='button' variant='outline' className='h-11' onClick={() => setDeletingProduct(null)}>
+              <Button type='button' variant='outline' className='h-11' onClick={() => setArchivingProduct(null)}>
                 Cancel
               </Button>
-              <Button type='button' variant='destructive' className='h-11' onClick={removeProduct}>
-                Remove
+              <Button type='button' className='h-11' onClick={archiveProduct}>
+                Archive
               </Button>
             </div>
           </DialogContent>
