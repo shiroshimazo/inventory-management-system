@@ -3,11 +3,10 @@ import { Fragment } from 'react'
 
 // Third-party Imports
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
-import { LanguagesIcon, PanelLeftIcon } from '@hugeicons/core-free-icons'
+import { PanelLeftIcon } from '@hugeicons/core-free-icons'
 import { createLink, useLocation } from '@tanstack/react-router'
 
 // Component Imports
-import LanguageDropdown from '@/components/shared/LanguageDropdown'
 import ModeToggle from '@/components/layout/ModeToggle'
 import ProfileDropdown from '@/components/shared/ProfileDropdown'
 import {
@@ -18,7 +17,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
-import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { AnimatedSidebarTrigger } from '@/components/motion/animated-sidebar'
 
@@ -63,13 +61,6 @@ const Header = () => {
         </div>
         <div className='flex items-center gap-1.5'>
           <ModeToggle />
-          <LanguageDropdown
-            trigger={
-              <Button variant='ghost' size='icon-lg'>
-                <HugeiconsIcon icon={LanguagesIcon} />
-              </Button>
-            }
-          />
           <ProfileDropdown />
         </div>
       </div>
