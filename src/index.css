@@ -294,14 +294,7 @@
 }
 
 .dashboard-kpis [data-slot='card-header'] {
-  margin-top: calc(-1 * var(--card-spacing));
-  padding-top: var(--card-spacing);
   border-color: transparent;
-  background-image: repeating-linear-gradient(
-    120deg,
-    transparent 0 7px,
-    color-mix(in srgb, var(--divider) 35%, transparent) 7px 8px
-  );
 }
 
 .dashboard-kpis [data-slot='card-content'] {
