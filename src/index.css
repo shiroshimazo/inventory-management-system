@@ -293,6 +293,30 @@
   background: var(--card-surface);
 }
 
+.dashboard-kpis [data-slot='card-header'] {
+  margin-top: calc(-1 * var(--card-spacing));
+  padding-top: var(--card-spacing);
+  border-color: transparent;
+  background-image: repeating-linear-gradient(
+    120deg,
+    transparent 0 7px,
+    color-mix(in srgb, var(--divider) 35%, transparent) 7px 8px
+  );
+}
+
+.dashboard-kpis [data-slot='card-content'] {
+  /* Draw the inset inside the existing gutters to preserve chart and card dimensions. */
+  margin: -8px 4px -4px;
+  padding: 8px calc(var(--card-spacing) - 4px) 4px;
+  border-radius: calc(var(--radius-card) - 5px);
+  background: var(--border-inner);
+  box-shadow: inset 0 0 0 1px var(--divider);
+}
+
+.dark .dashboard-kpis [data-slot='card-content'] {
+  background: var(--surface);
+}
+
 .dark [data-slot='table-row'] {
   border-bottom-color: var(--table-divider);
 }
