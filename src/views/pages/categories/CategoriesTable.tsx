@@ -24,8 +24,9 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { categoriesSeed, getProductCount, type Category } from './CategoriesData'
+import { CATEGORY_STATUSES, categoriesSeed, getProductCount, type Category } from './CategoriesData'
 
 import {
   Dialog,
@@ -38,6 +39,11 @@ import {
 import CategoryDialog from './CategoryDialog'
 import CategoriesSummary from './CategoriesSummary'
 type CategoryDialogState = { mode: 'add' } | { mode: 'edit'; category: Category }
+
+const statusOptions = [
+  { value: 'all', label: 'All status' },
+  ...CATEGORY_STATUSES.map(status => ({ value: status, label: status }))
+]
 
 const filterCategories: FilterFn<Category> = (row, _columnId, filterValue) => {
   const query = String(filterValue).trim().toLowerCase()
@@ -85,13 +91,12 @@ export default function CategoriesTable() {
       },
       {
         accessorKey: 'status',
+        filterFn: 'equals',
         header: 'Status',
         enableSorting: false,
         enableGlobalFilter: false,
         cell: ({ row }) => (
-          <Badge variant={row.original.status === 'Active' ? 'success' : 'secondary'}>
-            {row.original.status}
-          </Badge>
+          <Badge variant={row.original.status === 'Active' ? 'success' : 'secondary'}>{row.original.status}</Badge>
         )
       },
       {
@@ -144,6 +149,8 @@ export default function CategoriesTable() {
     enableSortingRemoval: false
   })
 
+  const statusColumn = table.getColumn('status')
+
   function handleCategoryDialogOpenChange(open: boolean) {
     if (!open) {
       setCategoryDialog(null)
@@ -175,66 +182,87 @@ export default function CategoriesTable() {
     searchInputRef.current?.focus()
   }
 
+  function resetFilters() {
+    statusColumn?.setFilterValue(undefined)
+    clearSearch()
+  }
+
   return (
     <div className='min-w-0 space-y-4'>
       <CategoriesSummary categories={visibleCategories} />
-      <div className='flex flex-wrap items-center gap-2'>
-        <div className='relative w-full min-w-0 sm:max-w-xs'>
-          <label htmlFor='category-search' className='sr-only'>
-            Search categories
-          </label>
-          <HugeiconsIcon
-            icon={Search01Icon}
-            className='text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2'
-            aria-hidden='true'
-          />
-          <Input
-            ref={searchInputRef}
-            id='category-search'
-            type='text'
-            inputMode='search'
-            autoComplete='off'
-            spellCheck={false}
-            value={globalFilter}
-            onChange={event => setGlobalFilter(event.target.value)}
-            placeholder='Search categories'
-            maxLength={40}
-            className='focus-visible:border-foreground h-11 pr-12 pl-9 shadow-none focus-visible:ring-0'
-          />
-          {globalFilter && (
-            <Button
-              type='button'
-              variant='ghost'
-              size='icon'
-              onClick={clearSearch}
-              aria-label='Clear search'
-              className='absolute top-0 right-0 size-11'
-            >
-              <HugeiconsIcon icon={Cancel01Icon} className='size-4' aria-hidden='true' />
-            </Button>
-          )}
-        </div>
-        <Button type='button' className='h-11' onClick={clearSearch}>
-          Reset
-        </Button>
-        <Dialog open={categoryDialog !== null} onOpenChange={handleCategoryDialogOpenChange}>
-          <DialogTrigger render={<Button ref={addButtonRef} className='h-11 w-full sm:ml-auto sm:w-auto' />}>
-            <HugeiconsIcon icon={Add01Icon} aria-hidden='true' />
-            Add category
-          </DialogTrigger>
-          {categoryDialog && (
-            <CategoryDialog
-              key={categoryDialog.mode === 'edit' ? categoryDialog.category.id : 'add'}
-              categories={categories}
-              category={categoryDialog.mode === 'edit' ? categoryDialog.category : undefined}
-              onSaveCategory={saveCategory}
-              onClose={() => setCategoryDialog(null)}
-              returnFocus={categoryDialog.mode === 'edit' ? actionsButtonRef : addButtonRef}
+      <div className='borderline borderline-surface min-w-0 space-y-4 p-6'>
+        <div className='flex flex-wrap items-center gap-2'>
+          <div className='relative w-full min-w-0 sm:max-w-xs'>
+            <label htmlFor='category-search' className='sr-only'>
+              Search categories
+            </label>
+            <HugeiconsIcon
+              icon={Search01Icon}
+              className='text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2'
+              aria-hidden='true'
             />
-          )}
-        </Dialog>
-      </div>
-      <div className='borderline borderline-surface min-w-0 p-6'>
+            <Input
+              ref={searchInputRef}
+              id='category-search'
+              type='text'
+              inputMode='search'
+              autoComplete='off'
+              spellCheck={false}
+              value={globalFilter}
+              onChange={event => setGlobalFilter(event.target.value)}
+              placeholder='Search categories'
+              maxLength={40}
+              className='focus-visible:border-foreground h-11 pr-12 pl-9 shadow-none focus-visible:ring-0'
+            />
+            {globalFilter && (
+              <Button
+                type='button'
+                variant='ghost'
+                size='icon'
+                onClick={clearSearch}
+                aria-label='Clear search'
+                className='absolute top-0 right-0 size-11'
+              >
+                <HugeiconsIcon icon={Cancel01Icon} className='size-4' aria-hidden='true' />
+              </Button>
+            )}
+          </div>
+          <Select
+            items={statusOptions}
+            value={String(statusColumn?.getFilterValue() ?? 'all')}
+            onValueChange={value => statusColumn?.setFilterValue(value === 'all' ? undefined : value)}
+          >
+            <SelectTrigger aria-label='Filter by status' className='min-w-32 data-[size=default]:h-11'>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className='borderline' alignItemWithTrigger={false}>
+              {statusOptions.map(option => (
+                <SelectItem key={option.value} value={option.value} className='min-h-11'>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Button type='button' className='h-11' onClick={resetFilters}>
+            Reset
+          </Button>
+          <Dialog open={categoryDialog !== null} onOpenChange={handleCategoryDialogOpenChange}>
+            <DialogTrigger render={<Button ref={addButtonRef} className='h-11 w-full sm:ml-auto sm:w-auto' />}>
+              <HugeiconsIcon icon={Add01Icon} aria-hidden='true' />
+              Add category
+            </DialogTrigger>
+            {categoryDialog && (
+              <CategoryDialog
+                key={categoryDialog.mode === 'edit' ? categoryDialog.category.id : 'add'}
+                categories={categories}
+                category={categoryDialog.mode === 'edit' ? categoryDialog.category : undefined}
+                onSaveCategory={saveCategory}
+                onClose={() => setCategoryDialog(null)}
+                returnFocus={categoryDialog.mode === 'edit' ? actionsButtonRef : addButtonRef}
+              />
+            )}
+          </Dialog>
+        </div>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
@@ -289,14 +317,14 @@ export default function CategoriesTable() {
             ) : (
               <TableRow>
                 <TableCell colSpan={table.getAllColumns().length} className='h-32 text-center'>
-                  <p>{visibleCategories.length ? 'No categories match your search.' : 'No categories yet.'}</p>
+                  <p>{visibleCategories.length ? 'No categories match your filters.' : 'No categories yet.'}</p>
                   <Button
                     type='button'
                     variant='link'
                     className='h-11'
-                    onClick={visibleCategories.length ? clearSearch : () => setCategoryDialog({ mode: 'add' })}
+                    onClick={visibleCategories.length ? resetFilters : () => setCategoryDialog({ mode: 'add' })}
                   >
-                    {visibleCategories.length ? 'Clear search' : 'Add category'}
+                    {visibleCategories.length ? 'Clear all' : 'Add category'}
                   </Button>
                 </TableCell>
               </TableRow>
