@@ -28,7 +28,7 @@ export default function StatisticsGrid({ label, statistics, className }: Statist
   return (
     <section aria-label={label} className='space-y-2'>
       <p className='text-muted-foreground text-xs'>Mock trends</p>
-      <div ref={gridRef} className={cn('relative grid gap-4', className)}>
+      <div ref={gridRef} className={cn('dashboard-kpis relative grid gap-4', className)}>
         {statistics.map((statistic, index) => (
           <StatisticsCard
             key={statistic.label}
