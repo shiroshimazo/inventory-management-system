@@ -90,7 +90,7 @@ const ConnectedAccount = () => {
       <div className='space-y-4 lg:col-span-2'>
         <div className='flex flex-wrap items-center gap-4'>
           {connectedAccounts.map(account => (
-            <div key={account.id} className='flex h-9 w-fit items-center gap-2 rounded-[12px] border px-2.5 text-sm'>
+            <div key={account.id} className='flex h-9 w-fit items-center gap-2 rounded-lg border px-2.5 text-sm'>
               {account.iconUrl ? (
                 <img src={account.iconUrl} alt={account.name} className='size-4 rounded-[12px]' />
               ) : (
@@ -118,7 +118,7 @@ const ConnectedAccount = () => {
               render={
                 <Button
                   variant='outline'
-                  className='bg-background h-9 gap-2 rounded-[12px] px-3'
+                  className='bg-background h-9 gap-2 rounded-lg px-3'
                   onClick={() => setIsDialogOpen(true)}
                 />
               }

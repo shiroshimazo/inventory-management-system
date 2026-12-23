@@ -99,7 +99,7 @@ function StepperTrigger({ className, type = 'button', ...props }: React.Componen
       type={type}
       data-slot='stepper-trigger'
       className={cn(
-        'focus-visible:border-ring focus-visible:ring-ring/50 hover:bg-muted/40 group-data-[state=inactive]/step:text-muted-foreground inline-flex items-center rounded-[12px] text-left transition-colors outline-none focus-visible:ring-3 disabled:pointer-events-none',
+        'focus-visible:border-ring focus-visible:ring-ring/50 hover:bg-muted/40 group-data-[state=inactive]/step:text-muted-foreground inline-flex items-center rounded-lg text-left transition-colors outline-none focus-visible:ring-3 disabled:pointer-events-none',
         className
       )}
       onClick={() => onStepSelect?.(step)}

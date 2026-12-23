@@ -100,7 +100,7 @@ const EmailPass = () => {
                   variant='ghost'
                   size='icon'
                   onClick={() => setIsVisible(prevState => !prevState)}
-                  className='text-muted-foreground focus-visible:ring-ring/50 rounded-l-[12px] hover:bg-transparent'
+                  className='text-muted-foreground focus-visible:ring-ring/50 rounded-l-lg hover:bg-transparent'
                 >
                   {isVisible ? <HugeiconsIcon icon={ViewOffIcon} /> : <HugeiconsIcon icon={ViewIcon} />}
                   <span className='sr-only'>{isVisible ? 'Hide password' : 'Show password'}</span>
@@ -126,7 +126,7 @@ const EmailPass = () => {
                   variant='ghost'
                   size='icon'
                   onClick={toggleVisibility}
-                  className='text-muted-foreground focus-visible:ring-ring/50 rounded-l-[12px] hover:bg-transparent'
+                  className='text-muted-foreground focus-visible:ring-ring/50 rounded-l-lg hover:bg-transparent'
                 >
                   {isVisible ? <HugeiconsIcon icon={ViewOffIcon} /> : <HugeiconsIcon icon={ViewIcon} />}
                   <span className='sr-only'>{isVisible ? 'Hide password' : 'Show password'}</span>
