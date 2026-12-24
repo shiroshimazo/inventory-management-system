@@ -14,11 +14,12 @@ import {
   ArrowUpDownIcon,
   Cancel01Icon,
   Delete01Icon,
-  Edit04Icon,
+  Edit02Icon,
   Search01Icon
 } from '@hugeicons/core-free-icons'
 import { toast } from 'sonner'
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
+import TableActionMenu from '@/components/shared/TableActionMenu'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
@@ -96,34 +97,28 @@ export default function SuppliersTable() {
         enableSorting: false,
         enableGlobalFilter: false,
         cell: ({ row }) => (
-          <div className='flex items-center gap-1'>
-            <Button
-              type='button'
-              variant='ghost'
-              size='icon'
-              className='size-11'
-              aria-label={`Edit ${row.original.name}`}
-              onClick={event => {
-                editButtonRef.current = event.currentTarget
-                setSupplierDialog({ mode: 'edit', supplier: row.original })
-              }}
-            >
-              <HugeiconsIcon icon={Edit04Icon} className='size-4' aria-hidden='true' />
-            </Button>
-            <Button
-              type='button'
-              variant='ghost'
-              size='icon'
-              className='text-destructive hover:bg-destructive/10 hover:text-destructive size-11'
-              aria-label={`Remove ${row.original.name}`}
-              onClick={event => {
-                deleteReturnFocusRef.current = event.currentTarget
-                setDeletingSupplier(row.original)
-              }}
-            >
-              <HugeiconsIcon icon={Delete01Icon} className='size-4' aria-hidden='true' />
-            </Button>
-          </div>
+          <TableActionMenu
+            label={`Actions for ${row.original.name}`}
+            actions={[
+              {
+                label: 'Edit',
+                icon: Edit02Icon,
+                onSelect: trigger => {
+                  editButtonRef.current = trigger
+                  setSupplierDialog({ mode: 'edit', supplier: row.original })
+                }
+              },
+              {
+                label: 'Remove',
+                icon: Delete01Icon,
+                destructive: true,
+                onSelect: trigger => {
+                  deleteReturnFocusRef.current = trigger
+                  setDeletingSupplier(row.original)
+                }
+              }
+            ]}
+          />
         )
       }
     ],

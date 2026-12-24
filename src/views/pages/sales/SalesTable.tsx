@@ -13,8 +13,10 @@ import {
   ArrowUp01Icon,
   ArrowUpDownIcon,
   Cancel01Icon,
-  Search01Icon
+  Search01Icon,
+  ViewIcon
 } from '@hugeicons/core-free-icons'
+import TableActionMenu from '@/components/shared/TableActionMenu'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
@@ -87,19 +89,19 @@ export default function SalesTable() {
         header: 'Actions',
         enableSorting: false,
         cell: ({ row }) => (
-          <Button
-            type='button'
-            variant='ghost'
-            className='h-11'
-            aria-label={`View ${row.original.reference}`}
-            tooltip='View sale details'
-            onClick={event => {
-              detailButtonRef.current = event.currentTarget
-              setViewingSale(row.original)
-            }}
-          >
-            View
-          </Button>
+          <TableActionMenu
+            label={`Actions for ${row.original.reference}`}
+            actions={[
+              {
+                label: 'View',
+                icon: ViewIcon,
+                onSelect: trigger => {
+                  detailButtonRef.current = trigger
+                  setViewingSale(row.original)
+                }
+              }
+            ]}
+          />
         )
       }
     ],

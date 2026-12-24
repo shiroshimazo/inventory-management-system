@@ -15,13 +15,12 @@ import {
   ArrowUpDownIcon,
   Cancel01Icon,
   Edit02Icon,
-  MoreHorizontalSquare01Icon,
   Search01Icon
 } from '@hugeicons/core-free-icons'
 import { toast } from 'sonner'
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Badge } from '@/components/ui/badge'
+import TableActionMenu from '@/components/shared/TableActionMenu'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -105,31 +104,27 @@ export default function CategoriesTable() {
         enableSorting: false,
         enableGlobalFilter: false,
         cell: ({ row }) => (
-          <DropdownMenu
-            onOpenChange={(open, details) => {
-              if (open && details.trigger instanceof HTMLButtonElement) actionsButtonRef.current = details.trigger
-            }}
-          >
-            <DropdownMenuTrigger
-              render={<Button type='button' variant='ghost' size='icon' className='size-11' />}
-              aria-label={`Actions for ${row.original.name}`}
-            >
-              <HugeiconsIcon icon={MoreHorizontalSquare01Icon} className='size-5' aria-hidden='true' />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align='end'>
-              <DropdownMenuItem
-                className='min-h-11'
-                onClick={() => setCategoryDialog({ mode: 'edit', category: row.original })}
-              >
-                <HugeiconsIcon icon={Edit02Icon} aria-hidden='true' />
-                Edit
-              </DropdownMenuItem>
-              <DropdownMenuItem className='min-h-11' onClick={() => setArchivingCategory(row.original)}>
-                <HugeiconsIcon icon={ArchiveIcon} strokeWidth={1.5} aria-hidden='true' />
-                Archive
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <TableActionMenu
+            label={`Actions for ${row.original.name}`}
+            actions={[
+              {
+                label: 'Edit',
+                icon: Edit02Icon,
+                onSelect: trigger => {
+                  actionsButtonRef.current = trigger
+                  setCategoryDialog({ mode: 'edit', category: row.original })
+                }
+              },
+              {
+                label: 'Archive',
+                icon: ArchiveIcon,
+                onSelect: trigger => {
+                  actionsButtonRef.current = trigger
+                  setArchivingCategory(row.original)
+                }
+              }
+            ]}
+          />
         )
       }
     ],

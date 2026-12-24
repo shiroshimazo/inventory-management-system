@@ -7,10 +7,10 @@ import type { Column, ColumnDef, SortingState } from '@tanstack/react-table'
 import { flexRender, getCoreRowModel, getSortedRowModel, useReactTable } from '@tanstack/react-table'
 
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
-import { ArrowLeft01Icon, ArrowRight01Icon, MoreHorizontalIcon, PinOffIcon } from '@hugeicons/core-free-icons'
+import { ArrowLeft01Icon, ArrowRight01Icon, PinOffIcon } from '@hugeicons/core-free-icons'
 
 import { Button } from '@/components/ui/button'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import TableActionMenu from '@/components/shared/TableActionMenu'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
 export type Product = {
@@ -133,44 +133,13 @@ const DataTablePinnableColumns = ({ data }: { data: Product[] }) => {
                               <HugeiconsIcon icon={PinOffIcon} className='opacity-60' aria-hidden='true' />
                             </Button>
                           ) : (
-                            <DropdownMenu>
-                              <DropdownMenuTrigger
-                                render={
-                                  <Button
-                                    size='icon'
-                                    variant='ghost'
-                                    className='-mr-1 size-7'
-                                    aria-label={`Pin options for ${header.column.columnDef.header as string} column`}
-                                  >
-                                    <HugeiconsIcon
-                                      icon={MoreHorizontalIcon}
-                                      className='opacity-60'
-                                      aria-hidden='true'
-                                    />
-                                  </Button>
-                                }
-                              />
-                              <DropdownMenuContent align='end' className='w-35'>
-                                <DropdownMenuItem onClick={() => header.column.pin('left')}>
-                                  <HugeiconsIcon
-                                    icon={ArrowLeft01Icon}
-                                    size={16}
-                                    className='opacity-60'
-                                    aria-hidden='true'
-                                  />
-                                  Stick to left
-                                </DropdownMenuItem>
-                                <DropdownMenuItem onClick={() => header.column.pin('right')}>
-                                  <HugeiconsIcon
-                                    icon={ArrowRight01Icon}
-                                    size={16}
-                                    className='opacity-60'
-                                    aria-hidden='true'
-                                  />
-                                  Stick to right
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenu>
+                            <TableActionMenu
+                              label={`Pin options for ${header.column.columnDef.header as string} column`}
+                              actions={[
+                                { label: 'Stick to left', icon: ArrowLeft01Icon, onSelect: () => header.column.pin('left') },
+                                { label: 'Stick to right', icon: ArrowRight01Icon, onSelect: () => header.column.pin('right') }
+                              ]}
+                            />
                           ))}
                       </div>
                     </TableHead>

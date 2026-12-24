@@ -14,11 +14,12 @@ import {
   ArrowUp01Icon,
   ArrowUpDownIcon,
   Delete01Icon,
-  Edit04Icon,
+  Edit02Icon,
   Search01Icon
 } from '@hugeicons/core-free-icons'
 import { toast } from 'sonner'
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
+import TableActionMenu from '@/components/shared/TableActionMenu'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
@@ -96,34 +97,28 @@ export default function PurchaseOrdersTable() {
         header: 'Actions',
         enableSorting: false,
         cell: ({ row }) => (
-          <div className='flex gap-2'>
-            <Button
-              type='button'
-              variant='ghost'
-              size='icon'
-              className='size-11'
-              aria-label={`Edit ${row.original.reference}`}
-              onClick={event => {
-                returnFocus.current = event.currentTarget
-                setEditingOrder(row.original)
-              }}
-            >
-              <HugeiconsIcon icon={Edit04Icon} aria-hidden='true' />
-            </Button>
-            <Button
-              type='button'
-              variant='ghost'
-              size='icon'
-              className='text-destructive size-11'
-              aria-label={`Remove ${row.original.reference}`}
-              onClick={event => {
-                returnFocus.current = event.currentTarget
-                setRemovingOrder(row.original)
-              }}
-            >
-              <HugeiconsIcon icon={Delete01Icon} aria-hidden='true' />
-            </Button>
-          </div>
+          <TableActionMenu
+            label={`Actions for ${row.original.reference}`}
+            actions={[
+              {
+                label: 'Edit',
+                icon: Edit02Icon,
+                onSelect: trigger => {
+                  returnFocus.current = trigger
+                  setEditingOrder(row.original)
+                }
+              },
+              {
+                label: 'Remove',
+                icon: Delete01Icon,
+                destructive: true,
+                onSelect: trigger => {
+                  returnFocus.current = trigger
+                  setRemovingOrder(row.original)
+                }
+              }
+            ]}
+          />
         )
       }
     ],
