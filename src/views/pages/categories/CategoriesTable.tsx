@@ -25,7 +25,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { CATEGORY_STATUSES, categoriesSeed, getProductCount, type Category } from './CategoriesData'
+import { CATEGORY_STATUSES, categoriesSeed, getCategoryStock, type Category } from './CategoriesData'
 
 import {
   Dialog,
@@ -35,6 +35,7 @@ import {
   DialogTitle,
   DialogTrigger
 } from '@/components/ui/dialog'
+import { StockBadge } from '../products/StockBadge'
 import CategoryDialog from './CategoryDialog'
 import CategoriesSummary from './CategoriesSummary'
 type CategoryDialogState = { mode: 'add' } | { mode: 'edit'; category: Category }
@@ -82,11 +83,22 @@ export default function CategoriesTable() {
         )
       },
       {
-        id: 'count',
-        accessorFn: category => getProductCount(category.name),
-        header: 'Products',
+        id: 'stock',
+        accessorFn: category => getCategoryStock(category.name),
+        header: 'Stocks',
         enableGlobalFilter: false,
-        cell: ({ getValue }) => <span className='tabular-nums'>{getValue<number>()}</span>
+        sortingFn: (a, b, id) =>
+          a.getValue<ReturnType<typeof getCategoryStock>>(id).quantity -
+          b.getValue<ReturnType<typeof getCategoryStock>>(id).quantity,
+        cell: ({ getValue }) => {
+          const { quantity, status } = getValue<ReturnType<typeof getCategoryStock>>()
+          return (
+            <div className='flex flex-col items-end gap-1'>
+              <StockBadge status={status} />
+              <span className='text-muted-foreground text-xs tabular-nums'>{quantity} left</span>
+            </div>
+          )
+        }
       },
       {
         accessorKey: 'status',
@@ -269,7 +281,7 @@ export default function CategoriesTable() {
                   return (
                     <TableHead
                       key={header.id}
-                      className='h-11 p-0'
+                      className={header.column.id === 'stock' ? 'h-11 p-0 [&>button]:justify-end' : 'h-11 p-0'}
                       aria-sort={direction === 'asc' ? 'ascending' : direction === 'desc' ? 'descending' : 'none'}
                     >
                       {header.column.getCanSort() ? (

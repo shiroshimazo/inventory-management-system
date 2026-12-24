@@ -19,7 +19,7 @@ import {
 } from '@hugeicons/core-free-icons'
 import { toast } from 'sonner'
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
-import { Badge } from '@/components/ui/badge'
+import { StockBadge } from './StockBadge'
 import TableActionMenu from '@/components/shared/TableActionMenu'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -43,7 +43,6 @@ import {
 import AddProductDialog from './AddProductDialog'
 import ProductsSummary from './ProductsSummary'
 
-const statusVariants = { 'Out of stock': 'destructive', 'Low stock': 'warning', 'In stock': 'success' } as const
 
 type ProductDialogState = { mode: 'add' } | { mode: 'edit'; product: FruitProduct }
 
@@ -110,10 +109,7 @@ export default function ProductsTable() {
         header: 'Status',
         enableSorting: false,
         enableGlobalFilter: false,
-        cell: ({ row }) => {
-          const status = getStockStatus(row.original)
-          return <Badge variant={statusVariants[status]}>{status}</Badge>
-        }
+        cell: ({ row }) => <StockBadge status={getStockStatus(row.original)} />
       },
       {
         id: 'actions',

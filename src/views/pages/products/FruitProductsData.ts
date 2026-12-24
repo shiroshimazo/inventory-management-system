@@ -132,7 +132,7 @@ export const fruitProducts: FruitProduct[] = [
   }
 ]
 
-export function getStockStatus(product: FruitProduct): 'In stock' | 'Low stock' | 'Out of stock' {
+export function getStockStatus(product: Pick<FruitProduct, 'quantity' | 'reorderLevel'>): 'In stock' | 'Low stock' | 'Out of stock' {
   if (product.quantity === 0) return 'Out of stock'
   if (product.quantity < product.reorderLevel) return 'Low stock'
   return 'In stock'
