@@ -138,7 +138,7 @@ export default function SupplierDialog({
                   >
                     <FieldLabel htmlFor={props.id}>{supplierFieldLabels[name]}</FieldLabel>
                     {name === 'address' ? (
-                      <Textarea {...props} rows={3} />
+                      <Textarea {...props} rows={3} className={`${props.className} resize-none`} />
                     ) : (
                       <Input {...props} className={`${props.className} h-11`} />
                     )}

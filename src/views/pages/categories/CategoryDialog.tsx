@@ -71,7 +71,7 @@ export default function CategoryDialog({
               {name === 'name' ? (
                 <Input {...props} className={`${props.className} h-11`} />
               ) : (
-                <Textarea {...props} maxLength={MAX_CATEGORY_DESCRIPTION_LENGTH} rows={3} />
+                <Textarea {...props} maxLength={MAX_CATEGORY_DESCRIPTION_LENGTH} rows={3} className={`${props.className} resize-none`} />
               )}
               {errors[name] && (
                 <FieldError id={`category-${name}-error`} className='flex items-start gap-1'>
