@@ -5,7 +5,6 @@ import { AreaSparkline, type SparklineBaseProps } from '@/components/charts/spar
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
-import { TooltipHint } from '@/components/ui/tooltip'
 import type { Statistic, StatisticsPoint } from './StatisticsData'
 
 type StatisticsCardProps = {
@@ -48,16 +47,13 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
   return (
     <Card size='sm' className='borderline borderline-surface min-w-0 gap-0 py-0'>
       <CardHeader className='grow py-2.5'>
-        <TooltipHint text={statistic.description} side='bottom'>
-          <h2
-            tabIndex={0}
-            aria-description={statistic.description}
-            className='flex cursor-help items-center gap-2 font-semibold wrap-anywhere'
-          >
-            <HugeiconsIcon icon={icon} className='size-4 shrink-0' aria-hidden='true' />
-            {label}
-          </h2>
-        </TooltipHint>
+        <h2
+          aria-description={statistic.description}
+          className='flex items-center gap-2 font-semibold wrap-anywhere'
+        >
+          <HugeiconsIcon icon={icon} className='size-4 shrink-0' aria-hidden='true' />
+          {label}
+        </h2>
       </CardHeader>
       <CardContent className='@container flex min-w-0 flex-col gap-1'>
         <div className='flex flex-col gap-1 tabular-nums'>
