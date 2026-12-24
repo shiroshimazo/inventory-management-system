@@ -310,6 +310,12 @@
   background: var(--card-surface);
 }
 
+[data-slot='sidebar-menu']:not(.dark *) :is(a, button):is([aria-current='page'], :hover):not(:disabled, [aria-disabled='true']) {
+  @apply shadow-xs;
+  outline: 1px solid #e6e8ea;
+  outline-offset: 0;
+}
+
 .dashboard-kpis [data-slot='card']:not(.dark *) {
   background-color: #f5f5f5;
 }
