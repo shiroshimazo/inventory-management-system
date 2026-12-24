@@ -383,6 +383,11 @@
   outline-offset: 2px;
 }
 
+thead th,
+thead th :is(button, span) {
+  font-weight: 600;
+}
+
 table :is(thead, tr, tfoot),
 table:not(.dark *) :is(th, td),
 [data-slot='card']:not(.dark *) .divide-y > * {
