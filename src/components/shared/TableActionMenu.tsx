@@ -19,7 +19,7 @@ export default function TableActionMenu({ label, actions }: { label: string; act
     <DropdownMenu>
       <DropdownMenuTrigger
         ref={trigger}
-        render={<Button type='button' variant='ghost' size='icon' className='size-11' />}
+        render={<Button type='button' variant='ghost' size='icon' className='size-11' tooltip='' />}
         aria-label={label}
       >
         <HugeiconsIcon icon={MoreHorizontalSquare01Icon} className='size-5' aria-hidden='true' />
