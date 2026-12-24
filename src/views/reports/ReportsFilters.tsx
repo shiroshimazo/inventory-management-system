@@ -9,7 +9,7 @@ import {
 } from '@/views/reports/ReportsData'
 
 const categoryOptions = [
-  { value: ALL_CATEGORIES, label: 'All categories' },
+  { value: ALL_CATEGORIES, label: 'All' },
   ...productCategories.map(category => ({ value: category, label: category }))
 ]
 

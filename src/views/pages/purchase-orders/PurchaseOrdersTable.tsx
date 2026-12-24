@@ -43,7 +43,7 @@ import PurchaseOrdersSummary from './PurchaseOrdersSummary'
 
 const defaultSorting: SortingState = [{ id: 'orderDate', desc: true }]
 const statusOptions = [
-  { value: 'all', label: 'All statuses' },
+  { value: 'all', label: 'All' },
   ...purchaseOrderStatuses.map(status => ({ value: status, label: status }))
 ]
 
@@ -183,11 +183,12 @@ export default function PurchaseOrdersTable() {
               value={search}
               onChange={event => setSearch(event.target.value)}
               maxLength={MAX_SEARCH_LENGTH}
-              className='pl-9'
+              className='h-11 pl-9'
             />
           </div>
           <Select items={statusOptions} value={status} onValueChange={value => setStatus(value ?? 'all')}>
-            <SelectTrigger aria-label='Filter by status'>
+            <SelectTrigger aria-label='Filter by status' className='data-[size=default]:h-11'>
+              <span>Status:</span>
               <SelectValue />
             </SelectTrigger>
             <SelectContent className='borderline purchase-orders' alignItemWithTrigger={false}>
@@ -199,7 +200,7 @@ export default function PurchaseOrdersTable() {
             </SelectContent>
           </Select>
           <Button type='button' className='h-11' onClick={clearAll}>
-            Clear all
+            Reset
           </Button>
           <Button
             type='button'

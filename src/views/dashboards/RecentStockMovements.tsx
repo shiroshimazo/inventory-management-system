@@ -73,7 +73,7 @@ export default function RecentStockMovements({
           </div>
           <Select items={statusOptions} value={status} onValueChange={value => setStatus(value ?? 'all')}>
             <SelectTrigger aria-label='Filter by status' className='min-h-11 shrink-0'>
-              <span className='hidden sm:inline'>Status</span>
+              <span className='hidden sm:inline'>Status:</span>
               <SelectValue />
             </SelectTrigger>
             <SelectContent className='borderline' alignItemWithTrigger={false}>

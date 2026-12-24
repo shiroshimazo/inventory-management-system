@@ -41,7 +41,7 @@ import CategoriesSummary from './CategoriesSummary'
 type CategoryDialogState = { mode: 'add' } | { mode: 'edit'; category: Category }
 
 const statusOptions = [
-  { value: 'all', label: 'All status' },
+  { value: 'all', label: 'All' },
   ...CATEGORY_STATUSES.map(status => ({ value: status, label: status }))
 ]
 
@@ -232,7 +232,8 @@ export default function CategoriesTable() {
             value={String(statusColumn?.getFilterValue() ?? 'all')}
             onValueChange={value => statusColumn?.setFilterValue(value === 'all' ? undefined : value)}
           >
-            <SelectTrigger aria-label='Filter by status' className='min-w-32 data-[size=default]:h-11'>
+            <SelectTrigger aria-label='Filter by status' className='data-[size=default]:h-11'>
+              <span>Status:</span>
               <SelectValue />
             </SelectTrigger>
             <SelectContent className='borderline' alignItemWithTrigger={false}>

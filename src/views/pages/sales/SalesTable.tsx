@@ -40,7 +40,7 @@ import SaleDetailDialog from './SaleDetailDialog'
 import SalesSummary from './SalesSummary'
 
 const datePresets: { value: SaleDatePreset; label: string }[] = [
-  { value: 'all', label: 'All dates' },
+  { value: 'all', label: 'All' },
   { value: 'today', label: 'Today' },
   { value: 'last-7-days', label: 'Last 7 days' },
   { value: 'last-30-days', label: 'Last 30 days' }
@@ -187,7 +187,8 @@ export default function SalesTable() {
             }}
             items={datePresets}
           >
-            <SelectTrigger aria-label='Filter sales by date' className='min-w-36 data-[size=default]:h-11'>
+            <SelectTrigger aria-label='Filter sales by date' className='data-[size=default]:h-11'>
+              <span>Date:</span>
               <SelectValue />
             </SelectTrigger>
             <SelectContent align='start' alignItemWithTrigger={false}>
