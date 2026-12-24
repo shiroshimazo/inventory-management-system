@@ -295,7 +295,8 @@
 }
 
 :is([data-slot='card'], .borderline.borderline-surface):not(.dark *) {
-  box-shadow: inset 0 0 0 1px #e6e8ea;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px #e6e8ea, var(--shadow-xs);
 }
 
 .dark .borderline-surface:is(.borderline, [data-slot='card']) {
