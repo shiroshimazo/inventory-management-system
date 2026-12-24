@@ -860,7 +860,8 @@ export function AnimatedSidebarMenuSubButton({
     'flex min-h-8 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-xs outline-none',
     'text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground',
     'focus-visible:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring',
-    isActive && 'bg-muted/70 text-foreground',
+    !disabled && 'hover:font-semibold',
+    isActive && 'bg-muted/70 text-foreground font-semibold',
     disabled && 'cursor-not-allowed opacity-40',
     className
   )
@@ -976,7 +977,7 @@ export function AnimatedSidebarMenuButton({
         {children}
       </motion.span>
       {badge && !panel.collapsed ? (
-        <span className='text-muted-foreground relative z-10 shrink-0 text-xs'>{badge}</span>
+        <span className='text-muted-foreground relative z-10 shrink-0 text-xs font-medium'>{badge}</span>
       ) : null}
       {ariaExpanded !== undefined ? (
         <motion.span
@@ -1000,7 +1001,8 @@ export function AnimatedSidebarMenuButton({
     'relative flex min-h-9 w-full min-w-0 items-center gap-2.5 overflow-hidden rounded-lg px-3 text-left text-sm font-medium outline-none',
     'text-muted-foreground transition-colors hover:text-foreground',
     'focus-visible:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring',
-    isActive && 'text-foreground',
+    !disabled && 'hover:font-semibold',
+    isActive && 'text-foreground font-semibold',
     disabled && 'cursor-not-allowed opacity-40',
     className
   )
