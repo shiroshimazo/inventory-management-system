@@ -310,7 +310,20 @@
   background: var(--card-surface);
 }
 
-[data-slot='sidebar-menu']:not(.dark *) :is(.sidebar-menu-highlight, [aria-current='page']),
+.dropdown-option {
+  @apply text-muted-foreground relative isolate min-h-11 rounded-[calc(var(--radius)-var(--spacing)*1)];
+}
+
+.dropdown-option:is([data-highlighted], [data-selected]:not([data-selected='false']), [data-checked]:not([data-checked='false']), [data-popup-open], [aria-current='page']) {
+  @apply text-foreground font-semibold;
+}
+
+.dropdown-option[data-variant='destructive'] {
+  @apply text-destructive;
+}
+
+.sidebar-menu-highlight:not(.dark *),
+[data-slot='sidebar-menu']:not(.dark *) [aria-current='page'],
 [data-slot='sidebar-menu-sub']:not(.dark *) :is(a, button):hover:not(:disabled, [aria-disabled='true']) {
   @apply shadow-xs;
   outline: 1px solid #e6e8ea;

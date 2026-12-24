@@ -5,7 +5,7 @@ import { useId, useMemo, useState } from 'react'
 
 // Third-party Imports
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
-import { Tick01Icon, UnfoldMoreIcon } from '@hugeicons/core-free-icons'
+import { UnfoldMoreIcon } from '@hugeicons/core-free-icons'
 
 // Component Imports
 import { Button } from '@/components/ui/button'
@@ -108,13 +108,13 @@ const WorkspaceName = () => {
                         <CommandItem
                           key={itemValue}
                           value={itemValue}
+                          data-checked={value === itemValue}
                           onSelect={currentValue => {
                             setValue(currentValue === value ? '' : currentValue)
                             setOpen(false)
                           }}
                         >
                           <span className='flex-1 truncate'>{label}</span>
-                          {value === itemValue && <HugeiconsIcon icon={Tick01Icon} className='ml-auto' />}
                         </CommandItem>
                       ))}
                     </CommandGroup>
