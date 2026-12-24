@@ -290,6 +290,10 @@
   box-shadow: inset 0 0 0 1px var(--border-inner);
 }
 
+.borderline-surface:is(.borderline, [data-slot='card']) {
+  --surface-border-width: 0px;
+}
+
 .dark .borderline-surface:is(.borderline, [data-slot='card']) {
   background: var(--card-surface);
 }
