@@ -7,6 +7,7 @@ export type Statistic = {
   icon: IconSvgElement
   value: number
   data: readonly StatisticsPoint[]
+  comparison?: { value: number; label: string; interval: 'monthly' | 'daily' }
   formatValue?: (value: number) => string
 }
 

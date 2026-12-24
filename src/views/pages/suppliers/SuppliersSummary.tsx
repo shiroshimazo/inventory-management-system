@@ -1,16 +1,44 @@
-import { Building02Icon, Mail01Icon, PhoneIcon } from '@hugeicons/core-free-icons'
-import { withMockStatisticsHistory } from '@/views/dashboards/statistics/StatisticsData'
+import { Building02Icon, DeliveryTruck01Icon, Money01Icon, UserMinus01Icon } from '@hugeicons/core-free-icons'
 import StatisticsGrid from '@/views/dashboards/statistics/StatisticsGrid'
+import type { Statistic } from '@/views/dashboards/statistics/StatisticsData'
+import { priceFormatter } from '../purchase-orders/PurchaseOrdersData'
 import type { Supplier } from './SuppliersData'
+import { getSupplierTrends } from './SupplierTrends'
 
 export default function SuppliersSummary({ suppliers }: { suppliers: Supplier[] }) {
-  const uniquePhones = new Set(suppliers.map(supplier => supplier.phone.replace(/\D/g, '')))
-  const uniqueEmails = new Set(suppliers.map(supplier => supplier.email.toLowerCase()))
-  const summary = withMockStatisticsHistory([
-    { label: 'Total suppliers', value: suppliers.length, icon: Building02Icon },
-    { label: 'Unique phones', value: uniquePhones.size, icon: PhoneIcon },
-    { label: 'Unique emails', value: uniqueEmails.size, icon: Mail01Icon }
-  ])
+  const { totals, active, inactive, spending, previousActive, previousSpending } = getSupplierTrends(suppliers)
+  const previousTotal = totals.at(-2)!.value
+  const summary: Statistic[] = [
+    {
+      label: 'Total suppliers',
+      value: suppliers.length,
+      icon: Building02Icon,
+      data: totals,
+      comparison: { value: previousTotal, label: 'vs last month', interval: 'monthly' }
+    },
+    {
+      label: 'Active suppliers',
+      value: active.at(-1)!.value,
+      icon: DeliveryTruck01Icon,
+      data: active,
+      comparison: { value: previousActive, label: 'vs last month', interval: 'daily' }
+    },
+    {
+      label: 'Inactive suppliers',
+      value: inactive.at(-1)!.value,
+      icon: UserMinus01Icon,
+      data: inactive,
+      comparison: { value: previousTotal - previousActive, label: 'vs last month', interval: 'daily' }
+    },
+    {
+      label: 'Purchases this month',
+      value: spending.at(-1)!.value,
+      icon: Money01Icon,
+      data: spending,
+      formatValue: priceFormatter.format,
+      comparison: { value: previousSpending, label: 'vs same period last month', interval: 'daily' }
+    }
+  ]
 
-  return <StatisticsGrid label='Supplier summary' statistics={summary} className='md:grid-cols-3' />
+  return <StatisticsGrid label='Supplier summary' statistics={summary} className='sm:grid-cols-2 xl:grid-cols-4' />
 }

@@ -63,7 +63,7 @@ Design direction: calm inventory administration, energy 1 / rhythm 1 / motion 1.
 
 The page follows the restrained Categories layout with existing tokens and border-only input focus. Workflow rules take precedence: the page heading uses `text-3xl`, and unsupported typed or pasted characters are rejected with field feedback. Server validation and Admin-manages/Staff-views permissions remain future work.
 
-Separate Borderline cards above search show total suppliers, unique phone numbers by digits, and unique emails ignoring case. Cards summarize all current supplier records, including those hidden by search.
+Supplier cards use six monthly supplier counts and daily points this month for rolling 30-day active suppliers and cumulative purchases. Counts compare with last month-end. Purchases compare with the same elapsed days last month. Preview deliveries are mock data linked to supplier IDs, independent of purchase orders and search.
 
 ## Purchase orders preview
 

@@ -23,7 +23,7 @@ const formatCount = (value: number) => countFormatter.format(value)
 export default function StatisticsCard({ statistic, sparklineProps }: StatisticsCardProps) {
   const { label, icon, value, data, formatValue = formatCount } = statistic
   const latest = data.at(-1)?.value ?? value
-  const delta = latest - (data[0]?.value ?? latest)
+  const delta = latest - (statistic.comparison?.value ?? data[0]?.value ?? latest)
   const trend = trendStyles[delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat']
   const deltaSign = delta > 0 ? '+' : delta < 0 ? '−' : ''
   const lastIndex = data.length - 1
@@ -52,8 +52,8 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
                 {deltaSign}
                 {formatValue(Math.abs(delta))}
               </Badge>
-              <span className='text-muted-foreground text-xs leading-3 whitespace-nowrap @max-[160px]:tracking-tight'>
-                vs last day
+              <span className='text-muted-foreground text-xs leading-4 @max-[160px]:tracking-tight'>
+                {statistic.comparison?.label ?? 'vs last day'}
               </span>
             </div>
           )}

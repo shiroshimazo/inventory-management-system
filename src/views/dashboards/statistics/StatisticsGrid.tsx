@@ -20,7 +20,12 @@ export default function StatisticsGrid({ label, statistics, className }: Statist
     if (pointIndex !== null && gridRef.current) {
       const cards = Array.from(gridRef.current.children) as HTMLElement[]
       const rowTop = cards[cardIndex].offsetTop
-      setActiveRow(cards.map(card => card.offsetTop).flatMap((top, index) => (top === rowTop ? [index] : [])))
+      const interval = statistics[cardIndex].comparison?.interval
+      setActiveRow(
+        cards.flatMap((card, index) =>
+          card.offsetTop === rowTop && statistics[index].comparison?.interval === interval ? [index] : []
+        )
+      )
     }
     hover.sparklineProps.onHoverChange(pointIndex, point)
   }
