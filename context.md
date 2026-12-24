@@ -26,7 +26,7 @@ Validation runs on blur and submit, then updates touched fields as users type. P
 
 Visible tables across the admin panels and demos use the rounded surface, inset line, plain headers, and compact rows from Recent stock movements. Horizontal table dividers use #F0F0F0 in light mode and #2C2C2C in dark mode. Wide data tables scroll within their panel.
 
-KPI cards use the same Borderline surfaces and trend colors on Dashboard, Reports, Products, Categories, Sales, Purchase Orders, and Suppliers. Dashboard cards keep icons beside titles in plain headers, with values and charts inside rounded inset panels. All KPI sparklines use a gradient fill below the trend line. Each sparkline has 24 mock points anchored to the current summary value. The badge shows change across the series. Hover or keyboard scrubbing moves a gradient crosshair with a quick spring and updates cards in the same visible row. Leaving the chart restores the latest value.
+KPI cards use the same Borderline surfaces and trend colors on Dashboard, Reports, Products, Categories, Sales, Purchase Orders, and Suppliers. KPI cards keep icons beside titles. In light mode, the title area uses #F5F5F5 above a white content area. A rounded divider separates the header from the values and chart. The card has a single outer outline. All KPI sparklines use a gradient fill below the trend line. Each sparkline has 24 mock points anchored to the current summary value. The badge shows change across the series. Hover or keyboard scrubbing moves a gradient crosshair with a quick spring and updates cards in the same visible row. Leaving the chart restores the latest value.
 
 ## Products preview
 

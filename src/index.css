@@ -311,8 +311,11 @@
 }
 
 .dashboard-kpis [data-slot='card'] {
-  --panel-inset: 5px;
   padding-bottom: 0;
+}
+
+.dashboard-kpis [data-slot='card']:not(.dark *) {
+  background-color: #f5f5f5;
 }
 
 .dashboard-kpis [data-slot='card-header'] {
@@ -320,17 +323,11 @@
 }
 
 .dashboard-kpis [data-slot='card-content'] {
-  --panel-gap: calc(var(--panel-inset) + var(--surface-border-width));
-  --panel-radius: max(0px, var(--radius-card) - var(--panel-gap));
-  margin-top: -8px;
-  /* Borders snap to the same pixel width on all three edges at fractional zoom. */
-  border: var(--panel-inset) solid transparent;
-  border-top: 0;
-  padding: 8px calc(var(--card-spacing) - var(--panel-inset)) calc(var(--card-spacing) - var(--panel-inset));
-  --frame-radius: calc(var(--panel-radius) + var(--panel-inset));
-  border-radius: var(--frame-radius) / var(--panel-radius) var(--panel-radius) var(--frame-radius) var(--frame-radius);
-  background: var(--border-inner) padding-box;
-  box-shadow: inset 0 0 0 1px var(--divider);
+  margin: -8px 1px 1px;
+  padding: 8px calc(var(--card-spacing) - 1px) calc(var(--card-spacing) - 1px);
+  border-radius: calc(var(--radius-card) - 1px);
+  background-color: var(--border-inner);
+  box-shadow: inset 0 1px var(--divider);
 }
 
 .dark .dashboard-kpis [data-slot='card-content'] {
