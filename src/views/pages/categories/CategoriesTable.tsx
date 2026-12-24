@@ -231,7 +231,7 @@ export default function CategoriesTable() {
               <span>Status:</span>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className='borderline' alignItemWithTrigger={false}>
+            <SelectContent filter className='borderline'>
               {statusOptions.map(option => (
                 <SelectItem key={option.value} value={option.value} className='min-h-11'>
                   {option.label}

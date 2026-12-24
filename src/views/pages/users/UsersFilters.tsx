@@ -52,7 +52,7 @@ export default function UsersFilters({
             <span>{filter.label}:</span>
             <SelectValue>{filter.value === 'all' ? 'All' : filter.value}</SelectValue>
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent filter>
             <SelectItem value='all' className='min-h-11'>
               All
             </SelectItem>

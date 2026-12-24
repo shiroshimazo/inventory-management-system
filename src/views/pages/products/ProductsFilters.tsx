@@ -72,7 +72,7 @@ export default function ProductsFilters({
             <span>{field.label}:</span>
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent filter>
             {field.options.map(option => (
               <SelectItem key={option} value={option}>
                 {option}

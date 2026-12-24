@@ -272,7 +272,7 @@ function Filter({ column }: { column: Column<Item, unknown> }) {
           <SelectTrigger id={`${id}-select`} className='w-full'>
             <SelectValue />
           </SelectTrigger>
-          <SelectContent className='p-1'>
+          <SelectContent filter>
             {selectItems.map(item => (
               <SelectItem key={item.value} value={item.value}>
                 {item.label}

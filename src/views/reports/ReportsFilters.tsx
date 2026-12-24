@@ -40,7 +40,7 @@ export default function ReportsFilters({
             <span>Date:</span>
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent filter>
             {REPORT_DATE_PRESETS.map(preset => (
               <SelectItem key={preset.value} value={preset.value} className='min-h-11'>
                 {preset.label}
@@ -65,7 +65,7 @@ export default function ReportsFilters({
             <span>Category:</span>
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent filter>
             {categoryOptions.map(option => (
               <SelectItem key={option.value} value={option.value} className='min-h-11'>
                 {option.label}

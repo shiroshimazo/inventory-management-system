@@ -186,7 +186,7 @@ export default function PurchaseOrdersTable() {
               <span>Status:</span>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent className='borderline purchase-orders' alignItemWithTrigger={false}>
+            <SelectContent filter className='borderline purchase-orders'>
               {statusOptions.map(option => (
                 <SelectItem key={option.value} value={option.value} className='min-h-11'>
                   {option.label}

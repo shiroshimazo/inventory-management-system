@@ -193,7 +193,7 @@ export default function SalesTable() {
               <span>Date:</span>
               <SelectValue />
             </SelectTrigger>
-            <SelectContent align='start' alignItemWithTrigger={false}>
+            <SelectContent filter>
               {datePresets.map(preset => (
                 <SelectItem key={preset.value} value={preset.value} className='min-h-11'>
                   {preset.label}

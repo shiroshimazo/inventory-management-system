@@ -52,11 +52,12 @@ function SelectContent({
   children,
   side = 'bottom',
   sideOffset = 4,
-  align = 'center',
+  filter = false,
+  align = filter ? 'start' : 'center',
   alignOffset = 0,
-  alignItemWithTrigger = true,
+  alignItemWithTrigger = !filter,
   ...props
-}: SelectPrimitive.Popup.Props &
+}: SelectPrimitive.Popup.Props & { filter?: boolean } &
   Pick<SelectPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'>) {
   return (
     <SelectPrimitive.Portal>
@@ -73,6 +74,8 @@ function SelectContent({
           data-align-trigger={alignItemWithTrigger}
           className={cn(
             'bg-popover text-popover-foreground ring-foreground/10 data-[side=bottom]:slide-in-from-top-1 data-[side=inline-end]:slide-in-from-left-1 data-[side=inline-start]:slide-in-from-right-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 data-[side=top]:slide-in-from-bottom-1 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg shadow-md ring-1 duration-200 ease-out',
+            filter &&
+              'p-1 [&_[data-slot=select-item]]:min-h-11 [&_[data-slot=select-item]]:rounded-[calc(var(--radius)-4px)] [&_[data-slot=select-item]]:pr-2 [&_[data-slot=select-indicator]]:hidden',
             className
           )}
           {...props}
@@ -110,6 +113,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
         {children}
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
+        data-slot='select-indicator'
         render={<span className='pointer-events-none absolute right-2 flex size-4 items-center justify-center' />}
       >
         <HugeiconsIcon icon={Tick01Icon} className='pointer-events-none' />
