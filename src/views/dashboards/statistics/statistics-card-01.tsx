@@ -1,3 +1,6 @@
+import { subDays } from 'date-fns'
+
+import { shortDateFmt } from '@/components/charts/chart-formatters'
 import { AreaSparkline, type SparklineBaseProps } from '@/components/charts/sparkline'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
@@ -29,6 +32,12 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
   const lastIndex = data.length - 1
   const selectedIndex = sparklineProps.hoverIndex ?? lastIndex
   const selectedValue = data[selectedIndex]?.value ?? latest
+  const offset = lastIndex - selectedIndex
+  const today = new Date()
+  const selectedDate = statistic.comparison?.interval === 'monthly' && offset > 0
+    ? new Date(today.getFullYear(), today.getMonth() - offset + 1, 0)
+    : subDays(today, offset)
+  const dateLabel = shortDateFmt.format(selectedDate)
 
   function selectPoint(index: number | null) {
     sparklineProps.onHoverChange?.(index, index === null ? null : (data[index] ?? null))
@@ -37,14 +46,19 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
   return (
     <Card size='sm' className='borderline borderline-surface min-w-0 gap-0 py-0'>
       <CardHeader className='grow py-2.5'>
-        <h2 className='flex items-center gap-2 font-normal wrap-anywhere'>
+        <h2 className='flex items-center gap-2 font-semibold wrap-anywhere'>
           <HugeiconsIcon icon={icon} className='size-4 shrink-0' aria-hidden='true' />
           {label}
         </h2>
       </CardHeader>
       <CardContent className='@container flex min-w-0 flex-col gap-1'>
         <div className='flex flex-col gap-1 tabular-nums'>
-          <span className='text-3xl leading-8 font-semibold tracking-tight'>{formatValue(selectedValue)}</span>
+          <div className='flex flex-wrap items-center justify-between gap-x-2'>
+            <span className='text-3xl leading-8 font-semibold tracking-tight'>{formatValue(selectedValue)}</span>
+            {data.length > 0 && (
+              <span className='text-muted-foreground ml-auto text-xs whitespace-nowrap'>{dateLabel}</span>
+            )}
+          </div>
           {data.length > 0 && (
             <div className='flex flex-wrap items-center gap-x-[5px]'>
               <Badge variant={trend.badge} className='@max-[160px]:px-1'>
@@ -79,7 +93,7 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
               max={lastIndex}
               value={selectedIndex}
               aria-label={`Explore ${label} mock trend`}
-              aria-valuetext={`${formatValue(selectedValue)}, point ${selectedIndex + 1} of ${data.length}`}
+              aria-valuetext={`${dateLabel}, ${formatValue(selectedValue)}, point ${selectedIndex + 1} of ${data.length}`}
               onFocus={() => selectPoint(selectedIndex)}
               onChange={event => selectPoint(event.currentTarget.valueAsNumber)}
               onBlur={() => selectPoint(null)}
