@@ -323,6 +323,7 @@
 }
 
 .dashboard-kpis [data-slot='card-content'] {
+  position: relative;
   margin: -8px 1px 1px;
   padding: 8px calc(var(--card-spacing) - 1px) calc(var(--card-spacing) - 1px);
   border-radius: calc(var(--radius-card) - 1px);
@@ -330,12 +331,28 @@
   box-shadow: inset 0 1px var(--divider);
 }
 
+.dashboard-kpis [data-slot='card-content']::before {
+  content: '';
+  position: absolute;
+  inset: 1px 0 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset var(--card-shadow, var(--shadow-xs));
+  mask-image: linear-gradient(black, transparent var(--radius-card));
+}
+
 .dark .dashboard-kpis [data-slot='card-content'] {
   background-color: var(--surface);
 }
 
-table :is(thead, tr, tfoot) {
+table :is(thead, tr, tfoot),
+table:not(.dark *) :is(th, td),
+[data-slot='card']:not(.dark *) .divide-y > * {
   border-block-color: var(--table-divider);
+}
+
+[data-slot='card']:not(.dark *) [data-slot='separator'][data-horizontal] {
+  background-color: var(--table-divider);
 }
 
 .input-default {
