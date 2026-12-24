@@ -91,6 +91,7 @@
 :root {
   /* Borderline light page background (09-DESIGN-TOKENS.md) shared by shell surfaces. */
   --page-bg: #ffffff;
+  --table-divider: #f0f0f0;
   --background: #eeeeee;
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -336,8 +337,8 @@
   background-color: var(--surface);
 }
 
-.dark [data-slot='table-row'] {
-  border-bottom-color: var(--table-divider);
+table :is(thead, tr, tfoot) {
+  border-block-color: var(--table-divider);
 }
 
 .input-default {
