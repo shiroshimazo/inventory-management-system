@@ -25,8 +25,15 @@ export function createSaleSchema(products: FruitProduct[]) {
 }
 export type SaleDraft = z.infer<ReturnType<typeof createSaleSchema>>
 
-export function getDraftSaleLines(draft: SaleDraft, products: FruitProduct[]): SaleLine[] {
+export function getDraftSaleLines(
+  draft: SaleDraft,
+  products: FruitProduct[],
+  existingLines: SaleLine[] = []
+): SaleLine[] {
   return draft.lines.map(line => {
+    const quantity = /^\d+$/.test(line.quantity) && Number.isSafeInteger(Number(line.quantity)) ? Number(line.quantity) : 0
+    const existingLine = existingLines.find(existing => existing.productId === line.productId)
+    if (existingLine) return { ...existingLine, quantity }
     const product = products.find(product => product.id === line.productId)!
     // Preview assumption: pricePerKg supplies the per-item PHP price until catalogue units are reconciled.
     return {
@@ -34,9 +41,23 @@ export function getDraftSaleLines(draft: SaleDraft, products: FruitProduct[]): S
       name: product.name,
       sku: product.sku,
       unitPrice: product.pricePerKg,
-      quantity: /^\d+$/.test(line.quantity) && Number.isSafeInteger(Number(line.quantity)) ? Number(line.quantity) : 0
+      quantity
     }
   })
+}
+
+export function getRestoredSaleProducts(products: FruitProduct[], sale: Sale): FruitProduct[] {
+  return products.map(product => ({
+    ...product,
+    quantity: product.quantity + (sale.lines.find(line => line.productId === product.id)?.quantity ?? 0)
+  }))
+}
+
+function deductSaleStock(products: FruitProduct[], sale: Sale): FruitProduct[] {
+  return products.map(product => ({
+    ...product,
+    quantity: product.quantity - (sale.lines.find(line => line.productId === product.id)?.quantity ?? 0)
+  }))
 }
 
 export function recordSale(draft: SaleDraft, products: FruitProduct[], sales: Sale[]) {
@@ -50,9 +71,19 @@ export function recordSale(draft: SaleDraft, products: FruitProduct[], sales: Sa
     lines: getDraftSaleLines(result.data, products)
   }
   // Single-user preview only; the server must re-check stock and deduct atomically when a backend exists.
-  const remainingProducts = products.map(product => ({
-    ...product,
-    quantity: product.quantity - (sale.lines.find(line => line.productId === product.id)?.quantity ?? 0)
-  }))
+  const remainingProducts = deductSaleStock(products, sale)
   return { success: true as const, data: { sale, products: remainingProducts } }
+}
+
+export function updateSale(draft: SaleDraft, sale: Sale, products: FruitProduct[]) {
+  const restoredProducts = getRestoredSaleProducts(products, sale)
+  const result = createSaleSchema(restoredProducts).safeParse(draft)
+  if (!result.success) return result
+  const updatedSale: Sale = {
+    ...sale,
+    lines: getDraftSaleLines(result.data, restoredProducts, sale.lines)
+  }
+  // Single-user preview only; the server must re-check stock and update the sale atomically when a backend exists.
+  const remainingProducts = deductSaleStock(restoredProducts, updatedSale)
+  return { success: true as const, data: { sale: updatedSale, products: remainingProducts } }
 }

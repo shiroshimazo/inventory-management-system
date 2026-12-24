@@ -13,6 +13,7 @@ import {
   ArrowUp01Icon,
   ArrowUpDownIcon,
   Cancel01Icon,
+  Edit02Icon,
   Search01Icon,
   ViewIcon
 } from '@hugeicons/core-free-icons'
@@ -36,7 +37,7 @@ import {
   type Sale,
   type SaleDatePreset
 } from './SalesData'
-import { recordSale, type SaleDraft } from './SalesSchema'
+import { getRestoredSaleProducts, recordSale, updateSale, type SaleDraft } from './SalesSchema'
 import RecordSaleDialog from './RecordSaleDialog'
 import SaleDetailDialog from './SaleDetailDialog'
 import SalesSummary from './SalesSummary'
@@ -55,6 +56,7 @@ export default function SalesTable() {
   }))
   const inventoryRef = useRef(inventory)
   const [recording, setRecording] = useState(false)
+  const [editingSale, setEditingSale] = useState<Sale | null>(null)
   const [viewingSale, setViewingSale] = useState<Sale | null>(null)
   const [search, setSearch] = useState('')
   const [datePreset, setDatePreset] = useState<SaleDatePreset>('all')
@@ -63,6 +65,7 @@ export default function SalesTable() {
   const recordButtonRef = useRef<HTMLButtonElement>(null)
   const recordReturnFocusRef = useRef<HTMLButtonElement>(null)
   const detailButtonRef = useRef<HTMLButtonElement>(null)
+  const editButtonRef = useRef<HTMLButtonElement>(null)
   const columns = useMemo<ColumnDef<Sale>[]>(
     () => [
       {
@@ -99,6 +102,14 @@ export default function SalesTable() {
                   detailButtonRef.current = trigger
                   setViewingSale(row.original)
                 }
+              },
+              {
+                label: 'Edit',
+                icon: Edit02Icon,
+                onSelect: trigger => {
+                  editButtonRef.current = trigger
+                  setEditingSale(row.original)
+                }
               }
             ]}
           />
@@ -128,6 +139,19 @@ export default function SalesTable() {
     if (result.success) {
       recordReturnFocusRef.current = recordButtonRef.current
       const next = { products: result.data.products, sales: [result.data.sale, ...current.sales] }
+      inventoryRef.current = next
+      setInventory(next)
+    }
+    return result
+  }
+  function saveEditedSale(sale: Sale, draft: SaleDraft) {
+    const current = inventoryRef.current
+    const result = updateSale(draft, sale, current.products)
+    if (result.success) {
+      const next = {
+        products: result.data.products,
+        sales: current.sales.map(item => (item.id === result.data.sale.id ? result.data.sale : item))
+      }
       inventoryRef.current = next
       setInventory(next)
     }
@@ -312,13 +336,18 @@ export default function SalesTable() {
           </TableBody>
         </Table>
       </div>
-      {recording && (
+      {(recording || editingSale) && (
         <RecordSaleDialog
-          products={inventory.products}
-          reference={getNextSaleReference(inventory.sales)}
-          onSave={saveSale}
-          onClose={() => setRecording(false)}
-          returnFocus={recordReturnFocusRef}
+          key={editingSale?.id ?? 'new'}
+          products={editingSale ? getRestoredSaleProducts(inventory.products, editingSale) : inventory.products}
+          reference={editingSale?.reference ?? getNextSaleReference(inventory.sales)}
+          sale={editingSale ?? undefined}
+          onSave={editingSale ? draft => saveEditedSale(editingSale, draft) : saveSale}
+          onClose={() => {
+            setRecording(false)
+            setEditingSale(null)
+          }}
+          returnFocus={editingSale ? editButtonRef : recordReturnFocusRef}
         />
       )}
       <Dialog

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { fruitProducts } from '../products/FruitProductsData.ts'
-import { createSaleSchema, getDraftSaleLines, recordSale } from './SalesSchema.ts'
+import { createSaleSchema, getDraftSaleLines, getRestoredSaleProducts, recordSale, updateSale } from './SalesSchema.ts'
 import {
   seedSales,
   getLineTotal,
@@ -112,4 +112,50 @@ const stale = recordSale(
 )
 assert.equal(stale.success, false)
 assert.equal(stale.error.issues[0].message, 'Only 1 left in Fuji apple.')
-console.log('Sales schema, stock, snapshots, totals, references, search and date checks passed.')
+
+const editedDraft = {
+  lines: [
+    { productId: 'f1', quantity: '12' },
+    { productId: 'f2', quantity: '15' }
+  ]
+}
+const restored = getRestoredSaleProducts(fruitProducts, seedSales[0])
+assert.equal(restored.find(product => product.id === 'f1').quantity, 222)
+assert.equal(restored.find(product => product.id === 'f2').quantity, 345)
+assert.equal(fruitProducts.find(product => product.id === 'f1').quantity, 210, 'restoring does not mutate catalogue')
+const edited = updateSale(editedDraft, seedSales[0], fruitProducts)
+assert.equal(edited.success, true)
+assert.equal(edited.data.sale.id, seedSales[0].id)
+assert.equal(edited.data.sale.reference, seedSales[0].reference)
+assert.equal(edited.data.sale.soldAt, seedSales[0].soldAt)
+assert.equal(edited.data.sale.recordedBy, seedSales[0].recordedBy)
+assert.deepEqual(
+  edited.data.sale.lines.map(line => [line.productId, line.quantity]),
+  [
+    ['f1', 12],
+    ['f2', 15]
+  ]
+)
+assert.equal(edited.data.products.find(product => product.id === 'f1').quantity, 210)
+assert.equal(edited.data.products.find(product => product.id === 'f2').quantity, 330)
+assert.deepEqual(fruitProducts, originalProducts, 'editing does not mutate catalogue')
+assert.equal(
+  updateSale({ lines: [{ productId: 'f1', quantity: '223' }] }, seedSales[0], fruitProducts).success,
+  false
+)
+assert.equal(updateSale({ lines: [] }, seedSales[0], fruitProducts).success, false)
+const pricedProducts = fruitProducts.map(product =>
+  product.id === 'f1' ? { ...product, name: 'Renamed apple', pricePerKg: 99 } : product
+)
+const editedWithNewLine = updateSale(
+  { lines: [...editedDraft.lines, { productId: 'f3', quantity: '2' }] },
+  seedSales[0],
+  pricedProducts
+)
+assert.equal(editedWithNewLine.success, true)
+assert.equal(editedWithNewLine.data.sale.lines.find(line => line.productId === 'f1').name, 'Fuji apple')
+assert.equal(editedWithNewLine.data.sale.lines.find(line => line.productId === 'f1').unitPrice, 3.4)
+assert.equal(editedWithNewLine.data.sale.lines.find(line => line.productId === 'f3').unitPrice, 9.6)
+console.log(
+  'Sales schema, stock, snapshots, edits, totals, references, search and date checks passed.'
+)

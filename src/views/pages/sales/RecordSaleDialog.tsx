@@ -53,12 +53,14 @@ function SaleError({ id, children }: { id: string; children: React.ReactNode }) 
 export default function RecordSaleDialog({
   products,
   reference,
+  sale,
   onSave,
   onClose,
   returnFocus
 }: {
   products: FruitProduct[]
   reference: string
+  sale?: Sale
   onSave: (draft: SaleDraft) => ReturnType<typeof recordSale>
   onClose: () => void
   returnFocus: RefObject<HTMLButtonElement | null>
@@ -72,18 +74,22 @@ export default function RecordSaleDialog({
   const form = useForm<SaleDraft>({
     resolver: zodResolver(createSaleSchema(products)),
     mode: 'onTouched',
-    defaultValues: { lines: [] }
+    defaultValues: {
+      lines: sale
+        ? sale.lines.map(line => ({ productId: line.productId, quantity: String(line.quantity) }))
+        : []
+    }
   })
   const { fields, append, remove } = useFieldArray({ control: form.control, name: 'lines' })
   useWatch({ control: form.control, name: 'lines' })
   const lines = form.getValues('lines')
   const { errors } = form.formState
   const preview: Sale = {
-    id: 'preview',
+    id: sale?.id ?? 'preview',
     reference,
-    soldAt: getSaleTimestamp(),
-    recordedBy: CURRENT_USER_NAME,
-    lines: getDraftSaleLines({ lines }, products)
+    soldAt: sale?.soldAt ?? getSaleTimestamp(),
+    recordedBy: sale?.recordedBy ?? CURRENT_USER_NAME,
+    lines: getDraftSaleLines({ lines }, products, sale?.lines)
   }
 
   function focusItems() {
@@ -100,7 +106,7 @@ export default function RecordSaleDialog({
     focusSaleContent(index < 0 ? 'sale-product' : `sale-quantity-${fields[index].id}`)
   }
   function requestClose() {
-    if (lines.length) {
+    if (form.formState.isDirty) {
       setDiscarding(true)
       focusSaleContent('sale-keep-editing')
     } else onClose()
@@ -123,7 +129,7 @@ export default function RecordSaleDialog({
       return
     }
     onClose()
-    toast.success(`Sale ${result.data.sale.reference} recorded.`)
+    toast.success(`Sale ${result.data.sale.reference} ${sale ? 'updated' : 'recorded'}.`)
   }, showErrors)
 
   return (
@@ -135,15 +141,30 @@ export default function RecordSaleDialog({
     >
       <DialogContent
         initialFocus={() => document.getElementById('sale-product')}
-        finalFocus={returnFocus}
+        finalFocus={
+          sale
+            ? () => {
+                requestAnimationFrame(() =>
+                  (returnFocus.current?.isConnected ? returnFocus.current : document.getElementById('sale-search'))?.focus()
+                )
+                return false
+              }
+            : returnFocus
+        }
         className='max-h-[85vh] overflow-y-auto duration-200 ease-out motion-reduce:animate-none sm:max-w-xl [&>[data-slot=dialog-close]]:size-11'
       >
         <DialogHeader>
-          <DialogTitle className='text-xl font-semibold'>{discarding ? 'Discard this sale?' : 'Record sale'}</DialogTitle>
+          <DialogTitle className='text-xl font-semibold'>
+            {discarding ? (sale ? 'Discard changes?' : 'Discard this sale?') : sale ? 'Edit sale' : 'Record sale'}
+          </DialogTitle>
           <DialogDescription>
             {discarding
-              ? 'The items you added will be lost.'
-              : 'Add products and quantities. Stock updates when you save.'}
+              ? sale
+                ? 'Your changes will be lost.'
+                : 'The items you added will be lost.'
+              : sale
+                ? 'Update products and quantities. Stock adjusts when you save.'
+                : 'Add products and quantities. Stock updates when you save.'}
           </DialogDescription>
         </DialogHeader>
         {discarding ? (
@@ -166,7 +187,7 @@ export default function RecordSaleDialog({
           </div>
         ) : (
           <>
-            <nav aria-label='Record sale progress'>
+            <nav aria-label={sale ? 'Edit sale progress' : 'Record sale progress'}>
               <Stepper value={step} onValueChange={focusItems}>
                 {['Items', 'Review'].map((label, index) => (
                   <StepperItem key={label} step={index + 1} disabled={index + 1 >= step} className='not-last:flex-1'>
@@ -338,7 +359,7 @@ export default function RecordSaleDialog({
                               />
                             </div>
                             <p className='text-muted-foreground tabular-nums'>
-                              {priceFormatter.format(product.pricePerKg)} each
+                              {priceFormatter.format(preview.lines[index].unitPrice)} each
                             </p>
                             <p className='max-w-full text-right break-words tabular-nums'>
                               {priceFormatter.format(getLineTotal(preview.lines[index]))}
@@ -371,7 +392,7 @@ export default function RecordSaleDialog({
                     </div>
                     <div>
                       <dt className='text-muted-foreground'>Recorded by</dt>
-                      <dd>{CURRENT_USER_NAME}</dd>
+                      <dd>{preview.recordedBy}</dd>
                     </div>
                   </dl>
                   <SaleSummary sale={preview} />
@@ -387,7 +408,7 @@ export default function RecordSaleDialog({
                   </Button>
                 )}
                 <Button type='submit' className='h-11' disabled={form.formState.isSubmitting}>
-                  {step === 1 ? 'Continue' : 'Record sale'}
+                  {step === 1 ? 'Continue' : sale ? 'Save sale' : 'Record sale'}
                 </Button>
               </div>
             </form>
