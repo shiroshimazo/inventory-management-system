@@ -7,8 +7,6 @@
 }
 
 .purchase-orders [data-slot='button']:where(:not(.filter-toolbar *)),
-.purchase-orders [data-slot='input']:where(:not(.filter-toolbar *)),
-.purchase-orders [data-slot='select-trigger']:where(:not(.filter-toolbar *)),
 .purchase-orders[data-slot='dialog-content'],
 .purchase-orders[data-slot='select-content'] {
   border: 1px solid var(--border-outer);
@@ -32,12 +30,6 @@
   transition: border-color 150ms ease-out;
 }
 
-.purchase-orders form [data-slot='input'],
-.purchase-orders form [data-slot='select-trigger'] {
-  border-color: transparent;
-  box-shadow: none;
-}
-
 .purchase-orders [data-slot='input']:focus-visible,
 .purchase-orders [data-slot='select-trigger']:focus-visible {
   border-color: var(--focus-border);
@@ -50,7 +42,6 @@
 .purchase-orders [data-slot='input'][aria-invalid='true'],
 .purchase-orders [data-slot='select-trigger'][aria-invalid='true'] {
   border-color: var(--error-border);
-  box-shadow: none;
 }
 
 .purchase-orders input::placeholder {

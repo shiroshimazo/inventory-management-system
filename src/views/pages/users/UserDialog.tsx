@@ -88,7 +88,7 @@ export default function UserDialog({
                       >
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent className='animate-none shadow-none'>
+                      <SelectContent belowTrigger className='animate-none shadow-none'>
                         {options.map(option => (
                           <SelectItem key={option} value={option} className='min-h-11'>
                             {option}

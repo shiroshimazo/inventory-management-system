@@ -57,9 +57,10 @@ function SelectContent({
   filter = false,
   align = filter ? 'start' : 'center',
   alignOffset = 0,
-  alignItemWithTrigger = !filter,
+  belowTrigger = false,
+  alignItemWithTrigger = !filter && !belowTrigger,
   ...props
-}: SelectPrimitive.Popup.Props & { filter?: boolean } & Pick<
+}: SelectPrimitive.Popup.Props & { filter?: boolean; belowTrigger?: boolean } & Pick<
     SelectPrimitive.Positioner.Props,
     'align' | 'alignOffset' | 'side' | 'sideOffset' | 'alignItemWithTrigger'
   >) {
@@ -67,6 +68,7 @@ function SelectContent({
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
         side={side}
+        collisionAvoidance={belowTrigger ? { side: 'none' } : undefined}
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}

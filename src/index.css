@@ -357,6 +357,20 @@
   background-color: var(--surface);
 }
 
+[data-slot='dialog-content'] :is([data-slot='input'], [data-slot='textarea'], [data-slot='input-group'], [data-slot='select-trigger']) {
+  border-color: #e6e8ea;
+  box-shadow: var(--shadow-xs);
+
+  &:focus-within {
+    border-color: var(--foreground);
+  }
+
+  &[aria-invalid='true'],
+  &:has([aria-invalid='true']) {
+    border-color: var(--destructive);
+  }
+}
+
 .filter-toolbar :is([data-slot='input'], [data-slot='input-group'], [data-slot='select-trigger']),
 .filter-toolbar > button,
 .toolbar-action {

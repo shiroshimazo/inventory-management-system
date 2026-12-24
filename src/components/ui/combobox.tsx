@@ -87,13 +87,17 @@ function ComboboxContent({
   align = 'start',
   alignOffset = 0,
   anchor,
+  belowTrigger = false,
   ...props
-}: ComboboxPrimitive.Popup.Props &
-  Pick<ComboboxPrimitive.Positioner.Props, 'side' | 'align' | 'sideOffset' | 'alignOffset' | 'anchor'>) {
+}: ComboboxPrimitive.Popup.Props & { belowTrigger?: boolean } & Pick<
+    ComboboxPrimitive.Positioner.Props,
+    'side' | 'align' | 'sideOffset' | 'alignOffset' | 'anchor'
+  >) {
   return (
     <ComboboxPrimitive.Portal>
       <ComboboxPrimitive.Positioner
         side={side}
+        collisionAvoidance={belowTrigger ? { side: 'none' } : undefined}
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}

@@ -99,7 +99,7 @@ export default function CategoryDialog({
                 >
                   <SelectValue placeholder='Choose status' />
                 </SelectTrigger>
-                <SelectContent className='animate-none shadow-none'>
+                <SelectContent belowTrigger className='animate-none shadow-none'>
                   {CATEGORY_STATUSES.map(status => (
                     <SelectItem key={status} value={status} className='min-h-11'>
                       {status}

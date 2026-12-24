@@ -58,7 +58,7 @@ export default function PurchaseOrderField({
           <SelectTrigger {...accessibility} ref={field.ref} onBlur={field.onBlur} className='w-full'>
             <SelectValue placeholder={placeholder} />
           </SelectTrigger>
-          <SelectContent className='borderline purchase-orders' alignItemWithTrigger={false}>
+          <SelectContent belowTrigger className='borderline purchase-orders'>
             {options.map(option => (
               <SelectItem key={option.value} value={option.value} className='min-h-11'>
                 {option.label}

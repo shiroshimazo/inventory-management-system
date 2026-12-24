@@ -205,7 +205,7 @@ export default function AddProductDialog({
                         >
                           <SelectValue placeholder={productFieldPlaceholders.category} />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent belowTrigger>
                           {productCategories.map(category => (
                             <SelectItem key={category} value={category}>
                               {category}

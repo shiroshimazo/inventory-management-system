@@ -220,7 +220,7 @@ export default function RecordSaleDialog({
                         aria-describedby='sale-lines-error'
                         className='has-[[data-slot=input-group-control]:focus-visible]:border-foreground h-11 w-full shadow-xs has-[[data-slot=input-group-control]:focus-visible]:ring-0 has-[[data-slot][aria-invalid=true]]:ring-0 [&_input]:h-11'
                       />
-                      <ComboboxContent className='duration-200 ease-out motion-reduce:animate-none'>
+                      <ComboboxContent belowTrigger className='duration-200 ease-out motion-reduce:animate-none'>
                         <ComboboxEmpty>No products match your search.</ComboboxEmpty>
                         <ComboboxList>
                           {(product: FruitProduct) => {
