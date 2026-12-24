@@ -8,6 +8,7 @@ import { Combobox as ComboboxPrimitive } from '@base-ui/react'
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
 import { Cancel01Icon, ChevronDownIcon, Tick01Icon } from '@hugeicons/core-free-icons'
 
+import { HideOptionCheckContext } from './HideOptionCheckContext'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group'
@@ -135,21 +136,26 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
 }
 
 function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.Props) {
+  const hideCheck = React.useContext(HideOptionCheckContext)
+
   return (
     <ComboboxPrimitive.Item
       data-slot='combobox-item'
       className={cn(
         "dropdown-option flex w-full cursor-default items-center gap-2 py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        hideCheck && 'pr-2',
         className
       )}
       {...props}
     >
       {children}
-      <ComboboxPrimitive.ItemIndicator
-        render={<span className='pointer-events-none absolute right-2 flex size-4 items-center justify-center' />}
-      >
-        <HugeiconsIcon icon={Tick01Icon} className='pointer-events-none' />
-      </ComboboxPrimitive.ItemIndicator>
+      {!hideCheck && (
+        <ComboboxPrimitive.ItemIndicator
+          render={<span className='pointer-events-none absolute right-2 flex size-4 items-center justify-center' />}
+        >
+          <HugeiconsIcon icon={Tick01Icon} className='pointer-events-none' />
+        </ComboboxPrimitive.ItemIndicator>
+      )}
     </ComboboxPrimitive.Item>
   )
 }

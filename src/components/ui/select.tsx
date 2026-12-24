@@ -8,10 +8,10 @@ import { Select as SelectPrimitive } from '@base-ui/react/select'
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
 import { ChevronDownIcon, ChevronUpIcon, Tick01Icon } from '@hugeicons/core-free-icons'
 
+import { HideOptionCheckContext } from './HideOptionCheckContext'
 import { cn } from '@/lib/utils'
 
 const Select = SelectPrimitive.Root
-const FilterContext = React.createContext(false)
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return <SelectPrimitive.Group data-slot='select-group' className={cn('scroll-my-1', className)} {...props} />
@@ -88,7 +88,7 @@ function SelectContent({
           <SelectScrollUpButton />
           <SelectPrimitive.List>
             <DropdownHighlight />
-            <FilterContext.Provider value={filter}>{children}</FilterContext.Provider>
+            {filter ? <HideOptionCheckContext value={true}>{children}</HideOptionCheckContext> : children}
           </SelectPrimitive.List>
           <SelectScrollDownButton />
         </SelectPrimitive.Popup>
@@ -108,14 +108,14 @@ function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) 
 }
 
 function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Props) {
-  const filter = React.useContext(FilterContext)
+  const hideCheck = React.useContext(HideOptionCheckContext)
 
   return (
     <SelectPrimitive.Item
       data-slot='select-item'
       className={cn(
         "dropdown-option flex w-full cursor-default items-center gap-2 py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
-        filter && 'pr-2',
+        hideCheck && 'pr-2',
         className
       )}
       {...props}
@@ -123,7 +123,7 @@ function SelectItem({ className, children, ...props }: SelectPrimitive.Item.Prop
       <SelectPrimitive.ItemText className='flex flex-1 shrink-0 gap-2 whitespace-nowrap'>
         {children}
       </SelectPrimitive.ItemText>
-      {!filter && (
+      {!hideCheck && (
         <SelectPrimitive.ItemIndicator
           render={<span className='pointer-events-none absolute right-2 flex size-4 items-center justify-center' />}
         >

@@ -7,6 +7,7 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { HugeiconsIcon } from '@/components/ui/hugeicons'
 import { Cancel01Icon } from '@hugeicons/core-free-icons'
 
+import { HideOptionCheckContext } from './HideOptionCheckContext'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 
@@ -58,7 +59,7 @@ function DialogContent({
         )}
         {...props}
       >
-        {children}
+        <HideOptionCheckContext value={true}>{children}</HideOptionCheckContext>
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot='dialog-close'
