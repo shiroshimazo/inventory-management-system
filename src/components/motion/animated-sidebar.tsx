@@ -747,7 +747,7 @@ export const AnimatedSidebarMenu = forwardRef<HTMLUListElement, HTMLAttributes<H
         ref={forwardedRef as React.Ref<HTMLElement>}
         as='ul'
         inset={0}
-        pillClassName='rounded-lg bg-white dark:bg-muted/70'
+        pillClassName='sidebar-menu-highlight rounded-lg bg-white dark:bg-muted/70'
         pillContainerClassName='inset-y-auto top-0 h-10 dark:h-9'
         data-slot='sidebar-menu'
         className={cn(
@@ -870,7 +870,7 @@ export function AnimatedSidebarMenuSubButton({
 
   const interactiveClassName = cn(
     'flex min-h-8 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-xs outline-none',
-    'text-muted-foreground transition-colors hover:bg-white hover:text-foreground dark:hover:bg-muted/60',
+    'text-muted-foreground transition-[color] hover:bg-white hover:text-foreground dark:transition-colors dark:hover:bg-muted/60',
     'focus-visible:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring',
     !disabled && 'hover:font-semibold',
     isActive && 'bg-white text-foreground font-semibold dark:bg-muted/70',
