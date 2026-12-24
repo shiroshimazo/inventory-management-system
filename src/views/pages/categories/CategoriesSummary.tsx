@@ -12,6 +12,12 @@ export default function CategoriesSummary({ categories }: { categories: Category
       icon: Tag01Icon
     },
     {
+      label: 'Total products',
+      description: 'Products assigned to these categories.',
+      value: categories.reduce((total, category) => total + getProductCount(category.name), 0),
+      icon: PackageIcon
+    },
+    {
       label: 'Active',
       description: 'Categories marked active.',
       value: categories.filter(category => category.status === 'Active').length,
@@ -23,12 +29,6 @@ export default function CategoriesSummary({ categories }: { categories: Category
       value: categories.filter(category => category.status === 'Inactive').length,
       icon: CancelCircleIcon,
       trend: 'down'
-    },
-    {
-      label: 'Total products',
-      description: 'Products assigned to these categories.',
-      value: categories.reduce((total, category) => total + getProductCount(category.name), 0),
-      icon: PackageIcon
     }
   ])
 
