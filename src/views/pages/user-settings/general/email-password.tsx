@@ -99,6 +99,7 @@ const EmailPass = () => {
                 <Button
                   variant='ghost'
                   size='icon'
+                  aria-label={isVisible ? 'Hide password' : 'Show password'}
                   onClick={() => setIsVisible(prevState => !prevState)}
                   className='text-muted-foreground focus-visible:ring-ring/50 rounded-l-lg hover:bg-transparent'
                 >
@@ -125,6 +126,7 @@ const EmailPass = () => {
                 <Button
                   variant='ghost'
                   size='icon'
+                  aria-label={isVisible ? 'Hide password' : 'Show password'}
                   onClick={toggleVisibility}
                   className='text-muted-foreground focus-visible:ring-ring/50 rounded-l-lg hover:bg-transparent'
                 >

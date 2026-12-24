@@ -31,11 +31,38 @@ export default function ProductsSummary({ products }: { products: FruitProduct[]
   }
 
   const summary = withMockStatisticsHistory([
-    { label: 'Fruit products', value: products.length, icon: fruitProductsIcon },
-    { label: 'Total stock units', value: totalStock, icon: BoxesIcon },
-    { label: 'In stock', value: statusCounts['In stock'], icon: PackageIcon },
-    { label: 'Low stock', value: statusCounts['Low stock'], icon: lowStockIcon, trend: 'down' },
-    { label: 'Out of stock', value: statusCounts['Out of stock'], icon: PackageOutOfStockIcon, trend: 'down' }
+    {
+      label: 'Fruit products',
+      description: 'Distinct products in the fruit catalog.',
+      value: products.length,
+      icon: fruitProductsIcon
+    },
+    {
+      label: 'Total stock units',
+      description: 'Units on hand across all products.',
+      value: totalStock,
+      icon: BoxesIcon
+    },
+    {
+      label: 'In stock',
+      description: 'Products at or above their reorder level.',
+      value: statusCounts['In stock'],
+      icon: PackageIcon
+    },
+    {
+      label: 'Low stock',
+      description: 'Products with units left below their reorder level.',
+      value: statusCounts['Low stock'],
+      icon: lowStockIcon,
+      trend: 'down'
+    },
+    {
+      label: 'Out of stock',
+      description: 'Products with no units left.',
+      value: statusCounts['Out of stock'],
+      icon: PackageOutOfStockIcon,
+      trend: 'down'
+    }
   ])
 
   return <StatisticsGrid label='Inventory summary' statistics={summary} className='sm:grid-cols-2 xl:grid-cols-5' />

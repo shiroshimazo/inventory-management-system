@@ -33,32 +33,61 @@ export default function ReportsSummary({
     {
       icon: ShoppingCart01Icon,
       label: 'Sales',
+      description: 'Revenue from sales matching the report filters.',
       value: sales.revenueCentavos,
       formatValue: formatCentavos
     },
-    { icon: ClipboardIcon, label: 'Orders', value: sales.orderCount, formatValue: formatCount },
+    {
+      icon: ClipboardIcon,
+      label: 'Orders',
+      description: 'Sales records matching the report filters.',
+      value: sales.orderCount,
+      formatValue: formatCount
+    },
     {
       icon: ShoppingCart01Icon,
       label: 'Avg order',
+      description: 'Filtered sales revenue divided by the number of sales.',
       value: sales.averageOrderCentavos,
       formatValue: formatCentavos
     },
     {
       icon: PackageIcon,
       label: 'Stock value',
+      description: 'Stock quantity multiplied by catalog price, summed across products.',
       value: inventory.inventoryValueCentavos,
       formatValue: formatCentavos
     },
-    { icon: PackageIcon, label: 'Units', value: inventory.totalUnits, formatValue: formatCount },
-    { icon: Alert02Icon, label: 'Low stock', value: inventory.lowStockCount, formatValue: formatCount, trend: 'down' },
+    {
+      icon: PackageIcon,
+      label: 'Units',
+      description: 'Units on hand in the selected categories.',
+      value: inventory.totalUnits,
+      formatValue: formatCount
+    },
+    {
+      icon: Alert02Icon,
+      label: 'Low stock',
+      description: 'Products with units left below their reorder level.',
+      value: inventory.lowStockCount,
+      formatValue: formatCount,
+      trend: 'down'
+    },
     {
       icon: PackageRemoveIcon,
       label: 'Out of stock',
+      description: 'Products with no units left.',
       value: inventory.outOfStockCount,
       formatValue: formatCount,
       trend: 'down'
     },
-    { icon: ClipboardIcon, label: 'PO spend', value: poSpendCentavos, formatValue: formatCentavos }
+    {
+      icon: ClipboardIcon,
+      label: 'PO spend',
+      description: 'Value of matching purchase orders across all statuses.',
+      value: poSpendCentavos,
+      formatValue: formatCentavos
+    }
   ])
 
   return <StatisticsGrid label='Report statistics' statistics={statistics} className='sm:grid-cols-2 xl:grid-cols-4' />

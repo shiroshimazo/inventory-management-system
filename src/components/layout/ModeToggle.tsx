@@ -14,7 +14,7 @@ const ModeToggle = () => {
   }
 
   return (
-    <Button variant='ghost' size='icon' className='relative' onClick={handleModeChange}>
+    <Button variant='ghost' size='icon' aria-label='Toggle theme' className='relative' onClick={handleModeChange}>
       <HugeiconsIcon icon={MoonStarIcon} className='scale-100 dark:scale-0' />
       <HugeiconsIcon icon={Sun01Icon} className='absolute scale-0 dark:scale-100' />
       <span className='sr-only'>Toggle theme</span>

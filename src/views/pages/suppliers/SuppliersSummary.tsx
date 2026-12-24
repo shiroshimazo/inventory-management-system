@@ -11,6 +11,7 @@ export default function SuppliersSummary({ suppliers }: { suppliers: Supplier[] 
   const summary: Statistic[] = [
     {
       label: 'Total suppliers',
+      description: 'All suppliers, including those without recent deliveries.',
       value: suppliers.length,
       icon: Building02Icon,
       data: totals,
@@ -18,6 +19,7 @@ export default function SuppliersSummary({ suppliers }: { suppliers: Supplier[] 
     },
     {
       label: 'Active suppliers',
+      description: 'Suppliers with a delivery in the past 30 days.',
       value: active.at(-1)!.value,
       icon: DeliveryTruck01Icon,
       data: active,
@@ -25,6 +27,7 @@ export default function SuppliersSummary({ suppliers }: { suppliers: Supplier[] 
     },
     {
       label: 'Inactive suppliers',
+      description: 'Suppliers with no deliveries in the past 30 days.',
       value: inactive.at(-1)!.value,
       icon: UserMinus01Icon,
       data: inactive,
@@ -32,6 +35,7 @@ export default function SuppliersSummary({ suppliers }: { suppliers: Supplier[] 
     },
     {
       label: 'Purchases this month',
+      description: 'Cost of deliveries received since the start of this month.',
       value: spending.at(-1)!.value,
       icon: Money01Icon,
       data: spending,

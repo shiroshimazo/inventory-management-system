@@ -7,11 +7,23 @@ export default function SalesSummary({ sales }: { sales: Sale[] }) {
   const unitsSold = sales.reduce((total, sale) => total + getSaleItemCount(sale), 0)
   const salesTotal = sales.reduce((total, sale) => total + getSaleTotal(sale), 0)
   const summary = withMockStatisticsHistory([
-    { label: 'Sales records', value: sales.length, icon: Invoice01Icon },
-    { label: 'Units sold', value: unitsSold, icon: BoxesIcon },
-    { label: 'Total sales', value: salesTotal, icon: Money01Icon, formatValue: priceFormatter.format },
+    {
+      label: 'Sales records',
+      description: 'Number of recorded sales, regardless of item count.',
+      value: sales.length,
+      icon: Invoice01Icon
+    },
+    { label: 'Units sold', description: 'Total item quantity across all sales.', value: unitsSold, icon: BoxesIcon },
+    {
+      label: 'Total sales',
+      description: 'Combined value of all recorded sales.',
+      value: salesTotal,
+      icon: Money01Icon,
+      formatValue: priceFormatter.format
+    },
     {
       label: 'Average sale value',
+      description: 'Total sales divided by the number of sales records.',
       value: sales.length ? salesTotal / sales.length : 0,
       icon: Calculator01Icon,
       formatValue: priceFormatter.format

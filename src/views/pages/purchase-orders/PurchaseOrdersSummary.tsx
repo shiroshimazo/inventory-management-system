@@ -18,9 +18,15 @@ const statusIcons = {
 
 export default function PurchaseOrdersSummary({ orders }: { orders: PurchaseOrder[] }) {
   const summary = withMockStatisticsHistory([
-    { label: 'Total orders', value: orders.length, icon: Invoice01Icon },
+    {
+      label: 'Total orders',
+      description: 'Purchase orders across all statuses.',
+      value: orders.length,
+      icon: Invoice01Icon
+    },
     ...purchaseOrderStatuses.map(status => ({
       label: status,
+      description: `Purchase orders marked as ${status}.`,
       value: orders.filter(order => order.status === status).length,
       icon: statusIcons[status]
     }))

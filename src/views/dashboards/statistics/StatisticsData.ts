@@ -4,6 +4,7 @@ export type StatisticsPoint = { value: number }
 
 export type Statistic = {
   label: string
+  description: string
   icon: IconSvgElement
   value: number
   data: readonly StatisticsPoint[]

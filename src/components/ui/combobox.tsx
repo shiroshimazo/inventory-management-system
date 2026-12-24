@@ -34,7 +34,9 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
   return (
     <ComboboxPrimitive.Clear
       data-slot='combobox-clear'
-      render={<InputGroupButton variant='ghost' size='icon-xs' />}
+      render={
+        <InputGroupButton tooltip='Clear selection' aria-label='Clear selection' variant='ghost' size='icon-xs' />
+      }
       className={cn(className)}
       {...props}
     >
@@ -62,6 +64,8 @@ function ComboboxInput({
           <InputGroupButton
             size='icon-xs'
             variant='ghost'
+            tooltip='Toggle options'
+            aria-label='Toggle options'
             render={<ComboboxTrigger />}
             data-slot='input-group-button'
             className='group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent'
@@ -219,7 +223,7 @@ function ComboboxChip({
       {children}
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
-          render={<Button variant='ghost' size='icon-xs' />}
+          render={<Button aria-label='Remove selection' variant='ghost' size='icon-xs' />}
           className='-ml-1 opacity-50 hover:opacity-100'
           data-slot='combobox-chip-remove'
         >

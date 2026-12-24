@@ -17,11 +17,39 @@ import {
 const summary = getInventorySummary(inventoryProducts, purchaseOrders)
 const revenue = seedSales.reduce((total, sale) => total + getSaleTotal(sale), 0)
 const statistics = withMockStatisticsHistory([
-  { icon: Money01Icon, label: 'Revenue', value: revenue, formatValue: priceFormatter.format },
-  { icon: PackageIcon, label: 'Total Products', value: summary.totalProducts },
-  { icon: Alert02Icon, label: 'Low Stock Items', value: summary.lowStockItems, trend: 'down' },
-  { icon: PackageRemoveIcon, label: 'Out of Stock', value: summary.outOfStock, trend: 'down' },
-  { icon: ClipboardIcon, label: 'Pending Orders', value: summary.pendingPurchaseOrders }
+  {
+    icon: Money01Icon,
+    label: 'Revenue',
+    description: 'Total value of all recorded sales.',
+    value: revenue,
+    formatValue: priceFormatter.format
+  },
+  {
+    icon: PackageIcon,
+    label: 'Total Products',
+    description: 'Distinct products in the inventory snapshot.',
+    value: summary.totalProducts
+  },
+  {
+    icon: Alert02Icon,
+    label: 'Low Stock Items',
+    description: 'Products below their reorder level, including empty stock.',
+    value: summary.lowStockItems,
+    trend: 'down'
+  },
+  {
+    icon: PackageRemoveIcon,
+    label: 'Out of Stock',
+    description: 'Products with no units left.',
+    value: summary.outOfStock,
+    trend: 'down'
+  },
+  {
+    icon: ClipboardIcon,
+    label: 'Pending Orders',
+    description: 'Purchase orders awaiting completion.',
+    value: summary.pendingPurchaseOrders
+  }
 ])
 
 function InventoryDashboard() {
@@ -31,7 +59,9 @@ function InventoryDashboard() {
         <h1 id='inventory-dashboard-title' className='text-3xl font-semibold'>
           Inventory dashboard
         </h1>
-        <p className='text-muted-foreground text-sm'>Mock data · Inventory snapshot 10 Nov 2026 · Revenue from all sales</p>
+        <p className='text-muted-foreground text-sm'>
+          Mock data · Inventory snapshot 10 Nov 2026 · Revenue from all sales
+        </p>
       </header>
       <StatisticsGrid label='Inventory statistics' statistics={statistics} className='sm:grid-cols-2 xl:grid-cols-5' />
       <div className='grid items-stretch gap-6 xl:grid-cols-3'>

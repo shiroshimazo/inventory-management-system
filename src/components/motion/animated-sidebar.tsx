@@ -22,6 +22,7 @@ import {
 import { createPortal } from 'react-dom'
 import { SharedLayoutBg } from '@/components/motion/shared-layout-bg'
 import { EASE_DRAWER, EASE_OUT, SPRING_LAYOUT, SPRING_PRESS } from '@/lib/ease'
+import { TooltipHint } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 
 const MotionLink = createLink(motion.a)
@@ -507,7 +508,7 @@ export const AnimatedSidebar = forwardRef<HTMLElement, AnimatedSidebarProps>(fun
         }}
         transition={context.reduce ? REDUCED_TRANSITION : PANEL_TRANSITION}
         className={cn(
-          'bg-(--page-bg) sticky top-0 flex h-svh w-full flex-col overflow-hidden',
+          'sticky top-0 flex h-svh w-full flex-col overflow-hidden bg-(--page-bg)',
           collapsible === 'offcanvas' && 'w-[var(--sidebar-width)]',
           variant === 'sidebar' && (side === 'left' ? 'border-border border-r' : 'border-border border-l'),
           variant === 'floating' && 'border-border m-2 h-[calc(100svh-1rem)] rounded-lg border shadow-sm',
@@ -531,28 +532,30 @@ export const AnimatedSidebarTrigger = forwardRef<HTMLButtonElement, AnimatedSide
     const expanded = context.isMobile ? context.openMobile : context.open
 
     return (
-      <button
-        {...props}
-        ref={node => {
-          context.triggerRef.current = node
-          if (typeof forwardedRef === 'function') forwardedRef(node)
-          else if (forwardedRef) forwardedRef.current = node
-        }}
-        type={type}
-        aria-label={props['aria-label'] ?? 'Toggle sidebar'}
-        aria-expanded={expanded}
-        data-slot='sidebar-trigger'
-        data-state={expanded ? 'expanded' : 'collapsed'}
-        onClick={event => {
-          onClick?.(event)
-          if (!event.defaultPrevented) context.toggleSidebar()
-        }}
-        className={cn(
-          'inline-flex size-10 shrink-0 items-center justify-center rounded-lg outline-none',
-          'focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2',
-          className
-        )}
-      />
+      <TooltipHint text={props['aria-label'] ?? 'Toggle sidebar'} side='bottom'>
+        <button
+          {...props}
+          ref={node => {
+            context.triggerRef.current = node
+            if (typeof forwardedRef === 'function') forwardedRef(node)
+            else if (forwardedRef) forwardedRef.current = node
+          }}
+          type={type}
+          aria-label={props['aria-label'] ?? 'Toggle sidebar'}
+          aria-expanded={expanded}
+          data-slot='sidebar-trigger'
+          data-state={expanded ? 'expanded' : 'collapsed'}
+          onClick={event => {
+            onClick?.(event)
+            if (!event.defaultPrevented) context.toggleSidebar()
+          }}
+          className={cn(
+            'inline-flex size-10 shrink-0 items-center justify-center rounded-lg outline-none',
+            'focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2',
+            className
+          )}
+        />
+      </TooltipHint>
     )
   }
 )
@@ -564,23 +567,25 @@ export const AnimatedSidebarClose = forwardRef<HTMLButtonElement, AnimatedSideba
     const context = useAnimatedSidebar()
 
     return (
-      <button
-        {...props}
-        ref={forwardedRef}
-        type={type}
-        aria-label={props['aria-label'] ?? 'Close sidebar'}
-        onClick={event => {
-          onClick?.(event)
-          if (event.defaultPrevented) return
-          if (context.isMobile) context.setOpenMobile(false)
-          else context.setOpen(false)
-        }}
-        className={cn(
-          'inline-flex size-10 shrink-0 items-center justify-center rounded-lg outline-none',
-          'focus-visible:ring-ring focus-visible:ring-2',
-          className
-        )}
-      />
+      <TooltipHint text={props['aria-label'] ?? 'Close sidebar'} side='bottom'>
+        <button
+          {...props}
+          ref={forwardedRef}
+          type={type}
+          aria-label={props['aria-label'] ?? 'Close sidebar'}
+          onClick={event => {
+            onClick?.(event)
+            if (event.defaultPrevented) return
+            if (context.isMobile) context.setOpenMobile(false)
+            else context.setOpen(false)
+          }}
+          className={cn(
+            'inline-flex size-10 shrink-0 items-center justify-center rounded-lg outline-none',
+            'focus-visible:ring-ring focus-visible:ring-2',
+            className
+          )}
+        />
+      </TooltipHint>
     )
   }
 )
@@ -595,25 +600,26 @@ export const AnimatedSidebarRail = forwardRef<HTMLButtonElement, AnimatedSidebar
   const panel = useAnimatedSidebarPanel()
 
   return (
-    <button
-      {...props}
-      ref={forwardedRef}
-      type={type}
-      data-side={panel.side}
-      aria-label={props['aria-label'] ?? 'Toggle sidebar'}
-      title='Toggle sidebar'
-      tabIndex={-1}
-      onClick={event => {
-        onClick?.(event)
-        if (!event.defaultPrevented) context.toggleSidebar()
-      }}
-      className={cn(
-        'absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 outline-none md:block',
-        'hover:after:bg-border after:absolute after:inset-y-0 after:left-1/2 after:w-px after:bg-transparent after:transition-colors',
-        'data-[side=left]:left-full data-[side=right]:right-0 data-[side=right]:translate-x-1/2',
-        className
-      )}
-    />
+    <TooltipHint text={props['aria-label'] ?? 'Toggle sidebar'} side='right'>
+      <button
+        {...props}
+        ref={forwardedRef}
+        type={type}
+        data-side={panel.side}
+        aria-label={props['aria-label'] ?? 'Toggle sidebar'}
+        tabIndex={-1}
+        onClick={event => {
+          onClick?.(event)
+          if (!event.defaultPrevented) context.toggleSidebar()
+        }}
+        className={cn(
+          'absolute inset-y-0 z-20 hidden w-4 -translate-x-1/2 outline-none md:block',
+          'hover:after:bg-border after:absolute after:inset-y-0 after:left-1/2 after:w-px after:bg-transparent after:transition-colors',
+          'data-[side=left]:left-full data-[side=right]:right-0 data-[side=right]:translate-x-1/2',
+          className
+        )}
+      />
+    </TooltipHint>
   )
 })
 
@@ -629,7 +635,7 @@ export const AnimatedSidebarInset = forwardRef<HTMLElement, AnimatedSidebarInset
       ref={forwardedRef}
       data-slot='sidebar-inset'
       className={cn(
-        'bg-(--page-bg) relative flex min-h-svh min-w-0 flex-1 flex-col',
+        'relative flex min-h-svh min-w-0 flex-1 flex-col bg-(--page-bg)',
         'md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-lg md:peer-data-[variant=inset]:shadow-sm',
         className
       )}
@@ -658,7 +664,7 @@ export const AnimatedSidebarContent = forwardRef<HTMLDivElement, HTMLAttributes<
         ref={forwardedRef}
         data-slot='sidebar-content'
         className={cn(
-          'flex min-h-0 flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto overscroll-contain px-2 py-2',
+          'flex min-h-0 flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto overscroll-contain px-2 py-2 group-data-[state=collapsed]/sidebar:gap-1',
           className
         )}
       />
@@ -689,7 +695,10 @@ export const AnimatedSidebarGroup = forwardRef<HTMLDivElement, HTMLAttributes<HT
         {...props}
         ref={forwardedRef}
         data-slot='sidebar-group'
-        className={cn('flex w-full min-w-0 flex-col px-1 py-1.5', className)}
+        className={cn(
+          'flex w-full min-w-0 flex-col px-1 py-1.5 group-data-[state=collapsed]/sidebar:my-0 group-data-[state=collapsed]/sidebar:py-0',
+          className
+        )}
       />
     )
   }
@@ -707,7 +716,7 @@ export const AnimatedSidebarGroupLabel = forwardRef<HTMLDivElement, HTMLAttribut
         data-slot='sidebar-group-label'
         className={cn(
           'text-muted-foreground mb-1 h-7 overflow-hidden px-2 text-[10px] font-medium tracking-[0.14em] uppercase transition-opacity',
-          collapsed ? 'opacity-0' : 'opacity-100',
+          collapsed ? 'hidden' : 'opacity-100',
           className
         )}
       >
@@ -738,10 +747,13 @@ export const AnimatedSidebarMenu = forwardRef<HTMLUListElement, HTMLAttributes<H
         ref={forwardedRef as React.Ref<HTMLElement>}
         as='ul'
         inset={0}
-        pillClassName='rounded-lg bg-muted/70'
+        pillClassName='rounded-lg bg-white dark:bg-muted/70'
         pillContainerClassName='inset-y-auto top-0 h-9'
         data-slot='sidebar-menu'
-        className={cn('flex w-full min-w-0 list-none flex-col gap-0.5', className)}
+        className={cn(
+          'flex w-full min-w-0 list-none flex-col gap-0.5 group-data-[state=collapsed]/sidebar:gap-1',
+          className
+        )}
       >
         {children}
       </SharedLayoutBg>
@@ -858,10 +870,10 @@ export function AnimatedSidebarMenuSubButton({
 
   const interactiveClassName = cn(
     'flex min-h-8 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-xs outline-none',
-    'text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground',
+    'text-muted-foreground transition-colors hover:bg-white hover:text-foreground dark:hover:bg-muted/60',
     'focus-visible:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring',
     !disabled && 'hover:font-semibold',
-    isActive && 'bg-muted/70 text-foreground font-semibold',
+    isActive && 'bg-white text-foreground font-semibold dark:bg-muted/70',
     disabled && 'cursor-not-allowed opacity-40',
     className
   )
@@ -954,7 +966,7 @@ export function AnimatedSidebarMenuButton({
         <motion.span
           layoutId={context.layoutId}
           transition={context.reduce ? { duration: 0 } : SPRING_LAYOUT}
-          className='bg-muted absolute inset-0 rounded-lg'
+          className='dark:bg-muted absolute inset-0 rounded-lg bg-white'
         />
       ) : null}
       {icon ? (
@@ -1007,7 +1019,7 @@ export function AnimatedSidebarMenuButton({
     className
   )
 
-  return href ? (
+  const item = href ? (
     <MotionLink
       to={href}
       target={target}
@@ -1016,7 +1028,6 @@ export function AnimatedSidebarMenuButton({
       aria-expanded={ariaExpanded}
       aria-disabled={disabled || undefined}
       aria-label={panel.collapsed ? textLabel : undefined}
-      title={panel.collapsed ? textLabel : undefined}
       tabIndex={disabled ? -1 : undefined}
       onClick={select}
       whileTap={context.reduce || disabled ? undefined : { scale: 0.98 }}
@@ -1032,7 +1043,6 @@ export function AnimatedSidebarMenuButton({
       aria-current={isActive ? 'page' : undefined}
       aria-expanded={ariaExpanded}
       aria-label={panel.collapsed ? textLabel : undefined}
-      title={panel.collapsed ? textLabel : undefined}
       onClick={select}
       whileTap={context.reduce || disabled ? undefined : { scale: 0.98 }}
       transition={SPRING_PRESS}
@@ -1040,5 +1050,13 @@ export function AnimatedSidebarMenuButton({
     >
       {content}
     </motion.button>
+  )
+
+  return textLabel ? (
+    <TooltipHint text={textLabel} side='right' disabled={!panel.collapsed}>
+      {item}
+    </TooltipHint>
+  ) : (
+    item
   )
 }

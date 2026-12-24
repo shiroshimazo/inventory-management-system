@@ -4,9 +4,9 @@ import { withMockStatisticsHistory } from './StatisticsData.ts'
 
 test('mock histories preserve latest KPI values and keep counts nonnegative', () => {
   const [up, down, flat] = withMockStatisticsHistory([
-    { label: 'Total products', icon: [], value: 12 },
-    { label: 'Out of stock', icon: [], value: 0, trend: 'down' },
-    { label: 'Orders', icon: [], value: 0 }
+    { label: 'Total products', description: 'Number of products.', icon: [], value: 12 },
+    { label: 'Out of stock', description: 'Products with no units left.', icon: [], value: 0, trend: 'down' },
+    { label: 'Orders', description: 'Sales records matching the report filters.', icon: [], value: 0 }
   ])
 
   for (const statistic of [up, down, flat]) {

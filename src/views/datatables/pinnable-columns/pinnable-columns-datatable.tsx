@@ -129,7 +129,6 @@ const DataTablePinnableColumns = ({ data }: { data: Product[] }) => {
                               className='-mr-1 size-7'
                               onClick={() => header.column.pin(false)}
                               aria-label={`Unpin ${header.column.columnDef.header as string} column`}
-                              title={`Unpin ${header.column.columnDef.header as string} column`}
                             >
                               <HugeiconsIcon icon={PinOffIcon} className='opacity-60' aria-hidden='true' />
                             </Button>
@@ -142,7 +141,6 @@ const DataTablePinnableColumns = ({ data }: { data: Product[] }) => {
                                     variant='ghost'
                                     className='-mr-1 size-7'
                                     aria-label={`Pin options for ${header.column.columnDef.header as string} column`}
-                                    title={`Pin options for ${header.column.columnDef.header as string} column`}
                                   >
                                     <HugeiconsIcon
                                       icon={MoreHorizontalIcon}

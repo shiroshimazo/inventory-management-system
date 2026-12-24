@@ -92,6 +92,7 @@ export default function SalesTable() {
             variant='ghost'
             className='h-11'
             aria-label={`View ${row.original.reference}`}
+            tooltip='View sale details'
             onClick={event => {
               detailButtonRef.current = event.currentTarget
               setViewingSale(row.original)

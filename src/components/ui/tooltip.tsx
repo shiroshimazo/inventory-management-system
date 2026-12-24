@@ -51,4 +51,25 @@ function TooltipContent({
   )
 }
 
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }
+function TooltipHint({
+  children,
+  text,
+  disabled,
+  side
+}: {
+  children: React.ReactElement<{ id?: string }>
+  text: string
+  disabled?: boolean
+  side?: TooltipPrimitive.Positioner.Props['side']
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger id={children.props.id} disabled={disabled} render={children} />
+      <TooltipContent role='tooltip' side={side} className='wrap-anywhere motion-reduce:animate-none'>
+        {text}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider, TooltipHint }

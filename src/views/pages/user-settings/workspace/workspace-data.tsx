@@ -98,6 +98,7 @@ const WorkspaceData = () => {
                       <Button
                         variant='ghost'
                         size='icon'
+                        aria-label='Download data'
                         onClick={() =>
                           toast.promise(promise, {
                             loading: 'Loading...',

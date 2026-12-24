@@ -29,7 +29,14 @@ const ProfileDropdown = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant='ghost' size='icon' className='relative rounded-lg hover:bg-transparent' />}
+        render={
+          <Button
+            variant='ghost'
+            size='icon'
+            aria-label='Profile menu'
+            className='relative rounded-lg hover:bg-transparent'
+          />
+        }
       >
         <Avatar>
           <AvatarImage src={STATIC_USER.imageUrl} alt={STATIC_USER.fullName} />

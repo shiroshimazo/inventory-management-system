@@ -5,20 +5,28 @@ import { getProductCount, type Category } from './CategoriesData'
 
 export default function CategoriesSummary({ categories }: { categories: Category[] }) {
   const summary = withMockStatisticsHistory([
-    { label: 'Total categories', value: categories.length, icon: Tag01Icon },
+    {
+      label: 'Total categories',
+      description: 'All categories, including inactive ones.',
+      value: categories.length,
+      icon: Tag01Icon
+    },
     {
       label: 'Active',
+      description: 'Categories marked active.',
       value: categories.filter(category => category.status === 'Active').length,
       icon: CheckmarkCircle02Icon
     },
     {
       label: 'Inactive',
+      description: 'Categories marked inactive.',
       value: categories.filter(category => category.status === 'Inactive').length,
       icon: CancelCircleIcon,
       trend: 'down'
     },
     {
       label: 'Total products',
+      description: 'Products assigned to these categories.',
       value: categories.reduce((total, category) => total + getProductCount(category.name), 0),
       icon: PackageIcon
     }
