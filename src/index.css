@@ -90,8 +90,8 @@
 
 :root {
   /* Borderline light page background (09-DESIGN-TOKENS.md) shared by shell surfaces. */
-  --page-bg: #eeeeee;
-  --background: var(--page-bg);
+  --page-bg: #ffffff;
+  --background: #eeeeee;
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -292,6 +292,10 @@
 
 .borderline-surface:is(.borderline, [data-slot='card']) {
   --surface-border-width: 0px;
+}
+
+:is([data-slot='card'], .borderline.borderline-surface):not(.dark *) {
+  box-shadow: inset 0 0 0 1px #e6e8ea;
 }
 
 .dark .borderline-surface:is(.borderline, [data-slot='card']) {
