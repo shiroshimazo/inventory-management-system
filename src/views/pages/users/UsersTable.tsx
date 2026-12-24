@@ -178,7 +178,7 @@ export default function UsersTable() {
   return (
     <div className='min-w-0 space-y-4'>
       <div className='borderline borderline-surface min-w-0 space-y-4 p-6'>
-        <div className='flex flex-wrap items-center gap-2'>
+        <div className='filter-toolbar flex flex-wrap items-center gap-2'>
           <UsersFilters
             search={globalFilter}
             role={role}
@@ -276,7 +276,7 @@ export default function UsersTable() {
                   <Button
                     type='button'
                     variant='link'
-                    className='h-11'
+                    className={users.length ? 'h-11' : 'toolbar-action h-11'}
                     onClick={
                       users.length
                         ? clearSearch

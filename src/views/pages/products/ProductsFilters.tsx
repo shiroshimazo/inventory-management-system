@@ -82,14 +82,14 @@ export default function ProductsFilters({
         </Select>
       ))}
       <Popover open={open} onOpenChange={handleOpenChange}>
-        <PopoverTrigger render={<Button variant='outline' className='h-11 shadow-none' />}>
+        <PopoverTrigger render={<Button variant='outline' className='h-11' />}>
           <HugeiconsIcon icon={FilterHorizontalIcon} aria-hidden='true' />
           Price{columnFilters.some(filter => filter.id === 'pricePerKg') ? ' (1)' : ''}
         </PopoverTrigger>
         <PopoverContent align='end'>
           <PopoverTitle>Filter price</PopoverTitle>
           <form
-            className='space-y-4'
+            className='filter-toolbar space-y-4'
             noValidate
             onSubmit={event => {
               event.preventDefault()
@@ -151,7 +151,7 @@ export default function ProductsFilters({
                 ))}
               </div>
             </fieldset>
-            <div className='flex justify-end gap-2'>
+            <div className='filter-toolbar flex justify-end gap-2'>
               <Button
                 type='button'
                 className='h-11'

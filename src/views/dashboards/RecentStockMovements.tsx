@@ -54,7 +54,7 @@ export default function RecentStockMovements({
       <CardHeader>
         <h2 className='text-base font-semibold'>Recent stock movements</h2>
         <CardDescription>Latest {RECENT_MOVEMENT_LIMIT} entries · Times UTC+08:00</CardDescription>
-        <div className='mt-3 flex items-center gap-2'>
+        <div className='filter-toolbar mt-3 flex items-center gap-2'>
           <div className='relative min-w-0 flex-1 sm:max-w-xs'>
             <HugeiconsIcon
               icon={Search01Icon}

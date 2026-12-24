@@ -144,7 +144,7 @@ export default function SalesTable() {
     <div className='min-w-0 space-y-4'>
       <SalesSummary sales={inventory.sales} />
       <div className='borderline borderline-surface min-w-0 space-y-4 p-6'>
-        <div className='flex flex-wrap items-center gap-2'>
+        <div className='filter-toolbar flex flex-wrap items-center gap-2'>
           <div className='relative w-full min-w-0 sm:max-w-xs'>
             <label htmlFor='sale-search' className='sr-only'>
               Search sales
@@ -165,7 +165,7 @@ export default function SalesTable() {
               onChange={event => setSearch(event.target.value)}
               placeholder='Search reference or product'
               maxLength={60}
-              className='focus-visible:border-foreground h-11 pr-12 pl-9 shadow-none focus-visible:ring-0'
+              className='focus-visible:border-foreground h-11 pr-12 pl-9'
             />
             {search && (
               <Button
@@ -294,7 +294,7 @@ export default function SalesTable() {
                   ) : (
                     <Button
                       type='button'
-                      className='mt-2 h-11'
+                      className='toolbar-action mt-2 h-11'
                       onClick={event => {
                         recordReturnFocusRef.current = event.currentTarget
                         setRecording(true)

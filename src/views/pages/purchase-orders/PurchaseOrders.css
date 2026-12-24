@@ -41,7 +41,12 @@
 .purchase-orders [data-slot='input']:focus-visible,
 .purchase-orders [data-slot='select-trigger']:focus-visible {
   border-color: var(--focus-border);
-  box-shadow: none;
+}
+
+.purchase-orders .toolbar-action,
+.purchase-orders .filter-toolbar > button,
+.purchase-orders .filter-toolbar [data-slot='input'] {
+  box-shadow: var(--shadow-xs);
 }
 
 .purchase-orders [data-slot='input'][aria-invalid='true'],

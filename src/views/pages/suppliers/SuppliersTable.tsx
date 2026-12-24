@@ -176,7 +176,7 @@ export default function SuppliersTable() {
     <div className='min-w-0 space-y-4'>
       <SuppliersSummary suppliers={suppliers} />
       <div className='borderline borderline-surface min-w-0 space-y-4 p-6'>
-        <div className='flex flex-wrap items-center gap-2'>
+        <div className='filter-toolbar flex flex-wrap items-center gap-2'>
           <div className='relative w-full min-w-0 sm:max-w-xs'>
             <label htmlFor='supplier-search' className='sr-only'>
               Search suppliers
@@ -197,7 +197,7 @@ export default function SuppliersTable() {
               onChange={event => setGlobalFilter(event.target.value)}
               placeholder='Search suppliers'
               maxLength={MAX_SUPPLIER_NAME_LENGTH}
-              className='focus-visible:border-foreground h-11 pr-12 pl-9 shadow-none focus-visible:ring-0'
+              className='focus-visible:border-foreground h-11 pr-12 pl-9'
             />
             {globalFilter && (
               <Button
@@ -297,7 +297,7 @@ export default function SuppliersTable() {
                   <Button
                     type='button'
                     variant='link'
-                    className='h-11'
+                    className={suppliers.length ? 'h-11' : 'toolbar-action h-11'}
                     onClick={
                       suppliers.length
                         ? clearSearch

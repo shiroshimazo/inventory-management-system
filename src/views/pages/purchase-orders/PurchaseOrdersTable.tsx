@@ -165,7 +165,7 @@ export default function PurchaseOrdersTable() {
     <div className='min-w-0 space-y-4'>
       <PurchaseOrdersSummary orders={orders} />
       <div className='borderline borderline-surface min-w-0 space-y-4 p-6'>
-        <div className='flex flex-wrap items-center gap-2'>
+        <div className='filter-toolbar flex flex-wrap items-center gap-2'>
           <div className='relative w-full sm:max-w-xs'>
             <label htmlFor='purchase-order-search' className='sr-only'>
               Search purchase orders
@@ -272,7 +272,7 @@ export default function PurchaseOrdersTable() {
                   <Button
                     type='button'
                     variant='link'
-                    className='h-11'
+                    className={orders.length ? 'h-11' : 'toolbar-action h-11'}
                     onClick={
                       orders.length
                         ? clearAll

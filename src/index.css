@@ -344,6 +344,18 @@
   background-color: var(--surface);
 }
 
+.filter-toolbar :is([data-slot='input'], [data-slot='input-group'], [data-slot='select-trigger']),
+.filter-toolbar > button,
+.toolbar-action {
+  box-shadow: var(--shadow-xs);
+}
+
+.filter-toolbar > button:not([data-slot='select-trigger']):focus-visible,
+.toolbar-action:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
 table :is(thead, tr, tfoot),
 table:not(.dark *) :is(th, td),
 [data-slot='card']:not(.dark *) .divide-y > * {

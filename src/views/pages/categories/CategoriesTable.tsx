@@ -191,7 +191,7 @@ export default function CategoriesTable() {
     <div className='min-w-0 space-y-4'>
       <CategoriesSummary categories={visibleCategories} />
       <div className='borderline borderline-surface min-w-0 space-y-4 p-6'>
-        <div className='flex flex-wrap items-center gap-2'>
+        <div className='filter-toolbar flex flex-wrap items-center gap-2'>
           <div className='relative w-full min-w-0 sm:max-w-xs'>
             <label htmlFor='category-search' className='sr-only'>
               Search categories
@@ -212,7 +212,7 @@ export default function CategoriesTable() {
               onChange={event => setGlobalFilter(event.target.value)}
               placeholder='Search categories'
               maxLength={40}
-              className='focus-visible:border-foreground h-11 pr-12 pl-9 shadow-none focus-visible:ring-0'
+              className='focus-visible:border-foreground h-11 pr-12 pl-9'
             />
             {globalFilter && (
               <Button
@@ -321,7 +321,7 @@ export default function CategoriesTable() {
                   <Button
                     type='button'
                     variant='link'
-                    className='h-11'
+                    className={visibleCategories.length ? 'h-11' : 'toolbar-action h-11'}
                     onClick={visibleCategories.length ? resetFilters : () => setCategoryDialog({ mode: 'add' })}
                   >
                     {visibleCategories.length ? 'Clear all' : 'Add category'}

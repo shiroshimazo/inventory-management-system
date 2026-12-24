@@ -137,7 +137,7 @@ const DataTableFilters = ({ data }: { data: Item[] }) => {
 
   return (
     <div className='w-full'>
-      <div className='flex flex-wrap gap-3 px-4 py-6'>
+      <div className='filter-toolbar flex flex-wrap gap-3 px-4 py-6'>
         <div className='w-full sm:w-44'>
           <Filter column={table.getColumn('product')!} />
         </div>

@@ -32,14 +32,14 @@ export default function UsersFilters({
         value={search}
         onChange={event => onSearchChange(event.target.value)}
         type='search'
-        className='focus-visible:border-foreground h-11 w-full shadow-none focus-visible:ring-0 sm:max-w-xs'
+        className='focus-visible:border-foreground h-11 w-full sm:max-w-xs'
       />
       {[
         { label: 'Role', value: role, options: USER_ROLES, all: 'All roles', onChange: onRoleChange },
         { label: 'Status', value: status, options: USER_STATUSES, all: 'All statuses', onChange: onStatusChange }
       ].map(filter => (
         <Select key={filter.label} value={filter.value} onValueChange={value => filter.onChange(value ?? 'all')}>
-          <SelectTrigger aria-label={filter.label} className='min-w-36 shadow-none data-[size=default]:h-11'>
+          <SelectTrigger aria-label={filter.label} className='min-w-36 data-[size=default]:h-11'>
             <SelectValue>{filter.value === 'all' ? filter.all : filter.value}</SelectValue>
           </SelectTrigger>
           <SelectContent className='shadow-none'>

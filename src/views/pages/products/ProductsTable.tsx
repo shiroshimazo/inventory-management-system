@@ -206,7 +206,7 @@ export default function ProductsTable() {
     <div className='min-w-0 space-y-4'>
       <ProductsSummary products={activeProducts} />
       <div className='borderline borderline-surface min-w-0 space-y-4 p-6'>
-        <div className='flex flex-wrap items-center gap-2'>
+        <div className='filter-toolbar flex flex-wrap items-center gap-2'>
           <div className='relative w-full min-w-0 sm:max-w-xs'>
             <label htmlFor='product-search' className='sr-only'>
               Search fruits, Category, Price
@@ -227,7 +227,7 @@ export default function ProductsTable() {
               onChange={event => setGlobalFilter(event.target.value)}
               placeholder='Search Fruits, Category, Price'
               maxLength={60}
-              className='focus-visible:border-foreground h-11 pr-12 pl-9 shadow-none focus-visible:ring-0'
+              className='focus-visible:border-foreground h-11 pr-12 pl-9'
             />
             {globalFilter && (
               <Button
