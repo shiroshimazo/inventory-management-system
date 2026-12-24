@@ -164,55 +164,55 @@ export default function PurchaseOrdersTable() {
   return (
     <div className='min-w-0 space-y-4'>
       <PurchaseOrdersSummary orders={orders} />
-      <div className='flex flex-wrap items-center gap-2'>
-        <div className='relative w-full sm:max-w-xs'>
-          <label htmlFor='purchase-order-search' className='sr-only'>
-            Search purchase orders
-          </label>
-          <HugeiconsIcon
-            icon={Search01Icon}
-            className='text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2'
-            aria-hidden='true'
-          />
-          <Input
-            ref={searchInput}
-            id='purchase-order-search'
-            inputMode='search'
-            placeholder='Search reference or supplier'
-            value={search}
-            onChange={event => setSearch(event.target.value)}
-            maxLength={MAX_SEARCH_LENGTH}
-            className='pl-9'
-          />
+      <div className='borderline borderline-surface min-w-0 space-y-4 p-6'>
+        <div className='flex flex-wrap items-center gap-2'>
+          <div className='relative w-full sm:max-w-xs'>
+            <label htmlFor='purchase-order-search' className='sr-only'>
+              Search purchase orders
+            </label>
+            <HugeiconsIcon
+              icon={Search01Icon}
+              className='text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2'
+              aria-hidden='true'
+            />
+            <Input
+              ref={searchInput}
+              id='purchase-order-search'
+              inputMode='search'
+              placeholder='Search reference or supplier'
+              value={search}
+              onChange={event => setSearch(event.target.value)}
+              maxLength={MAX_SEARCH_LENGTH}
+              className='pl-9'
+            />
+          </div>
+          <Select items={statusOptions} value={status} onValueChange={value => setStatus(value ?? 'all')}>
+            <SelectTrigger aria-label='Filter by status'>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className='borderline purchase-orders' alignItemWithTrigger={false}>
+              {statusOptions.map(option => (
+                <SelectItem key={option.value} value={option.value} className='min-h-11'>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Button type='button' className='h-11' onClick={clearAll}>
+            Clear all
+          </Button>
+          <Button
+            type='button'
+            className='h-11 w-full sm:ml-auto sm:w-auto'
+            onClick={event => {
+              returnFocus.current = event.currentTarget
+              setEditingOrder('new')
+            }}
+          >
+            <HugeiconsIcon icon={Add01Icon} aria-hidden='true' />
+            Add order
+          </Button>
         </div>
-        <Select items={statusOptions} value={status} onValueChange={value => setStatus(value ?? 'all')}>
-          <SelectTrigger aria-label='Filter by status'>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className='borderline purchase-orders' alignItemWithTrigger={false}>
-            {statusOptions.map(option => (
-              <SelectItem key={option.value} value={option.value} className='min-h-11'>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Button type='button' className='h-11' onClick={clearAll}>
-          Clear all
-        </Button>
-        <Button
-          type='button'
-          className='h-11 w-full sm:ml-auto sm:w-auto'
-          onClick={event => {
-            returnFocus.current = event.currentTarget
-            setEditingOrder('new')
-          }}
-        >
-          <HugeiconsIcon icon={Add01Icon} aria-hidden='true' />
-          Add order
-        </Button>
-      </div>
-      <div className='borderline borderline-surface min-w-0 p-6'>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(group => (

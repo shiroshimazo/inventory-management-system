@@ -142,77 +142,77 @@ export default function SalesTable() {
   return (
     <div className='min-w-0 space-y-4'>
       <SalesSummary sales={inventory.sales} />
-      <div className='flex flex-wrap items-center gap-2'>
-        <div className='relative w-full min-w-0 sm:max-w-xs'>
-          <label htmlFor='sale-search' className='sr-only'>
-            Search sales
-          </label>
-          <HugeiconsIcon
-            icon={Search01Icon}
-            className='text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2'
-            aria-hidden='true'
-          />
-          <Input
-            ref={searchRef}
-            id='sale-search'
-            type='text'
-            inputMode='search'
-            autoComplete='off'
-            spellCheck={false}
-            value={search}
-            onChange={event => setSearch(event.target.value)}
-            placeholder='Search reference or product'
-            maxLength={60}
-            className='focus-visible:border-foreground h-11 pr-12 pl-9 shadow-none focus-visible:ring-0'
-          />
-          {search && (
-            <Button
-              type='button'
-              variant='ghost'
-              size='icon'
-              className='absolute top-0 right-0 size-11'
-              aria-label='Clear search'
-              onClick={clearSearch}
-            >
-              <HugeiconsIcon icon={Cancel01Icon} aria-hidden='true' />
-            </Button>
-          )}
+      <div className='borderline borderline-surface min-w-0 space-y-4 p-6'>
+        <div className='flex flex-wrap items-center gap-2'>
+          <div className='relative w-full min-w-0 sm:max-w-xs'>
+            <label htmlFor='sale-search' className='sr-only'>
+              Search sales
+            </label>
+            <HugeiconsIcon
+              icon={Search01Icon}
+              className='text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2'
+              aria-hidden='true'
+            />
+            <Input
+              ref={searchRef}
+              id='sale-search'
+              type='text'
+              inputMode='search'
+              autoComplete='off'
+              spellCheck={false}
+              value={search}
+              onChange={event => setSearch(event.target.value)}
+              placeholder='Search reference or product'
+              maxLength={60}
+              className='focus-visible:border-foreground h-11 pr-12 pl-9 shadow-none focus-visible:ring-0'
+            />
+            {search && (
+              <Button
+                type='button'
+                variant='ghost'
+                size='icon'
+                className='absolute top-0 right-0 size-11'
+                aria-label='Clear search'
+                onClick={clearSearch}
+              >
+                <HugeiconsIcon icon={Cancel01Icon} aria-hidden='true' />
+              </Button>
+            )}
+          </div>
+          <Select
+            value={datePreset}
+            onValueChange={value => {
+              if (value) setDatePreset(value as SaleDatePreset)
+            }}
+            items={datePresets}
+          >
+            <SelectTrigger aria-label='Filter sales by date' className='min-w-36 data-[size=default]:h-11'>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent align='start' alignItemWithTrigger={false}>
+              {datePresets.map(preset => (
+                <SelectItem key={preset.value} value={preset.value} className='min-h-11'>
+                  {preset.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Button type='button' className='h-11' onClick={resetFilters}>
+            Reset
+          </Button>
+          <Button
+            ref={recordButtonRef}
+            type='button'
+            className='h-11 w-full sm:ml-auto sm:w-auto'
+            onClick={event => {
+              recordReturnFocusRef.current = event.currentTarget
+              setRecording(true)
+            }}
+          >
+            <HugeiconsIcon icon={Add01Icon} aria-hidden='true' />
+            Record sale
+          </Button>
         </div>
-        <Select
-          value={datePreset}
-          onValueChange={value => {
-            if (value) setDatePreset(value as SaleDatePreset)
-          }}
-          items={datePresets}
-        >
-          <SelectTrigger aria-label='Filter sales by date' className='min-w-36 data-[size=default]:h-11'>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent align='start' alignItemWithTrigger={false}>
-            {datePresets.map(preset => (
-              <SelectItem key={preset.value} value={preset.value} className='min-h-11'>
-                {preset.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Button type='button' className='h-11' onClick={resetFilters}>
-          Reset
-        </Button>
-        <Button
-          ref={recordButtonRef}
-          type='button'
-          className='h-11 w-full sm:ml-auto sm:w-auto'
-          onClick={event => {
-            recordReturnFocusRef.current = event.currentTarget
-            setRecording(true)
-          }}
-        >
-          <HugeiconsIcon icon={Add01Icon} aria-hidden='true' />
-          Record sale
-        </Button>
-      </div>
-      <div className='borderline borderline-surface min-w-0 p-6'>
         <Table
           aria-label='Sales'
           tabIndex={0}

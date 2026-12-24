@@ -175,68 +175,68 @@ export default function SuppliersTable() {
   return (
     <div className='min-w-0 space-y-4'>
       <SuppliersSummary suppliers={suppliers} />
-      <div className='flex flex-wrap items-center gap-2'>
-        <div className='relative w-full min-w-0 sm:max-w-xs'>
-          <label htmlFor='supplier-search' className='sr-only'>
-            Search suppliers
-          </label>
-          <HugeiconsIcon
-            icon={Search01Icon}
-            className='text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2'
-            aria-hidden='true'
-          />
-          <Input
-            ref={searchInputRef}
-            id='supplier-search'
-            type='text'
-            inputMode='search'
-            autoComplete='off'
-            spellCheck={false}
-            value={globalFilter}
-            onChange={event => setGlobalFilter(event.target.value)}
-            placeholder='Search suppliers'
-            maxLength={MAX_SUPPLIER_NAME_LENGTH}
-            className='focus-visible:border-foreground h-11 pr-12 pl-9 shadow-none focus-visible:ring-0'
-          />
-          {globalFilter && (
-            <Button
-              type='button'
-              variant='ghost'
-              size='icon'
-              onClick={clearSearch}
-              aria-label='Clear search'
-              className='absolute top-0 right-0 size-11'
-            >
-              <HugeiconsIcon icon={Cancel01Icon} className='size-4' aria-hidden='true' />
-            </Button>
-          )}
-        </div>
-        <Button type='button' className='h-11' onClick={clearSearch}>
-          Reset
-        </Button>
-        <Dialog open={supplierDialog !== null} onOpenChange={handleSupplierDialogOpenChange}>
-          <DialogTrigger
-            onClick={event => {
-              addButtonRef.current = event.currentTarget
-            }}
-            render={<Button ref={addButtonRef} className='h-11 w-full sm:ml-auto sm:w-auto' />}
-          >
-            <HugeiconsIcon icon={Add01Icon} aria-hidden='true' />
-            Add supplier
-          </DialogTrigger>
-          {supplierDialog && (
-            <SupplierDialog
-              key={supplierDialog.mode === 'edit' ? supplierDialog.supplier.id : 'add'}
-              suppliers={suppliers}
-              supplier={supplierDialog.mode === 'edit' ? supplierDialog.supplier : undefined}
-              onSaveSupplier={saveSupplier}
-              onClose={() => setSupplierDialog(null)}
-              returnFocus={supplierDialog.mode === 'edit' ? editButtonRef : addButtonRef}
+      <div className='borderline borderline-surface min-w-0 space-y-4 p-6'>
+        <div className='flex flex-wrap items-center gap-2'>
+          <div className='relative w-full min-w-0 sm:max-w-xs'>
+            <label htmlFor='supplier-search' className='sr-only'>
+              Search suppliers
+            </label>
+            <HugeiconsIcon
+              icon={Search01Icon}
+              className='text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2'
+              aria-hidden='true'
             />
-          )}
-        </Dialog>
-      </div>
-      <div className='borderline borderline-surface min-w-0 p-6'>
+            <Input
+              ref={searchInputRef}
+              id='supplier-search'
+              type='text'
+              inputMode='search'
+              autoComplete='off'
+              spellCheck={false}
+              value={globalFilter}
+              onChange={event => setGlobalFilter(event.target.value)}
+              placeholder='Search suppliers'
+              maxLength={MAX_SUPPLIER_NAME_LENGTH}
+              className='focus-visible:border-foreground h-11 pr-12 pl-9 shadow-none focus-visible:ring-0'
+            />
+            {globalFilter && (
+              <Button
+                type='button'
+                variant='ghost'
+                size='icon'
+                onClick={clearSearch}
+                aria-label='Clear search'
+                className='absolute top-0 right-0 size-11'
+              >
+                <HugeiconsIcon icon={Cancel01Icon} className='size-4' aria-hidden='true' />
+              </Button>
+            )}
+          </div>
+          <Button type='button' className='h-11' onClick={clearSearch}>
+            Reset
+          </Button>
+          <Dialog open={supplierDialog !== null} onOpenChange={handleSupplierDialogOpenChange}>
+            <DialogTrigger
+              onClick={event => {
+                addButtonRef.current = event.currentTarget
+              }}
+              render={<Button ref={addButtonRef} className='h-11 w-full sm:ml-auto sm:w-auto' />}
+            >
+              <HugeiconsIcon icon={Add01Icon} aria-hidden='true' />
+              Add supplier
+            </DialogTrigger>
+            {supplierDialog && (
+              <SupplierDialog
+                key={supplierDialog.mode === 'edit' ? supplierDialog.supplier.id : 'add'}
+                suppliers={suppliers}
+                supplier={supplierDialog.mode === 'edit' ? supplierDialog.supplier : undefined}
+                onSaveSupplier={saveSupplier}
+                onClose={() => setSupplierDialog(null)}
+                returnFocus={supplierDialog.mode === 'edit' ? editButtonRef : addButtonRef}
+              />
+            )}
+          </Dialog>
+        </div>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (

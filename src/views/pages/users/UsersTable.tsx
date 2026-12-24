@@ -177,45 +177,45 @@ export default function UsersTable() {
 
   return (
     <div className='min-w-0 space-y-4'>
-      <div className='flex flex-wrap items-center gap-2'>
-        <UsersFilters
-          search={globalFilter}
-          role={role}
-          status={status}
-          onSearchChange={setGlobalFilter}
-          onRoleChange={setRole}
-          onStatusChange={setStatus}
-          onClear={clearSearch}
-          searchRef={searchInputRef}
-        />
-        <Dialog open={userDialog !== null} onOpenChange={handleUserDialogOpenChange}>
-          <DialogTrigger
-            render={
-              <Button
-                id='add-user'
-                onClick={event => {
-                  editButtonRef.current = event.currentTarget
-                }}
-                className='h-11 w-full sm:ml-auto sm:w-auto'
+      <div className='borderline borderline-surface min-w-0 space-y-4 p-6'>
+        <div className='flex flex-wrap items-center gap-2'>
+          <UsersFilters
+            search={globalFilter}
+            role={role}
+            status={status}
+            onSearchChange={setGlobalFilter}
+            onRoleChange={setRole}
+            onStatusChange={setStatus}
+            onClear={clearSearch}
+            searchRef={searchInputRef}
+          />
+          <Dialog open={userDialog !== null} onOpenChange={handleUserDialogOpenChange}>
+            <DialogTrigger
+              render={
+                <Button
+                  id='add-user'
+                  onClick={event => {
+                    editButtonRef.current = event.currentTarget
+                  }}
+                  className='h-11 w-full sm:ml-auto sm:w-auto'
+                />
+              }
+            >
+              <HugeiconsIcon icon={Add01Icon} aria-hidden='true' />
+              Add user
+            </DialogTrigger>
+            {userDialog && (
+              <UserDialog
+                key={userDialog.mode === 'edit' ? userDialog.user.id : 'add'}
+                users={users}
+                user={userDialog.mode === 'edit' ? userDialog.user : undefined}
+                onSave={saveUser}
+                onClose={() => setUserDialog(null)}
+                returnFocus={editButtonRef}
               />
-            }
-          >
-            <HugeiconsIcon icon={Add01Icon} aria-hidden='true' />
-            Add user
-          </DialogTrigger>
-          {userDialog && (
-            <UserDialog
-              key={userDialog.mode === 'edit' ? userDialog.user.id : 'add'}
-              users={users}
-              user={userDialog.mode === 'edit' ? userDialog.user : undefined}
-              onSave={saveUser}
-              onClose={() => setUserDialog(null)}
-              returnFocus={editButtonRef}
-            />
-          )}
-        </Dialog>
-      </div>
-      <div className='borderline borderline-surface min-w-0 p-6'>
+            )}
+          </Dialog>
+        </div>
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map(headerGroup => (
