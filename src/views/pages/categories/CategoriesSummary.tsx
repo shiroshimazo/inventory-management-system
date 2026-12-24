@@ -1,6 +1,9 @@
-import { CancelCircleIcon, CheckmarkCircle02Icon, PackageIcon, Tag01Icon } from '@hugeicons/core-free-icons'
+import { CancelCircleIcon, CheckmarkCircle02Icon, Money01Icon, PackageIcon, Tag01Icon } from '@hugeicons/core-free-icons'
 import { withMockStatisticsHistory } from '@/views/dashboards/statistics/StatisticsData'
 import StatisticsGrid from '@/views/dashboards/statistics/StatisticsGrid'
+import { getInventorySummary } from '@/views/reports/ReportsData'
+import { formatCentavos } from '@/views/reports/ReportsFormat'
+import { fruitProducts } from '../products/FruitProductsData'
 import { getProductCount, type Category } from './CategoriesData'
 
 export default function CategoriesSummary({ categories }: { categories: Category[] }) {
@@ -18,6 +21,13 @@ export default function CategoriesSummary({ categories }: { categories: Category
       icon: PackageIcon
     },
     {
+      label: 'Stock value',
+      description: 'Total value of all units on hand at catalog prices.',
+      value: getInventorySummary(fruitProducts).inventoryValueCentavos,
+      formatValue: formatCentavos,
+      icon: Money01Icon
+    },
+    {
       label: 'Active',
       description: 'Categories marked active.',
       value: categories.filter(category => category.status === 'Active').length,
@@ -32,5 +42,5 @@ export default function CategoriesSummary({ categories }: { categories: Category
     }
   ])
 
-  return <StatisticsGrid label='Category summary' statistics={summary} className='sm:grid-cols-2 xl:grid-cols-4' />
+  return <StatisticsGrid label='Category summary' statistics={summary} className='sm:grid-cols-2 xl:grid-cols-5' />
 }
