@@ -151,7 +151,7 @@ export default function RecordSaleDialog({
               }
             : returnFocus
         }
-        className='max-h-[85vh] overflow-y-auto duration-200 ease-out motion-reduce:animate-none sm:max-w-xl [&>[data-slot=dialog-close]]:size-11'
+        className='max-h-[85vh] overflow-y-auto duration-200 ease-out motion-reduce:animate-none sm:max-w-md [&>[data-slot=dialog-close]]:size-11'
       >
         <DialogHeader>
           <DialogTitle className='text-xl font-semibold'>
@@ -305,7 +305,9 @@ export default function RecordSaleDialog({
                           </div>
                           <div className='flex flex-wrap items-end justify-between gap-4'>
                             <div className='space-y-2'>
-                              <label htmlFor={inputId}>Quantity</label>
+                              <label htmlFor={inputId} className='block font-medium'>
+                                Quantity
+                              </label>
                               <Controller
                                 control={form.control}
                                 name={`lines.${index}.quantity`}
