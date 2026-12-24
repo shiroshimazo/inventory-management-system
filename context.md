@@ -1,3 +1,7 @@
+# Typography
+
+The entire interface uses SF Pro where available and falls back to the device's system font.
+
 # Login UI
 
 The app is a frontend-only React SPA using TanStack Router, shadcn/ui, and existing light/dark tokens in `src/index.css`.
