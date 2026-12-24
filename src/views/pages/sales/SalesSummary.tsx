@@ -1,11 +1,13 @@
-import { BoxesIcon, Calculator01Icon, Invoice01Icon, Money01Icon } from '@hugeicons/core-free-icons'
+import { BoxesIcon, Calculator01Icon, Invoice01Icon, Money01Icon, PackageIcon } from '@hugeicons/core-free-icons'
 import { withMockStatisticsHistory } from '@/views/dashboards/statistics/StatisticsData'
 import StatisticsGrid from '@/views/dashboards/statistics/StatisticsGrid'
+import { fruitProducts } from '../products/FruitProductsData'
 import { getSaleItemCount, getSaleTotal, priceFormatter, type Sale } from './SalesData'
 
 export default function SalesSummary({ sales }: { sales: Sale[] }) {
   const unitsSold = sales.reduce((total, sale) => total + getSaleItemCount(sale), 0)
   const salesTotal = sales.reduce((total, sale) => total + getSaleTotal(sale), 0)
+  const productsSold = new Set(sales.flatMap(sale => sale.lines.map(line => line.productId))).size
   const summary = withMockStatisticsHistory([
     {
       label: 'Sales records',
@@ -27,8 +29,14 @@ export default function SalesSummary({ sales }: { sales: Sale[] }) {
       value: sales.length ? salesTotal / sales.length : 0,
       icon: Calculator01Icon,
       formatValue: priceFormatter.format
+    },
+    {
+      label: 'Products sold',
+      description: `Distinct products with at least one recorded sale, out of ${fruitProducts.length} catalog products.`,
+      value: productsSold,
+      icon: PackageIcon
     }
   ])
 
-  return <StatisticsGrid label='Sales summary' statistics={summary} className='sm:grid-cols-2 xl:grid-cols-4' />
+  return <StatisticsGrid label='Sales summary' statistics={summary} className='sm:grid-cols-2 xl:grid-cols-5' />
 }
