@@ -1,4 +1,10 @@
-import { Building02Icon, DeliveryTruck01Icon, Money01Icon, UserMinus01Icon } from '@hugeicons/core-free-icons'
+import {
+  Building02Icon,
+  DeliveryTruck01Icon,
+  Money01Icon,
+  PackageReceiveIcon,
+  UserMinus01Icon
+} from '@hugeicons/core-free-icons'
 import StatisticsGrid from '@/views/dashboards/statistics/StatisticsGrid'
 import type { Statistic } from '@/views/dashboards/statistics/StatisticsData'
 import { priceFormatter } from '../purchase-orders/PurchaseOrdersData'
@@ -6,7 +12,8 @@ import type { Supplier } from './SuppliersData'
 import { getSupplierTrends } from './SupplierTrends'
 
 export default function SuppliersSummary({ suppliers }: { suppliers: Supplier[] }) {
-  const { totals, active, inactive, spending, previousActive, previousSpending } = getSupplierTrends(suppliers)
+  const { totals, active, inactive, spending, deliveries, previousActive, previousSpending, previousDeliveries } =
+    getSupplierTrends(suppliers)
   const previousTotal = totals.at(-2)!.value
   const summary: Statistic[] = [
     {
@@ -34,6 +41,14 @@ export default function SuppliersSummary({ suppliers }: { suppliers: Supplier[] 
       comparison: { value: previousTotal - previousActive, label: 'vs last month', interval: 'daily' }
     },
     {
+      label: 'Deliveries this month',
+      description: 'Deliveries received since the start of this month.',
+      value: deliveries.at(-1)!.value,
+      icon: PackageReceiveIcon,
+      data: deliveries,
+      comparison: { value: previousDeliveries, label: 'vs same period last month', interval: 'daily' }
+    },
+    {
       label: 'Purchases this month',
       description: 'Cost of deliveries received since the start of this month.',
       value: spending.at(-1)!.value,
@@ -44,5 +59,5 @@ export default function SuppliersSummary({ suppliers }: { suppliers: Supplier[] 
     }
   ]
 
-  return <StatisticsGrid label='Supplier summary' statistics={summary} className='sm:grid-cols-2 xl:grid-cols-4' />
+  return <StatisticsGrid label='Supplier summary' statistics={summary} className='sm:grid-cols-2 xl:grid-cols-5' />
 }

@@ -26,18 +26,28 @@ export function getSupplierTrends(suppliers: Supplier[], today = getPurchaseOrde
     return new Set(recent.map(receipt => receipt.supplierId)).size
   }
 
-  function purchases(start: number, end: number) {
+  function receiptsBetween(start: number, end: number) {
     return receipts.filter(receipt => receipt.day >= start && receipt.day <= end)
-      .reduce((sum, receipt) => sum + receipt.cost, 0)
+  }
+
+  function purchases(start: number, end: number) {
+    return receiptsBetween(start, end).reduce((sum, receipt) => sum + receipt.cost, 0)
   }
 
   const totals = [3, 3, 4, 5, 5, suppliers.length].map(value => ({ value }))
   const active = Array.from({ length: day }, (_, index) => ({ value: activeCount(index + 1) }))
   const spending = Array.from({ length: day }, (_, index) => ({ value: purchases(1, index + 1) }))
+  const deliveryCounts = Array.from({ length: day }, (_, index) => ({ value: receiptsBetween(1, index + 1).length }))
+  const previousStart = 1 - previousMonthDays
+  const previousEnd = Math.min(0, day - previousMonthDays)
   return {
-    totals, active, spending,
+    totals,
+    active,
+    spending,
+    deliveries: deliveryCounts,
     inactive: active.map(point => ({ value: suppliers.length - point.value })),
     previousActive: activeCount(0),
-    previousSpending: purchases(1 - previousMonthDays, Math.min(0, day - previousMonthDays))
+    previousSpending: purchases(previousStart, previousEnd),
+    previousDeliveries: receiptsBetween(previousStart, previousEnd).length
   }
 }
