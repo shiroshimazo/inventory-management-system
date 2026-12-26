@@ -31,7 +31,7 @@ const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numer
 const hourFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric', timeZone: 'Asia/Manila' })
 const hourMs = 3600000
 const manilaOffset = 8 * hourMs
-const plotHeight = 132
+const plotHeight = 112
 const segmentGap = 2
 const lift = 2 // air between the baseline and the bars either side of it
 const tipWidth = 150
@@ -82,15 +82,17 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
   const [at, setAt] = useState<number | null>(null)
   const [width, setWidth] = useState(268)
   useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width > 0) setWidth(entry.contentRect.width)
+    })
     observer.observe(plot.current!)
     return () => observer.disconnect()
   }, [])
   const count = bars.length
-  /* geometry: the gap gives way before a bar gets thinner than 3px,
-     so 30 bars at the widest gap still draw */
-  const gap = Math.max(1, Math.min(6, (width - 3 * count) / (count - 1)))
-  const barWidth = (width - gap * (count - 1)) / count
+  /* Keep Day's bar width across periods. Reserve at least 1px between Month bars. */
+  const dayWidth = (width - 6 * (periods.Day - 1)) / periods.Day
+  const barWidth = Math.min(Math.max(3, dayWidth), (width - periods.Month + 1) / periods.Month)
+  const gap = (width - barWidth * count) / (count - 1)
   const radius = Math.min(2.5, barWidth / 2)
   const maxOut = Math.max(...bars.map(bar => bar.counts[2]))
   // Keep one scale on both sides. Zero products always have zero height.
@@ -244,7 +246,7 @@ export function StackedBars({ inventory, productCount }: StockProps) {
   const range = dayFormat.formatRange(bars[0].time, bars[bars.length - 1].time)
 
   return (
-    <Card size='sm' className='borderline borderline-surface stb min-w-0 px-4 lg:col-start-2'>
+    <Card size='sm' className='borderline borderline-surface stb min-w-0 gap-3 p-3 lg:col-start-2'>
       <div className='stb-head'>
         <div>
           <h2 className='text-base font-semibold'>Stock levels</h2>

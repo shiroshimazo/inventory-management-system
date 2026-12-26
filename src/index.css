@@ -510,7 +510,9 @@ html, body, #root { min-height: 100%; width: 100%; }
   --fill-slab: var(--chart-background);
   --pane-edge: var(--border-outer);
   --signal: var(--focus-border);
-  --stb-low: var(--color-orange-900);
+  --stb-in: var(--up-bg);
+  --stb-low: #ffedd4;
+  --stb-out: var(--down-bg);
   font-family: var(--font-sans);
   color: var(--fill-on);
   user-select: none;
@@ -519,13 +521,20 @@ html, body, #root { min-height: 100%; width: 100%; }
 .dark .stb {
   --fill-slab: var(--card-surface);
   --pane-edge: var(--border-inner);
+  --stb-in: var(--up-text);
   --stb-low: var(--color-orange-300);
+  --stb-out: var(--down-text);
 }
 
 /* Colour: match the stock pills. Red below the baseline means out of stock. */
-.stb-col, .stb-tip { --c: var(--up-text); }
+.stb-col, .stb-tip { --c: var(--stb-in); }
 .stb-bar:nth-child(2), .stb-tip-row:nth-of-type(2) { --c: var(--stb-low); }
-.stb-bar:last-child, .stb-tip-row:last-child { --c: var(--down-text); }
+.stb-bar:last-child, .stb-tip-row:last-child { --c: var(--stb-out); }
+
+/* Keep pale fills distinguishable against the white card. */
+.stb :is(.stb-bar, .stb-tip-row i):not(.dark *) {
+  box-shadow: inset 0 0 0 1px var(--text-muted);
+}
 
 /* header: title, Day / Week / Month */
 .stb-head, .stb-axis {
