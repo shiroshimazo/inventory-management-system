@@ -34,7 +34,7 @@ Cards, buttons, images, popups, and interactive hover/active highlights use Appl
 
 ## Reports preview
 
-Stock levels uses the existing Borderline card. The headline shows current units on hand. Bars fill the plot with 3px gaps and count products by status across the last 30 days, six months of Monday–Sunday weeks or 12 months in Manila. The first week starts at the six-month cutoff. Earlier snapshots are illustrative and use the last day of each period. The latest matches the catalogue.
+Stock levels uses the existing Borderline card. The headline shows current units on hand. The heading and selector align with the centered 267px plot. Bars stay 6px wide across the last 30 days, six months of Monday–Sunday weeks or 12 months in Manila. Daily gaps are 3px at full width. Week and Month spread bars evenly. The first week starts at the six-month cutoff. Earlier snapshots are illustrative and use the last day of each period. The latest matches the catalogue.
 
 ## Products preview
 
