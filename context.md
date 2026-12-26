@@ -30,7 +30,7 @@ KPI cards use the same Borderline surfaces and trend colors on Dashboard, Report
 
 ## Apple-style corners
 
-Cards, buttons, images, popups, and interactive hover/active highlights use Apple-style squircle corners through the `corner-squircle` utility and matching CSS rules. Pills, circles, badges, inputs, and form controls keep plain rounding.
+Cards, buttons, images, popups, and interactive hover/active highlights use Apple-style squircle corners through the `corner-squircle` utility and matching CSS rules. Pills, circles, badges, inputs, and form controls keep plain rounding. On `/dashboard` only, cards use a 22px squircle radius to visually match the 12px rounded search field; other panels keep 12px.
 
 ## Products preview
 

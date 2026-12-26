@@ -337,6 +337,27 @@
   outline-offset: 0;
 }
 
+/* Squircle corners look tighter than round ones at the same radius. Dashboard cards use 22px to visually match the 12px rounded search field. */
+.dashboard-cards {
+  --dashboard-card-radius: calc(var(--radius) + 10px);
+}
+
+.dashboard-cards [data-slot='card'] {
+  --radius-card: var(--dashboard-card-radius);
+  border-radius: var(--dashboard-card-radius);
+  corner-shape: squircle;
+}
+
+.dashboard-cards [data-slot='card-header'] {
+  border-top-left-radius: var(--dashboard-card-radius);
+  border-top-right-radius: var(--dashboard-card-radius);
+}
+
+.dashboard-cards [data-slot='card-footer'] {
+  border-bottom-left-radius: var(--dashboard-card-radius);
+  border-bottom-right-radius: var(--dashboard-card-radius);
+}
+
 .dashboard-kpis [data-slot='card']:not(.dark *) {
   background-color: #f5f5f5;
 }
