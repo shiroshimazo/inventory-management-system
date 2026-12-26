@@ -28,7 +28,8 @@ import { stockPeriods, type Period } from './StockPeriods'
 type StockProps = { inventory: InventorySummary; productCount: number }
 const statuses = ['In stock', 'Low stock', 'Out of stock'] as const
 const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' })
-const barWidth = 6
+const barGap = 3
+const maxBarWidth = 6
 const plotHeight = 112
 const segmentGap = 2
 const lift = 2 // air between the baseline and the bars either side of it
@@ -81,13 +82,16 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
     return () => observer.disconnect()
   }, [])
   const count = bars.length
-  const step = width / count
+  const barWidth = Math.min(maxBarWidth, (width - barGap * (count - 1)) / count)
+  const step = barWidth + barGap
+  const barsWidth = step * count - barGap
+  const offset = (width - barsWidth) / 2
   const maxOut = Math.max(...bars.map(bar => bar.counts[2]))
   // Keep one scale on both sides. Zero products always have zero height.
   const scale = (plotHeight - 2 * lift - segmentGap - 1) / (productCount + maxOut)
   const baseline = productCount * scale + segmentGap + lift
   const current = at === null ? undefined : bars[at]
-  const left = ((at ?? 0) + 0.5) * step - barWidth / 2
+  const left = offset + (at ?? 0) * step
   const right = left + barWidth + 8
   /* beside the column: right while it fits there, else left */
   const tipX =
@@ -99,7 +103,7 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
       <div
         ref={plot}
         className='stb-plot'
-        style={{ height: plotHeight }}
+        style={{ height: plotHeight, gap: barGap }}
         role='slider'
         tabIndex={0}
         aria-label='Products by stock status'
@@ -208,17 +212,9 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
           </>
         )}
       </div>
-      <div className='stb-axis text-center'>
-        {count > 12 ? (
-          <>
-            <span className='text-left'>{bars[0].label}</span>
-            <span className='text-right'>{bars[count - 1].label}</span>
-          </>
-        ) : (
-          bars.map(({ label }, index) => (
-            <span key={index}>{step < 30 && (count - 1 - index) % 2 ? null : label}</span>
-          ))
-        )}
+      <div className='stb-axis' style={{ width: barsWidth }}>
+        <span>{bars[0].label}</span>
+        <span className='text-right'>{bars[count - 1].label}</span>
       </div>
     </>
   )
@@ -226,7 +222,7 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
   function pick(event: React.PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect()
     if (!rect.width) return
-    const index = Math.floor(((event.clientX - rect.left) / rect.width) * count)
+    const index = Math.floor((event.clientX - rect.left - offset + barGap / 2) / step)
     setAt(Math.max(0, Math.min(count - 1, index)))
   }
 }

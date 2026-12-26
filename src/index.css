@@ -510,9 +510,9 @@ html, body, #root { min-height: 100%; width: 100%; }
   --fill-slab: var(--chart-background);
   --pane-edge: var(--border-outer);
   --signal: var(--focus-border);
-  --stb-in: #166534;
-  --stb-low: #7E2A0C;
-  --stb-out: #D3371C;
+  --stb-in: #4ADE80;
+  --stb-low: #FFB86A;
+  --stb-out: #F87171;
   font-family: var(--font-sans);
   color: var(--fill-on);
   user-select: none;
@@ -528,8 +528,8 @@ html, body, #root { min-height: 100%; width: 100%; }
 .stb-bar:nth-child(2), .stb-tip-row:nth-of-type(2) { --c: var(--stb-low); }
 .stb-bar:last-child, .stb-tip-row:last-child { --c: var(--stb-out); }
 
-/* Keep dark fills distinguishable against the dark card. */
-.dark .stb :is(.stb-bar, .stb-tip-row i) {
+/* Keep pale fills distinguishable against the white card. */
+.stb :is(.stb-bar, .stb-tip-row i):not(.dark *) {
   box-shadow: inset 0 0 0 1px var(--text-muted);
 }
 
@@ -568,14 +568,21 @@ html, body, #root { min-height: 100%; width: 100%; }
 .stb-seg-ctl button {
   position: relative;
   min-width: 44px;
-  min-height: 44px;
-  padding: 0 4px;
+  min-height: 24px;
+  padding: 0 2px;
   border-radius: inherit;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: color 160ms ease;
+}
+
+/* Keep a 44px tap target around the compact label. */
+.stb-seg-ctl button::after {
+  content: '';
+  position: absolute;
+  inset: -10px 0;
 }
 
 .stb-seg-ctl button:is(:hover, [aria-pressed='true']) { color: var(--fill-on); }
@@ -603,7 +610,7 @@ html, body, #root { min-height: 100%; width: 100%; }
 }
 
 /* the plot: absolutely placed segments, each its own rounded box */
-.stb-plot { position: relative; display: flex; justify-content: space-around; touch-action: pan-y; cursor: crosshair; }
+.stb-plot { position: relative; display: flex; justify-content: center; touch-action: pan-y; cursor: crosshair; }
 .stb-base { position: absolute; inset-inline: 0; height: 1px; background: var(--text-muted); }
 .stb-col { position: relative; flex: none; }
 
@@ -655,7 +662,7 @@ html, body, #root { min-height: 100%; width: 100%; }
 .stb-tip-row b { margin-left: auto; font-weight: 500; }
 .stb-tip-row i { width: 8px; height: 8px; border-radius: 2px; background-color: var(--c); }
 
-.stb-axis { display: flex; margin-top: -8px; font-size: 12px; color: var(--text-secondary); }
+.stb-axis { display: flex; align-self: center; max-width: 100%; margin-top: -8px; font-size: 12px; color: var(--text-secondary); }
 .stb-axis span { flex: 1; min-width: 0; text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {
