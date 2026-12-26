@@ -120,6 +120,9 @@
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
   --radius: 12px;
+  /* Squircles look tighter than round corners, so cards and buttons use 22px to visually match the 12px rounded search field. */
+  --radius-card: calc(var(--radius) + 10px);
+  --radius-button: calc(var(--radius) + 10px);
   --radius-chip: 6px;
   --sidebar: #f9f9f9;
   --sidebar-foreground: oklch(0.145 0 0);
@@ -246,9 +249,7 @@
   --focus-border: #111111;
   --error-border: #b91c1c;
 
-  --radius-card: var(--radius);
   --radius-input: var(--radius);
-  --radius-button: var(--radius);
 
   /* Map borderline tokens onto the shadcn utilities used by dashboard components. */
   --foreground: var(--text-primary);
@@ -335,27 +336,6 @@
   @apply shadow-xs;
   outline: 1px solid #e6e8ea;
   outline-offset: 0;
-}
-
-/* Squircle corners look tighter than round ones at the same radius. Dashboard cards use 22px to visually match the 12px rounded search field. */
-.dashboard-cards {
-  --dashboard-card-radius: calc(var(--radius) + 10px);
-}
-
-.dashboard-cards [data-slot='card'] {
-  --radius-card: var(--dashboard-card-radius);
-  border-radius: var(--dashboard-card-radius);
-  corner-shape: squircle;
-}
-
-.dashboard-cards [data-slot='card-header'] {
-  border-top-left-radius: var(--dashboard-card-radius);
-  border-top-right-radius: var(--dashboard-card-radius);
-}
-
-.dashboard-cards [data-slot='card-footer'] {
-  border-bottom-left-radius: var(--dashboard-card-radius);
-  border-bottom-right-radius: var(--dashboard-card-radius);
 }
 
 .dashboard-kpis [data-slot='card']:not(.dark *) {
