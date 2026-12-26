@@ -151,7 +151,7 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
         onPointerCancel={() => setAt(null)}
         data-scrub={current ? '' : undefined}
       >
-        <span className='stb-base' style={{ top: baseline }} />
+        <span className='stb-base' style={{ top: baseline, left: start, width: groupWidth }} />
         {bars.map(({ counts }, i) => (
           <div
             key={i}

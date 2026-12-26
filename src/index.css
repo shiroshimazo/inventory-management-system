@@ -613,7 +613,7 @@ html, body, #root { min-height: 100%; width: 100%; }
 
 /* the plot: absolutely placed segments, each its own rounded box */
 .stb-plot { position: relative; display: flex; justify-content: center; touch-action: pan-y; cursor: crosshair; }
-.stb-base { position: absolute; inset-inline: 0; height: 1px; background: var(--text-muted); }
+.stb-base { position: absolute; height: 1px; background: var(--text-muted); }
 .stb-col { position: relative; flex: none; }
 
 .stb-bar {
