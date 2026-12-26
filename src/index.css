@@ -533,15 +533,14 @@ html, body, #root { min-height: 100%; width: 100%; }
   box-shadow: inset 0 0 0 1px var(--text-muted);
 }
 
-/* header: title, Day / Week / Month */
-/* Reserve two subtitle lines so the card height stays fixed across periods. */
+/* range and Day / Week / Month; reserve two range lines for a fixed card height */
 .stb-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  min-height: 56px;
+  min-height: 32px;
 }
 
 .stb-seg-ctl {

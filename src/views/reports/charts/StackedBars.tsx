@@ -1,8 +1,10 @@
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
 import { format } from 'date-fns'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { BoxesIcon } from '@hugeicons/core-free-icons'
 
-import { Card } from '@/components/ui/card'
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { HugeiconsIcon } from '@/components/ui/hugeicons'
 import type { InventorySummary } from '@/views/reports/ReportsData'
 import { formatCount } from '@/views/reports/ReportsFormat'
 import { stockPeriods, type Period } from './StockPeriods'
@@ -244,34 +246,43 @@ export function StackedBars({ inventory, productCount }: StockProps) {
       : dayFormat.formatRange(bars[0].start, bars[bars.length - 1].snapshot)
 
   return (
-    <Card size='sm' className='borderline borderline-surface stb min-w-0 gap-3 p-3 lg:col-start-2'>
-      <div className='stb-head'>
-        <div className='flex-[1_1_100px]'>
-          <h2 className='text-base font-semibold'>Stock levels</h2>
-          <p className='text-muted-foreground text-xs'>
-            {productCount} products · {range}
-          </p>
-        </div>
-        <div className='stb-seg-ctl' role='group' aria-label='Stock period'>
-          <span className='stb-thumb' data-period={period} aria-hidden />
-          {(['Day', 'Week', 'Month'] as const).map(value => (
-            <button key={value} type='button' aria-pressed={value === period} onClick={() => setPeriod(value)}>
-              {value}
-            </button>
-          ))}
-        </div>
-      </div>
-      {productCount ? (
-        <>
-          {/* Stock is a snapshot. Never add the same units across dates. */}
-          <div className='stb-figure'>
-            <strong>{formatCount(inventory.totalUnits)}</strong> units on hand
-          </div>
-          <StockPlot bars={bars} productCount={productCount} />
-        </>
-      ) : (
-        <p>No products to show.</p>
-      )}
-    </Card>
+    <div className='dashboard-kpis min-w-0 lg:col-start-2'>
+      <Card size='sm' className='borderline borderline-surface stb min-w-0 gap-0 py-0'>
+        <CardHeader className='grow py-2.5'>
+          <h2 className='flex items-center gap-2 font-semibold wrap-anywhere'>
+            <HugeiconsIcon icon={BoxesIcon} className='size-4 shrink-0' aria-hidden='true' />
+            Stock levels
+          </h2>
+        </CardHeader>
+        {productCount ? (
+          <CardContent className='flex min-w-0 flex-col gap-3'>
+            <div className='stb-head'>
+              <div className='flex-[1_1_100px]'>
+                <p className='text-muted-foreground text-xs'>
+                  {productCount} products · {range}
+                </p>
+              </div>
+              <div className='stb-seg-ctl' role='group' aria-label='Stock period'>
+                <span className='stb-thumb' data-period={period} aria-hidden />
+                {(['Day', 'Week', 'Month'] as const).map(value => (
+                  <button key={value} type='button' aria-pressed={value === period} onClick={() => setPeriod(value)}>
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {/* Stock is a snapshot. Never add the same units across dates. */}
+            <div className='stb-figure'>
+              <strong>{formatCount(inventory.totalUnits)}</strong> units on hand
+            </div>
+            <StockPlot bars={bars} productCount={productCount} />
+          </CardContent>
+        ) : (
+          <CardContent>
+            <p>No products to show.</p>
+          </CardContent>
+        )}
+      </Card>
+    </div>
   )
 }
