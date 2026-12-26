@@ -34,7 +34,7 @@ const ProfileDropdown = () => {
             variant='ghost'
             size='icon'
             aria-label='Profile menu'
-            className='relative rounded-lg hover:bg-transparent'
+            className='relative rounded-lg corner-squircle hover:bg-transparent'
           />
         }
       >

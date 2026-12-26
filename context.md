@@ -28,6 +28,10 @@ Visible tables across the admin panels and demos use the rounded surface, inset 
 
 KPI cards use the same Borderline surfaces and trend colors on Dashboard, Reports, Products, Categories, Sales, Purchase Orders, and Suppliers. KPI cards keep icons beside titles with font weight 600 and 10px vertical padding. In light mode, the title area uses #F5F5F5 above a white content area. A rounded divider with a subtle theme-specific shadow separates the header from the values and chart. The card has a single outer outline. All KPI sparklines use a gradient fill below the trend line. Standard mock trends use 24 daily points ending today. The date beside the value follows the selected point. Monthly trends show month-end dates for past months and today for the latest point. The badge shows change across the series. Hover or keyboard scrubbing moves a gradient crosshair with a quick spring and updates cards in the same visible row. Leaving the chart restores the latest value.
 
+## Apple-style corners
+
+Cards, buttons, images, popups, and interactive hover/active highlights use Apple-style squircle corners through the `corner-squircle` utility and matching CSS rules. Pills, circles, badges, inputs, and form controls keep plain rounding.
+
 ## Products preview
 
 `/products` displays 12 static fruit products inside the admin shell. Search matches names and categories, ignoring case and surrounding spaces. Fruit, category, price, and stock headers sort the table; fruit starts ascending. Stock badges derive from quantity and reorder level. Clearing search keeps filters and sorting and focuses the search field. Separate Category and Status dropdowns beside search apply immediately. The Price button opens inclusive price-per-kg limits; applying or resetting price preserves category and status. Invalid price ranges show an error. Reset price preserves search; Clear all in the empty state resets both. The Actions column after Status edits or removes products in memory. No backend, persistence, or pagination is included.

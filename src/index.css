@@ -4,6 +4,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@utility corner-squircle {
+  corner-shape: squircle;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -258,6 +262,7 @@
 
   background-color: var(--page-bg);
   border-radius: var(--radius-card);
+  corner-shape: squircle;
   color: var(--text-primary);
 }
 
@@ -287,6 +292,7 @@
   --surface-border-width: 1px;
   border: var(--surface-border-width) solid var(--border-outer);
   border-radius: var(--radius-card);
+  corner-shape: squircle;
   background-image: linear-gradient(to bottom, var(--surface), var(--surface-gradient-end));
   box-shadow: inset 0 0 0 1px var(--border-inner);
 }
@@ -312,6 +318,7 @@
 
 .dropdown-option {
   @apply text-muted-foreground relative isolate min-h-11 rounded-[calc(var(--radius)-var(--spacing)*1)];
+  corner-shape: squircle;
 }
 
 .dropdown-option:is([data-highlighted], [data-selected]:not([data-selected='false']), [data-checked]:not([data-checked='false']), [data-popup-open], [aria-current='page']) {
@@ -339,6 +346,7 @@
   margin: 0 1px 1px;
   padding: 8px calc(var(--card-spacing) - 1px) calc(var(--card-spacing) - 1px);
   border-radius: calc(var(--radius-card) - 1px);
+  corner-shape: squircle;
   background-color: var(--border-inner);
   box-shadow: inset 0 1px var(--divider);
 }
@@ -349,6 +357,7 @@
   inset: 1px 0 0;
   pointer-events: none;
   border-radius: inherit;
+  corner-shape: inherit;
   box-shadow: inset var(--card-shadow, var(--shadow-xs));
   mask-image: linear-gradient(black, transparent var(--radius-card));
 }

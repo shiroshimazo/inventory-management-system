@@ -42,7 +42,7 @@ export function DropdownHighlight() {
             aria-hidden
             layoutId={id}
             transition={reduce ? { duration: 0 } : SPRING_LAYOUT}
-            className='sidebar-menu-highlight dark:bg-muted/70 pointer-events-none absolute inset-0 -z-10 rounded-[inherit] bg-white'
+            className='sidebar-menu-highlight dark:bg-muted/70 pointer-events-none absolute inset-0 -z-10 rounded-[inherit] corner-squircle bg-white'
           />,
           item
         )}

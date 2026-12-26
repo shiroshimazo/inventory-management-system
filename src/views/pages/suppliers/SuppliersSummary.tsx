@@ -46,7 +46,7 @@ export default function SuppliersSummary({ suppliers }: { suppliers: Supplier[] 
       value: deliveries.at(-1)!.value,
       icon: PackageReceiveIcon,
       data: deliveries,
-      comparison: { value: previousDeliveries, label: 'vs same period last month', interval: 'daily' }
+      comparison: { value: previousDeliveries, label: 'vs last month', interval: 'daily' }
     },
     {
       label: 'Purchases this month',
@@ -55,7 +55,7 @@ export default function SuppliersSummary({ suppliers }: { suppliers: Supplier[] 
       icon: Money01Icon,
       data: spending,
       formatValue: priceFormatter.format,
-      comparison: { value: previousSpending, label: 'vs same period last month', interval: 'daily' }
+      comparison: { value: previousSpending, label: 'vs last month', interval: 'daily' }
     }
   ]
 

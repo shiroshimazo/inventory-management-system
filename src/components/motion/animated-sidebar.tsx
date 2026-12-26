@@ -511,8 +511,8 @@ export const AnimatedSidebar = forwardRef<HTMLElement, AnimatedSidebarProps>(fun
           'sticky top-0 flex h-svh w-full flex-col overflow-hidden bg-(--page-bg)',
           collapsible === 'offcanvas' && 'w-[var(--sidebar-width)]',
           variant === 'sidebar' && (side === 'left' ? 'border-border border-r' : 'border-border border-l'),
-          variant === 'floating' && 'border-border m-2 h-[calc(100svh-1rem)] rounded-lg border shadow-sm',
-          variant === 'inset' && 'm-2 h-[calc(100svh-1rem)] rounded-lg',
+          variant === 'floating' && 'border-border m-2 h-[calc(100svh-1rem)] rounded-lg corner-squircle border shadow-sm',
+          variant === 'inset' && 'm-2 h-[calc(100svh-1rem)] rounded-lg corner-squircle',
           panelClassName
         )}
       >
@@ -550,7 +550,7 @@ export const AnimatedSidebarTrigger = forwardRef<HTMLButtonElement, AnimatedSide
             if (!event.defaultPrevented) context.toggleSidebar()
           }}
           className={cn(
-            'inline-flex size-10 shrink-0 items-center justify-center rounded-lg outline-none',
+            'inline-flex size-10 shrink-0 items-center justify-center rounded-lg corner-squircle outline-none',
             'focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2',
             className
           )}
@@ -580,7 +580,7 @@ export const AnimatedSidebarClose = forwardRef<HTMLButtonElement, AnimatedSideba
             else context.setOpen(false)
           }}
           className={cn(
-            'inline-flex size-10 shrink-0 items-center justify-center rounded-lg outline-none',
+            'inline-flex size-10 shrink-0 items-center justify-center rounded-lg corner-squircle outline-none',
             'focus-visible:ring-ring focus-visible:ring-2',
             className
           )}
@@ -636,7 +636,7 @@ export const AnimatedSidebarInset = forwardRef<HTMLElement, AnimatedSidebarInset
       data-slot='sidebar-inset'
       className={cn(
         'relative flex min-h-svh min-w-0 flex-1 flex-col bg-(--page-bg)',
-        'md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-lg md:peer-data-[variant=inset]:shadow-sm',
+        'md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-lg md:peer-data-[variant=inset]:corner-squircle md:peer-data-[variant=inset]:shadow-sm',
         className
       )}
     />
@@ -869,7 +869,7 @@ export function AnimatedSidebarMenuSubButton({
   )
 
   const interactiveClassName = cn(
-    'flex min-h-8 w-full min-w-0 items-center gap-2 rounded-lg px-2 text-left text-xs outline-none',
+    'flex min-h-8 w-full min-w-0 items-center gap-2 rounded-lg corner-squircle px-2 text-left text-xs outline-none',
     'text-muted-foreground transition-[color] hover:bg-white hover:text-foreground dark:transition-colors dark:hover:bg-muted/60',
     'focus-visible:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring',
     !disabled && 'hover:font-semibold',
@@ -966,7 +966,7 @@ export function AnimatedSidebarMenuButton({
         <motion.span
           layoutId={context.layoutId}
           transition={context.reduce ? { duration: 0 } : SPRING_LAYOUT}
-          className='dark:bg-muted absolute inset-0 rounded-lg bg-white'
+          className='dark:bg-muted absolute inset-0 rounded-lg corner-squircle bg-white'
         />
       ) : null}
       {icon ? (
@@ -1010,7 +1010,7 @@ export function AnimatedSidebarMenuButton({
   )
 
   const interactiveClassName = cn(
-    'relative flex min-h-9 w-full min-w-0 items-center gap-2.5 overflow-hidden rounded-lg px-3 text-left text-sm font-medium outline-none',
+    'relative flex min-h-9 w-full min-w-0 items-center gap-2.5 overflow-hidden rounded-lg corner-squircle px-3 text-left text-sm font-medium outline-none',
     'text-muted-foreground transition-colors hover:text-foreground',
     'focus-visible:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring',
     !disabled && 'hover:font-semibold',
