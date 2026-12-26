@@ -208,10 +208,17 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
           </>
         )}
       </div>
-      <div className='stb-axis'>
-        {bars.map(({ label }, index) => (
-          <span key={index}>{step < 30 && (count - 1 - index) % 2 ? null : label}</span>
-        ))}
+      <div className='stb-axis text-center'>
+        {count > 12 ? (
+          <>
+            <span className='text-left'>{bars[0].label}</span>
+            <span className='text-right'>{bars[count - 1].label}</span>
+          </>
+        ) : (
+          bars.map(({ label }, index) => (
+            <span key={index}>{step < 30 && (count - 1 - index) % 2 ? null : label}</span>
+          ))
+        )}
       </div>
     </>
   )
