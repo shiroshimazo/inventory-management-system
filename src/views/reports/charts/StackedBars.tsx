@@ -1,10 +1,12 @@
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from 'react'
+import { format } from 'date-fns'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 
 import { Card } from '@/components/ui/card'
 import { StockBadge } from '@/views/pages/products/StockBadge'
 import type { InventorySummary } from '@/views/reports/ReportsData'
 import { formatCount } from '@/views/reports/ReportsFormat'
+import { stockPeriods, type Period } from './StockPeriods'
 
 /* ══ Stacked bars ═════════════════════════════════════════
    Adapted from Bencho (MIT, bencho.dev/licence).
@@ -23,14 +25,10 @@ import { formatCount } from '@/views/reports/ReportsFormat'
    grows the bars out of the baseline the first time the card is
    seen. */
 
-const periods = { Day: 24, Week: 7, Month: 30 }
-type Period = keyof typeof periods
 type StockProps = { inventory: InventorySummary; productCount: number }
 const statuses = ['In stock', 'Low stock', 'Out of stock'] as const
-const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'Asia/Manila' })
-const hourFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric', timeZone: 'Asia/Manila' })
-const hourMs = 3600000
-const manilaOffset = 8 * hourMs
+const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' })
+const barWidth = 6
 const plotHeight = 112
 const segmentGap = 2
 const lift = 2 // air between the baseline and the bars either side of it
@@ -50,23 +48,17 @@ function mulberry(seed: number) {
 }
 
 function makeStockBars(period: Period, { inventory, productCount }: StockProps, now: number) {
-  const hourly = period === 'Day'
-  const step = hourly ? hourMs : 24 * hourMs
-  return Array.from({ length: periods[period] }, (_, index) => {
-    const back = periods[period] - index - 1
-    const time = now - back * step
-    // Seed by snapshot so overlapping dates never reshuffle with the count.
-    const random = mulberry(Math.floor((time + manilaOffset) / step))
-    const out = back ? Math.floor(random() * (inventory.outOfStockCount + 2)) : inventory.outOfStockCount
+  const dates = stockPeriods(period, now)
+  return dates.map((date, index) => {
+    const historical = index < dates.length - 1
+    const random = mulberry(Number(format(date.snapshot, 'yyyyMMdd')))
+    const out = historical ? Math.floor(random() * (inventory.outOfStockCount + 2)) : inventory.outOfStockCount
     const outCount = Math.min(productCount, out)
     const available = productCount - outCount
-    const low = back ? Math.floor(random() * (inventory.lowStockCount + 3)) : inventory.lowStockCount
+    const low = historical ? Math.floor(random() * (inventory.lowStockCount + 3)) : inventory.lowStockCount
     const lowCount = Math.min(available, low)
-    const date = dayFormat.format(time)
     return {
-      label: hourly ? `${date}, ${hourFormat.format(time)}` : date,
-      short: hourly ? hourFormat.format(time) : date,
-      time,
+      ...date,
       counts: [available - lowCount, lowCount, outCount]
     }
   })
@@ -89,17 +81,13 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
     return () => observer.disconnect()
   }, [])
   const count = bars.length
-  /* Keep Day's bar width across periods. Reserve at least 1px between Month bars. */
-  const dayWidth = (width - 6 * (periods.Day - 1)) / periods.Day
-  const barWidth = Math.min(Math.max(3, dayWidth), (width - periods.Month + 1) / periods.Month)
-  const gap = (width - barWidth * count) / (count - 1)
-  const radius = Math.min(2.5, barWidth / 2)
+  const step = width / count
   const maxOut = Math.max(...bars.map(bar => bar.counts[2]))
   // Keep one scale on both sides. Zero products always have zero height.
   const scale = (plotHeight - 2 * lift - segmentGap - 1) / (productCount + maxOut)
   const baseline = productCount * scale + segmentGap + lift
   const current = at === null ? undefined : bars[at]
-  const left = (at ?? 0) * (barWidth + gap)
+  const left = ((at ?? 0) + 0.5) * step - barWidth / 2
   const right = left + barWidth + 8
   /* beside the column: right while it fits there, else left */
   const tipX =
@@ -111,7 +99,7 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
       <div
         ref={plot}
         className='stb-plot'
-        style={{ height: plotHeight, gap, '--stb-r': `${radius}px`, '--stb-rr': `${radius + 3}px` } as CSSProperties}
+        style={{ height: plotHeight }}
         role='slider'
         tabIndex={0}
         aria-label='Products by stock status'
@@ -162,7 +150,12 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
       >
         <span className='stb-base' style={{ top: baseline }} />
         {bars.map(({ counts }, i) => (
-          <div key={i} className='stb-col' data-on={at === i || undefined} style={{ '--i': i } as CSSProperties}>
+          <div
+            key={i}
+            className='stb-col'
+            data-on={at === i || undefined}
+            style={{ width: barWidth, '--i': i } as CSSProperties}
+          >
             {counts.map((value, k) => (
               <span
                 key={statuses[k]}
@@ -215,10 +208,10 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
           </>
         )}
       </div>
-      {/* one tiny footer: first and last date */}
       <div className='stb-axis'>
-        <span>{bars[0].short}</span>
-        <span>{bars[count - 1].short}</span>
+        {bars.map(({ label }, index) => (
+          <span key={index}>{step < 30 && (count - 1 - index) % 2 ? null : label}</span>
+        ))}
       </div>
     </>
   )
@@ -226,7 +219,7 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
   function pick(event: React.PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect()
     if (!rect.width) return
-    const index = Math.floor((event.clientX - rect.left + gap / 2) / (barWidth + gap))
+    const index = Math.floor(((event.clientX - rect.left) / rect.width) * count)
     setAt(Math.max(0, Math.min(count - 1, index)))
   }
 }
@@ -243,7 +236,10 @@ export function StackedBars({ inventory, productCount }: StockProps) {
     () => makeStockBars(period, { inventory, productCount }, now),
     [period, inventory, productCount, now]
   )
-  const range = dayFormat.formatRange(bars[0].time, bars[bars.length - 1].time)
+  const range =
+    period === 'Month'
+      ? `${bars[0].label}–${bars[bars.length - 1].label}`
+      : dayFormat.formatRange(bars[0].start, bars[bars.length - 1].snapshot)
 
   return (
     <Card size='sm' className='borderline borderline-surface stb min-w-0 gap-3 p-3 lg:col-start-2'>

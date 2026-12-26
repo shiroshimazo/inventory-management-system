@@ -34,7 +34,7 @@ Cards, buttons, images, popups, and interactive hover/active highlights use Appl
 
 ## Reports preview
 
-Stock levels uses the existing Borderline card and product badge colors. The headline shows current units on hand. Bars count products by status across the last 24 hours, 7 days or 30 days. Earlier snapshots are illustrative. The latest matches the catalogue.
+Stock levels uses the existing Borderline card and product badge colors. The headline shows current units on hand. Each 6px bar counts products by status for one of the last 7 days, 4 Monday–Sunday weeks or 12 months in Manila. Earlier snapshots are illustrative and use the last day of each period. The latest matches the catalogue.
 
 ## Products preview
 

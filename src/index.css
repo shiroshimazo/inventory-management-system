@@ -537,9 +537,9 @@ html, body, #root { min-height: 100%; width: 100%; }
 }
 
 /* header: title, Day / Week / Month */
-.stb-head, .stb-axis {
+.stb-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
@@ -606,14 +606,14 @@ html, body, #root { min-height: 100%; width: 100%; }
 }
 
 /* the plot: absolutely placed segments, each its own rounded box */
-.stb-plot { position: relative; display: flex; touch-action: pan-y; cursor: crosshair; }
+.stb-plot { position: relative; display: flex; justify-content: space-around; touch-action: pan-y; cursor: crosshair; }
 .stb-base { position: absolute; inset-inline: 0; height: 1px; background: var(--text-muted); }
-.stb-col { position: relative; flex: 1; }
+.stb-col { position: relative; flex: none; }
 
 .stb-bar {
   position: absolute;
   inset-inline: 0;
-  border-radius: var(--stb-r);
+  border-radius: 2.5px;
   background-color: var(--c);
   transition:
     height 220ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 5ms),
@@ -636,7 +636,7 @@ html, body, #root { min-height: 100%; width: 100%; }
 
 .stb-ring {
   border: 1.5px solid var(--text-secondary);
-  border-radius: var(--stb-rr);
+  border-radius: 5.5px;
 }
 
 /* the tooltip: beside the column, gliding on a spring */
@@ -653,13 +653,13 @@ html, body, #root { min-height: 100%; width: 100%; }
   font-variant-numeric: tabular-nums;
 }
 
-.stb-tip-head { display: flex; justify-content: space-between; }
+.stb-tip-head { display: flex; justify-content: space-between; gap: 4px; }
 .stb-tip-row { display: flex; align-items: center; gap: 6px; }
 .stb-tip-row b { margin-left: auto; font-weight: 500; }
 .stb-tip-row i { width: 8px; height: 8px; border-radius: 2px; background-color: var(--c); }
 
-/* one tiny footer: first and last date */
-.stb-axis { margin-top: -8px; font-size: 12px; color: var(--text-secondary); }
+.stb-axis { display: flex; margin-top: -8px; font-size: 12px; color: var(--text-secondary); }
+.stb-axis span { flex: 1; min-width: 0; text-align: center; text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {
   .stb :is(.stb-bar, .stb-thumb, button) { transition: none; }
