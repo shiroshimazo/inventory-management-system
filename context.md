@@ -65,7 +65,7 @@ Design direction: calm inventory administration, energy 1 / rhythm 1 / motion 1.
 
 `/suppliers` shows seven mock suppliers with search across all contact fields, digit-only phone search, and name/contact sorting. Add, edit, and confirmed removal use component memory; reload restores the seed rows. Names and contacts use 2?60 characters, phones require at least seven digits within 20 characters, emails allow 254 characters, and addresses use 5?160 characters. Names are unique ignoring case and surrounding spaces. No backend, persistence, or pagination is included.
 
-The page follows the restrained Categories layout with existing tokens and border-only input focus. Workflow rules take precedence: the page heading uses `text-3xl`, and unsupported typed or pasted characters are rejected with field feedback. Server validation and Admin-manages/Staff-views permissions remain future work.
+The page follows the restrained Categories layout with existing tokens and border-only input focus. The page heading uses `text-xl`, matching Sales / Stock-Out, and unsupported typed or pasted characters are rejected with field feedback. Server validation and Admin-manages/Staff-views permissions remain future work.
 
 Supplier cards use six monthly supplier counts and daily points this month for rolling 30-day active suppliers, deliveries received, and cumulative purchases. Counts compare with last month-end. Deliveries and purchases compare with the same elapsed days last month. Preview deliveries are mock data linked to supplier IDs, independent of purchase orders and search.
 
@@ -75,6 +75,6 @@ Supplier cards use six monthly supplier counts and daily points this month for r
 
 Add and edit use existing supplier and product seed catalogues, independently of edits on other pages. Each order requires at least one unique product, whole-number quantities from 1 to 1,000,000, and PHP unit costs from 0.01 to 1,000,000 with at most two decimals. Costs are entered independently of catalogue sale prices. Totals use integer centavos. Dates are Asia/Manila calendar dates in YYYY-MM-DD format; expected dates cannot precede order dates. New references use the current Manila year and a sequence that is not reused after removal during the mounted session.
 
-The visual direction is a restrained inventory list using the existing Borderline tokens, table primitives, Hugeicons, and badges. Page headings use text-3xl; responsive forms use borderless resting fields with visible focus and error borders. No new dependencies or shared page restyling are needed.
+The visual direction is a restrained inventory list using the existing Borderline tokens, table primitives, Hugeicons, and badges. Page headings use `text-xl`, matching Sales / Stock-Out; responsive forms use borderless resting fields with visible focus and error borders. No new dependencies or shared page restyling are needed.
 
 This is a frontend-only mock preview. State stays in component memory and resets on reload or page remount. There is no backend, persistence, pagination, or authentication. Received changes status only and never updates stock. Server validation, permissions, and atomic stock updates remain future work. No network loading state is simulated; submitting disables Save order while validation runs, errors remain beside fields, and successful saves and removals show a toast.
