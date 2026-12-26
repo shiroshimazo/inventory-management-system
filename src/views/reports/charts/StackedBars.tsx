@@ -3,7 +3,6 @@ import { format } from 'date-fns'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 
 import { Card } from '@/components/ui/card'
-import { StockBadge } from '@/views/pages/products/StockBadge'
 import type { InventorySummary } from '@/views/reports/ReportsData'
 import { formatCount } from '@/views/reports/ReportsFormat'
 import { stockPeriods, type Period } from './StockPeriods'
@@ -29,7 +28,6 @@ type StockProps = { inventory: InventorySummary; productCount: number }
 const statuses = ['In stock', 'Low stock', 'Out of stock'] as const
 const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' })
 const barGap = 3
-const maxBarWidth = 6
 const plotHeight = 112
 const segmentGap = 2
 const lift = 2 // air between the baseline and the bars either side of it
@@ -82,16 +80,14 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
     return () => observer.disconnect()
   }, [])
   const count = bars.length
-  const barWidth = Math.min(maxBarWidth, (width - barGap * (count - 1)) / count)
-  const step = barWidth + barGap
-  const barsWidth = step * count - barGap
-  const offset = (width - barsWidth) / 2
+  const step = (width + barGap) / count
+  const barWidth = step - barGap
   const maxOut = Math.max(...bars.map(bar => bar.counts[2]))
   // Keep one scale on both sides. Zero products always have zero height.
   const scale = (plotHeight - 2 * lift - segmentGap - 1) / (productCount + maxOut)
   const baseline = productCount * scale + segmentGap + lift
   const current = at === null ? undefined : bars[at]
-  const left = offset + (at ?? 0) * step
+  const left = (at ?? 0) * step
   const right = left + barWidth + 8
   /* beside the column: right while it fits there, else left */
   const tipX =
@@ -158,7 +154,7 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
             key={i}
             className='stb-col'
             data-on={at === i || undefined}
-            style={{ width: barWidth, '--i': i } as CSSProperties}
+            style={{ '--i': i } as CSSProperties}
           >
             {counts.map((value, k) => (
               <span
@@ -212,7 +208,7 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
           </>
         )}
       </div>
-      <div className='stb-axis' style={{ width: barsWidth }}>
+      <div className='stb-axis'>
         <span>{bars[0].label}</span>
         <span className='text-right'>{bars[count - 1].label}</span>
       </div>
@@ -222,7 +218,7 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
   function pick(event: React.PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect()
     if (!rect.width) return
-    const index = Math.floor((event.clientX - rect.left - offset + barGap / 2) / step)
+    const index = Math.floor((event.clientX - rect.left + barGap / 2) / step)
     setAt(Math.max(0, Math.min(count - 1, index)))
   }
 }
@@ -269,11 +265,6 @@ export function StackedBars({ inventory, productCount }: StockProps) {
             <strong>{formatCount(inventory.totalUnits)}</strong> units on hand
           </div>
           <StockPlot bars={bars} productCount={productCount} />
-          <div className='flex flex-wrap justify-between gap-1'>
-            {statuses.map(status => (
-              <StockBadge key={status} status={status} />
-            ))}
-          </div>
         </>
       ) : (
         <p>No products to show.</p>
