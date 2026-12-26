@@ -34,7 +34,7 @@ Cards, buttons, images, popups, and interactive hover/active highlights use Appl
 
 ## Reports preview
 
-Stock levels uses the existing Borderline card. The headline shows current units on hand. The card content fills the inner width. Bars fill the plot with 3px gaps across the last 30 days, six months of Monday–Sunday weeks or 12 months in Manila. The first week starts at the six-month cutoff. Earlier snapshots are illustrative and use the last day of each period. The latest matches the catalogue.
+Stock levels uses the existing Borderline card, is 300px wide on large screens, and keeps the same height across Day, Week and Month because the header reserves two subtitle lines and the axis reserves two label lines. The headline shows current units on hand. The card content fills the inner width. Every period uses the same bar width and 3px gaps, set by the 30-day density (about 6px at the 300px card width). Day fills the plot; Week and Month center their compact bar groups, with axis labels aligned to the first and last bars, across the last 30 days, six months of Monday–Sunday weeks or 12 months in Manila. The first week starts at the six-month cutoff. Earlier snapshots are illustrative and use the last day of each period. The latest matches the catalogue.
 
 ## Products preview
 

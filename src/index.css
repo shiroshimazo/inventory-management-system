@@ -534,12 +534,14 @@ html, body, #root { min-height: 100%; width: 100%; }
 }
 
 /* header: title, Day / Week / Month */
+/* Reserve two subtitle lines so the card height stays fixed across periods. */
 .stb-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
+  min-height: 56px;
 }
 
 .stb-seg-ctl {
@@ -610,7 +612,7 @@ html, body, #root { min-height: 100%; width: 100%; }
 }
 
 /* the plot: absolutely placed segments, each its own rounded box */
-.stb-plot { position: relative; display: flex; justify-content: space-between; touch-action: pan-y; cursor: crosshair; }
+.stb-plot { position: relative; display: flex; justify-content: center; touch-action: pan-y; cursor: crosshair; }
 .stb-base { position: absolute; inset-inline: 0; height: 1px; background: var(--text-muted); }
 .stb-col { position: relative; flex: none; }
 
@@ -662,7 +664,16 @@ html, body, #root { min-height: 100%; width: 100%; }
 .stb-tip-row b { margin-left: auto; font-weight: 500; }
 .stb-tip-row i { width: 8px; height: 8px; border-radius: 2px; background-color: var(--c); }
 
-.stb-axis { display: flex; margin-top: -8px; font-size: 12px; color: var(--text-secondary); }
+.stb-axis {
+  display: flex;
+  align-items: flex-start;
+  margin-top: -8px;
+  margin-inline: auto;
+  min-height: 34px;
+  line-height: 17px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
 .stb-axis span { flex: 1; min-width: 0; text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {

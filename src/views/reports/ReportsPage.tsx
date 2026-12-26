@@ -41,7 +41,7 @@ export default function ReportsPage() {
         poSpendCentavos={poSpendCentavos}
       />
 
-      <div className='grid gap-6 lg:grid-cols-[2fr_minmax(340px,1fr)]'>
+      <div className='grid gap-6 lg:grid-cols-[2fr_300px]'>
         <StackedBars inventory={inventorySummary} productCount={categoryProducts.length} />
       </div>
     </section>
