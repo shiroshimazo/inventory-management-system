@@ -27,7 +27,7 @@ import { stockPeriods, type Period } from './StockPeriods'
 type StockProps = { inventory: InventorySummary; productCount: number }
 const statuses = ['In stock', 'Low stock', 'Out of stock'] as const
 const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' })
-const barWidth = 6
+const barGap = 3
 const plotHeight = 112
 const segmentGap = 2
 const lift = 2 // air between the baseline and the bars either side of it
@@ -80,7 +80,8 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
     return () => observer.disconnect()
   }, [])
   const count = bars.length
-  const step = (width - barWidth) / (count - 1)
+  const barWidth = (width - barGap * (count - 1)) / count
+  const step = barWidth + barGap
   const maxOut = Math.max(...bars.map(bar => bar.counts[2]))
   // Keep one scale on both sides. Zero products always have zero height.
   const scale = (plotHeight - 2 * lift - segmentGap - 1) / (productCount + maxOut)
@@ -217,7 +218,7 @@ function StockPlot({ bars, productCount }: { bars: StockBars; productCount: numb
   function pick(event: React.PointerEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect()
     if (!rect.width) return
-    const index = Math.round((event.clientX - rect.left - barWidth / 2) / step)
+    const index = Math.floor((event.clientX - rect.left + barGap / 2) / step)
     setAt(Math.max(0, Math.min(count - 1, index)))
   }
 }

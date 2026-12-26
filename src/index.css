@@ -528,16 +528,9 @@ html, body, #root { min-height: 100%; width: 100%; }
 .stb-bar:nth-child(2), .stb-tip-row:nth-of-type(2) { --c: var(--stb-low); }
 .stb-bar:last-child, .stb-tip-row:last-child { --c: var(--stb-out); }
 
-/* Keep pale fills distinguishable against the white card. */
-.stb :is(.stb-bar, .stb-tip-row i):not(.dark *) {
+/* Keep pale tooltip swatches distinguishable against the white card. */
+.stb-tip-row i:not(.dark *) {
   box-shadow: inset 0 0 0 1px var(--text-muted);
-}
-
-/* Align content with 30 daily bars at 6px plus 29 gaps at 3px. */
-.stb > * {
-  width: 100%;
-  max-width: 267px;
-  align-self: center;
 }
 
 /* header: title, Day / Week / Month */
