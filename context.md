@@ -32,6 +32,10 @@ KPI cards use the same Borderline surfaces and trend colors on Dashboard, Report
 
 Cards, buttons, images, popups, and interactive hover/active highlights use Apple-style squircle corners through the `corner-squircle` utility and matching CSS rules. Pills, circles, badges, inputs, and form controls keep plain rounding. Cards, table cards, KPI cards, modal/dialog form cards, and buttons use a 22px squircle radius across all panels to visually match the 12px rounded search field; KPI inner surfaces use 21px.
 
+## Reports preview
+
+Stock levels uses the existing Borderline card and product badge colors. The headline shows current units on hand. Bars count products by status across the last 24 hours, 7 days or 30 days. Earlier snapshots are illustrative. The latest matches the catalogue.
+
 ## Products preview
 
 `/products` displays 12 static fruit products inside the admin shell. Search matches names and categories, ignoring case and surrounding spaces. Fruit, category, price, and stock headers sort the table; fruit starts ascending. Stock badges derive from quantity and reorder level. Clearing search keeps filters and sorting and focuses the search field. Separate Category and Status dropdowns beside search apply immediately. The Price button opens inclusive price-per-kg limits; applying or resetting price preserves category and status. Invalid price ranges show an error. Reset price preserves search; Clear all in the empty state resets both. The Actions column after Status edits or removes products in memory. No backend, persistence, or pagination is included.

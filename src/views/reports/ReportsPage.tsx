@@ -13,6 +13,7 @@ import {
   getSalesSummary
 } from '@/views/reports/ReportsData'
 import ReportsSummary from '@/views/reports/ReportsSummary'
+import { StackedBars } from '@/views/reports/charts/StackedBars'
 
 const filteredSales = filterSales(seedSales, DEFAULT_REPORT_FILTERS)
 const categoryProducts = filterProducts(fruitProducts, DEFAULT_REPORT_FILTERS.category)
@@ -26,7 +27,7 @@ const poSpendCentavos = getPurchaseOrderSpendByStatus(filteredOrders).reduce(
 
 export default function ReportsPage() {
   return (
-    <section aria-labelledby='reports-title' className='borderline min-w-0 space-y-6 p-4 sm:p-6'>
+    <section aria-labelledby='reports-title' className='min-w-0 space-y-6'>
       <header className='space-y-1'>
         <h1 id='reports-title' className='text-xl font-semibold'>
           Reports
@@ -39,6 +40,10 @@ export default function ReportsPage() {
         inventory={inventorySummary}
         poSpendCentavos={poSpendCentavos}
       />
+
+      <div className='grid gap-6 lg:grid-cols-[2fr_minmax(340px,1fr)]'>
+        <StackedBars inventory={inventorySummary} productCount={categoryProducts.length} />
+      </div>
     </section>
   )
 }

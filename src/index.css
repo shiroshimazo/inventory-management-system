@@ -503,3 +503,155 @@ input[type='number']::-webkit-outer-spin-button {
 
 html, body, #root { min-height: 100%; width: 100%; }
 #root { display: flex; min-height: 100vh; }
+
+/* ══ Stacked bars (reports/charts/StackedBars.tsx) ═══ */
+.stb {
+  --fill-on: var(--text-primary);
+  --fill-slab: var(--chart-background);
+  --pane-edge: var(--border-outer);
+  --signal: var(--focus-border);
+  --stb-low: var(--color-orange-900);
+  font-family: var(--font-sans);
+  color: var(--fill-on);
+  user-select: none;
+}
+
+.dark .stb {
+  --fill-slab: var(--card-surface);
+  --pane-edge: var(--border-inner);
+  --stb-low: var(--color-orange-300);
+}
+
+/* Colour: match the stock pills. Red below the baseline means out of stock. */
+.stb-col, .stb-tip { --c: var(--up-text); }
+.stb-bar:nth-child(2), .stb-tip-row:nth-of-type(2) { --c: var(--stb-low); }
+.stb-bar:last-child, .stb-tip-row:last-child { --c: var(--down-text); }
+
+/* header: title, Day / Week / Month */
+.stb-head, .stb-axis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stb-seg-ctl {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 2px;
+  /* a pill, track and thumb, as the recent blocks' controls */
+  border-radius: 999px;
+  background: var(--chart-segment-background);
+}
+
+.stb-thumb {
+  position: absolute;
+  inset: 2px auto 2px 2px;
+  width: calc((100% - 4px) / 3);
+  border-radius: inherit;
+  background: var(--fill-slab);
+  box-shadow: var(--shadow-xs);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stb-thumb[data-period='Week'] { transform: translateX(100%); }
+.stb-thumb[data-period='Month'] { transform: translateX(200%); }
+
+.stb-seg-ctl button {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: inherit;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.stb-seg-ctl button:is(:hover, [aria-pressed='true']) { color: var(--fill-on); }
+.stb :is(button, .stb-plot):focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
+/* the one figure */
+.stb-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.stb-figure strong {
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--fill-on);
+  /* proportional figures, a touch tighter (2026-11-19): tabular ones gave
+     the 1 an 8's width and the figure read gappy.
+     0: at -0.04 the narrow 1 crowded the 8, and -0.02 still read tight */
+  letter-spacing: 0;
+  line-height: 32px;
+  font-variant-numeric: proportional-nums;
+}
+
+/* the plot: absolutely placed segments, each its own rounded box */
+.stb-plot { position: relative; display: flex; touch-action: pan-y; cursor: crosshair; }
+.stb-base { position: absolute; inset-inline: 0; height: 1px; background: var(--text-muted); }
+.stb-col { position: relative; flex: 1; }
+
+.stb-bar {
+  position: absolute;
+  inset-inline: 0;
+  border-radius: var(--stb-r);
+  background-color: var(--c);
+  transition:
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 5ms),
+    bottom 220ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 5ms),
+    top 220ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 5ms),
+    background-color 160ms ease;
+}
+
+/* scrubbing: the others step back by mixing toward the slab */
+.stb-plot[data-scrub] .stb-col:not([data-on]) .stb-bar {
+  background-color: color-mix(in srgb, var(--c) 38%, var(--fill-slab));
+}
+
+.stb-ring, .stb-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.stb-ring {
+  border: 1.5px solid var(--text-secondary);
+  border-radius: var(--stb-rr);
+}
+
+/* the tooltip: beside the column, gliding on a spring */
+.stb-tip {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: var(--radius-card);
+  background: var(--fill-slab);
+  /* filled like the card, parted from the bars by a soft grey hairline */
+  border: 1px solid var(--pane-edge);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stb-tip-head { display: flex; justify-content: space-between; }
+.stb-tip-row { display: flex; align-items: center; gap: 6px; }
+.stb-tip-row b { margin-left: auto; font-weight: 500; }
+.stb-tip-row i { width: 8px; height: 8px; border-radius: 2px; background-color: var(--c); }
+
+/* one tiny footer: first and last date */
+.stb-axis { margin-top: -8px; font-size: 12px; color: var(--text-secondary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .stb :is(.stb-bar, .stb-thumb, button) { transition: none; }
+}
