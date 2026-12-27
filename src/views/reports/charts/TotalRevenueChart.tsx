@@ -59,7 +59,14 @@ function revenueData(month: Month, today: string) {
     allocated = next
     return amount
   }
-  return samples.map(row => ({ date: row.date, desktop: share(row.desktop), mobile: share(row.mobile) }))
+  // Plot each channel's cumulative month-to-date revenue.
+  let cumulativeDesktop = 0
+  let cumulativeMobile = 0
+  return samples.map(row => {
+    cumulativeDesktop += share(row.desktop)
+    cumulativeMobile += share(row.mobile)
+    return { date: row.date, desktop: cumulativeDesktop, mobile: cumulativeMobile }
+  })
 }
 
 const series = [
@@ -68,6 +75,7 @@ const series = [
 ] as const
 
 const enterTransition = { type: 'spring', duration: 1.1, bounce: 0.6 } as const
+const formatPeso = (value: number) => `₱${formatCount(value)}`
 
 export default function TotalRevenueChart() {
   const [month, setMonth] = useState<Month>('This month')
@@ -121,6 +129,8 @@ export default function TotalRevenueChart() {
               animationDuration={enterTransition.duration * 1000}
               animationEasing='cubic-bezier(0.85, 0, 0.15, 1)'
               enterTransition={enterTransition}
+              margin={{ left: 64 }}
+              yScaleDomainMax={totals[month]}
             >
               <Grid horizontal />
               {series.map(({ key, color }) => (
@@ -134,7 +144,7 @@ export default function TotalRevenueChart() {
                   showHighlight
                 />
               ))}
-              <YAxis orientation='left' />
+              <YAxis orientation='left' formatValue={formatPeso} />
               <XAxis />
               <ChartTooltip />
             </LineChart>
