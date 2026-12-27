@@ -108,7 +108,7 @@ export default function TotalRevenueChart() {
                   type='button'
                   aria-pressed={value === month}
                   onClick={() => setMonth(value)}
-                  className='relative cursor-pointer rounded-full px-3 py-1 text-xs font-medium text-(--text-secondary) after:absolute after:inset-x-0 after:-inset-y-2.5 focus-visible:outline-2 focus-visible:outline-(--focus-border) aria-pressed:bg-(--card-surface) aria-pressed:text-(--text-primary) aria-pressed:shadow-xs'
+                  className='relative cursor-pointer rounded-full px-3 py-1 text-xs font-medium text-(--text-secondary) after:absolute after:inset-x-0 after:-inset-y-2.5 focus-visible:outline-2 focus-visible:outline-(--focus-border) aria-pressed:bg-(--card-surface) aria-pressed:font-semibold aria-pressed:text-(--text-primary) aria-pressed:shadow-xs'
                 >
                   {value}
                 </button>
