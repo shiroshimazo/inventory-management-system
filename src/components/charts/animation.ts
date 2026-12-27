@@ -1,4 +1,4 @@
-import type { Transition } from "motion/react";
+import { createGeneratorEasing, spring, type Transition } from "motion/react";
 
 /** Default clip-reveal easing for cartesian charts. */
 export const DEFAULT_ANIMATION_EASING = "cubic-bezier(0.85, 0, 0.15, 1)";
@@ -27,6 +27,16 @@ export function clipRevealTransition(enterTransition?: Transition): Transition {
     typeof enterTransition?.duration === "number"
       ? enterTransition.duration
       : DEFAULT_ANIMATION_DURATION_MS / 1000;
+
+  if (enterTransition?.type === "spring") {
+    // Motion generators take milliseconds. Drive the SVG tween with the spring curve.
+    const { ease } = createGeneratorEasing(
+      { ...enterTransition, duration: duration * 1000 },
+      undefined,
+      spring
+    );
+    return { type: "tween", duration, ease };
+  }
 
   return {
     type: "tween",

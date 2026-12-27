@@ -14,6 +14,7 @@ import {
 } from '@/views/reports/ReportsData'
 import ReportsSummary from '@/views/reports/ReportsSummary'
 import { StackedBars } from '@/views/reports/charts/StackedBars'
+import TotalRevenueChart from '@/views/reports/charts/TotalRevenueChart'
 
 const filteredSales = filterSales(seedSales, DEFAULT_REPORT_FILTERS)
 const categoryProducts = filterProducts(fruitProducts, DEFAULT_REPORT_FILTERS.category)
@@ -42,6 +43,7 @@ export default function ReportsPage() {
       />
 
       <div className='grid gap-4 lg:grid-cols-[2fr_300px]'>
+        <TotalRevenueChart />
         <StackedBars inventory={inventorySummary} productCount={categoryProducts.length} />
       </div>
     </section>
