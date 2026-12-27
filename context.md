@@ -34,7 +34,7 @@ Cards, buttons, images, popups, and interactive hover/active highlights use Appl
 
 ## Reports preview
 
-Total Revenue uses the Stock levels card header and sits to its left on large screens. The Bklit lines compare the Studio desktop and mobile samples for January 1–24, 2024, independent of the sales summary. The 1.1-second spring reveal respects reduced motion.
+Total Revenue uses the Stock levels card header and sits to its left on large screens. The month selector switches between mock revenue of ₱20,000 this month and ₱19,000 last month, independent of the sales summary. The badge shows the total for the other month. Desktop and Mobile split each total across elapsed Manila calendar days, capped at month-end. The 1.1-second spring reveal respects reduced motion.
 
 Stock levels follows the KPI card layout: the outer header shows BoxesIcon with the title, and the inner panel's top row places the stacked current units on hand on the left and the Day / Week / Month selector on the right, followed by the chart. It is 300px wide on large screens and keeps the same height across Day, Week and Month because the top row reserves two lines and the axis reserves two label lines. Every period uses the same bar width and 3px gaps, set by the 30-day density (about 6px at the 300px card width). Day fills the plot; Week and Month center their compact bar groups, with the baseline and axis labels trimmed to the first and last bars, across the last 30 days, six months of Monday–Sunday weeks or 12 months in Manila. The first week starts at the six-month cutoff. Earlier snapshots are illustrative and use the last day of each period. The latest matches the catalogue.
 
