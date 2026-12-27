@@ -27,7 +27,7 @@ const poSpendCentavos = getPurchaseOrderSpendByStatus(filteredOrders).reduce(
 
 export default function ReportsPage() {
   return (
-    <section aria-labelledby='reports-title' className='min-w-0 space-y-6'>
+    <section aria-labelledby='reports-title' className='min-w-0 space-y-4'>
       <header className='space-y-1'>
         <h1 id='reports-title' className='text-xl font-semibold'>
           Reports
@@ -41,7 +41,7 @@ export default function ReportsPage() {
         poSpendCentavos={poSpendCentavos}
       />
 
-      <div className='grid gap-6 lg:grid-cols-[2fr_300px]'>
+      <div className='grid gap-4 lg:grid-cols-[2fr_300px]'>
         <StackedBars inventory={inventorySummary} productCount={categoryProducts.length} />
       </div>
     </section>

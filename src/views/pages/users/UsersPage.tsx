@@ -2,7 +2,7 @@ import UsersTable from './UsersTable'
 
 export default function UsersPage() {
   return (
-    <section aria-labelledby='users-title' className='borderline min-w-0 space-y-6'>
+    <section aria-labelledby='users-title' className='borderline min-w-0 space-y-4'>
       <style>{`
         body:has(#users-title) [data-slot='dialog-overlay'],
         body:has(#users-title) [data-slot='dialog-content'] {

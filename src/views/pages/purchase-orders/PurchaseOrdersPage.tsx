@@ -3,7 +3,7 @@ import './PurchaseOrders.css'
 
 export default function PurchaseOrdersPage() {
   return (
-    <section aria-labelledby='purchase-orders-title' className='borderline purchase-orders min-w-0 space-y-6'>
+    <section aria-labelledby='purchase-orders-title' className='borderline purchase-orders min-w-0 space-y-4'>
       <header className='space-y-1'>
         <h1 id='purchase-orders-title' className='text-xl font-semibold'>
           Purchase Orders

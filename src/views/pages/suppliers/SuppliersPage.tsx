@@ -2,7 +2,7 @@ import SuppliersTable from '@/views/pages/suppliers/SuppliersTable'
 
 export default function SuppliersPage() {
   return (
-    <section aria-labelledby='suppliers-title' className='min-w-0 space-y-6'>
+    <section aria-labelledby='suppliers-title' className='min-w-0 space-y-4'>
       <header className='space-y-1'>
         <h1 id='suppliers-title' className='text-xl font-semibold'>
           Suppliers

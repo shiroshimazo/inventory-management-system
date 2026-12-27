@@ -2,7 +2,7 @@ import ProductsTable from '@/views/pages/products/ProductsTable'
 
 export default function ProductsPage() {
   return (
-    <section aria-labelledby='products-title' className='min-w-0 space-y-6'>
+    <section aria-labelledby='products-title' className='min-w-0 space-y-4'>
       <header className='space-y-1'>
         <h1 id='products-title' className='text-xl font-semibold'>
           Products
