@@ -27,6 +27,11 @@ import {
 import { EASE_OUT_CSS } from "@/lib/ease";
 import { cn } from "@/lib/utils";
 import {
+  type FadeEdges,
+  fadeGradientStops,
+  resolveFadeSides,
+} from "./fade-edges";
+import {
   buildSparklineAreaPath,
   buildSparklineBarSegment,
   buildSparklineBarsPath,
@@ -138,6 +143,8 @@ export interface LineSparklineProps<T> extends SparklineBaseProps<T> {
   showHighlight?: boolean;
   /** Series opacity while hovering (with `showHighlight`). Default `0.5`. */
   inactiveOpacity?: number;
+  /** Fade the stroke and area fill at the edges. Default `false`. */
+  fadeEdges?: FadeEdges;
 }
 
 export interface AreaSparklineProps<T> extends LineSparklineProps<T> {
@@ -784,6 +791,7 @@ function LineOrArea<T>({
     springConfig,
     showHighlight = true,
     inactiveOpacity = 0.5,
+    fadeEdges = false,
   } = config;
   const spring = resolveHoverSpring(hoverTransition, springConfig);
   const padding = resolveSparklinePadding(config.padding, 4);
@@ -808,6 +816,7 @@ function LineOrArea<T>({
           dataTransitionDuration={animate ? dataTransitionDuration : 0}
           dot={dot}
           endDot={endDot}
+          fadeEdges={fadeEdges}
           fill={fill}
           fillOpacity={fillOpacity}
           gradientId={gradientId}
@@ -840,6 +849,7 @@ function LineOrAreaPaths({
   color,
   fill,
   fillOpacity,
+  fadeEdges,
   endDot,
   hoverIndex,
   crosshair,
@@ -865,6 +875,7 @@ function LineOrAreaPaths({
   color: string;
   fill: "gradient" | "solid";
   fillOpacity: number;
+  fadeEdges: FadeEdges;
   endDot: boolean;
   hoverIndex: number | null;
   crosshair: SparklineCrosshair;
@@ -913,6 +924,9 @@ function LineOrAreaPaths({
   });
 
   const fillId = `${gradientId}-fill`;
+  const fadeSides = resolveFadeSides(fadeEdges);
+  const edgeGradientId = `${gradientId}-edge-gradient`;
+  const edgeMaskId = `${gradientId}-edge-mask`;
   let last: SparklineLayout["points"][number] | undefined;
   for (let i = layout.points.length - 1; i >= 0 && !last; i--) {
     const point = layout.points[i];
@@ -923,47 +937,84 @@ function LineOrAreaPaths({
 
   return (
     <>
-      <g
-        aria-hidden
-        ref={groupRef}
-        style={{
-          opacity: hoverIndex === null ? 1 : inactiveOpacity,
-          transition: HOVER_FADE,
-        }}
-      >
-        {variant === "area" ? (
-          <>
-            {fill === "gradient" ? (
-              <defs>
-                <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1">
-                  <stop
-                    offset="0"
-                    stopColor={color}
-                    stopOpacity={fillOpacity}
-                  />
-                  <stop offset="1" stopColor={color} stopOpacity={0} />
-                </linearGradient>
-              </defs>
-            ) : null}
-            <path
-              d={areaPath}
-              fill={fill === "gradient" ? `url(#${fillId})` : color}
-              fillOpacity={fill === "gradient" ? 1 : fillOpacity}
-              ref={areaRef}
+      {fadeSides.any ? (
+        <defs>
+          <linearGradient
+            gradientUnits="userSpaceOnUse"
+            id={edgeGradientId}
+            x1={padding.left}
+            x2={width - padding.right}
+            y1={0}
+            y2={0}
+          >
+            {fadeGradientStops(fadeSides).map((stop) => (
+              <stop
+                key={stop.offset}
+                offset={stop.offset}
+                stopColor="white"
+                stopOpacity={stop.opacity}
+              />
+            ))}
+          </linearGradient>
+          <mask
+            height={height}
+            id={edgeMaskId}
+            maskUnits="userSpaceOnUse"
+            width={width}
+            x={0}
+            y={0}
+          >
+            <rect
+              fill={`url(#${edgeGradientId})`}
+              height={height}
+              width={width}
             />
-          </>
-        ) : null}
-        <path
-          d={linePath}
-          fill="none"
-          pathLength={1}
-          ref={lineRef}
-          stroke={color}
-          strokeDasharray={variant === "line" ? 1 : undefined}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={strokeWidth}
-        />
+          </mask>
+        </defs>
+      ) : null}
+      <g mask={fadeSides.any ? `url(#${edgeMaskId})` : undefined}>
+        <g
+          aria-hidden
+          ref={groupRef}
+          style={{
+            opacity: hoverIndex === null ? 1 : inactiveOpacity,
+            transition: HOVER_FADE,
+          }}
+        >
+          {variant === "area" ? (
+            <>
+              {fill === "gradient" ? (
+                <defs>
+                  <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1">
+                    <stop
+                      offset="0"
+                      stopColor={color}
+                      stopOpacity={fillOpacity}
+                    />
+                    <stop offset="1" stopColor={color} stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+              ) : null}
+              <path
+                d={areaPath}
+                fill={fill === "gradient" ? `url(#${fillId})` : color}
+                fillOpacity={fill === "gradient" ? 1 : fillOpacity}
+                ref={areaRef}
+              />
+            </>
+          ) : null}
+          <path
+            d={linePath}
+            fill="none"
+            pathLength={1}
+            ref={lineRef}
+            stroke={color}
+            strokeDasharray={variant === "line" ? 1 : undefined}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={strokeWidth}
+          />
+        </g>
       </g>
       {showHighlight && hoverIndex !== null ? (
         <SparklineHighlight

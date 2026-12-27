@@ -88,6 +88,7 @@ export default function StatisticsCard({ statistic, sparklineProps }: Statistics
               crosshair='gradient'
               springConfig={snappyHoverSpring}
               fill='gradient'
+              fadeEdges
               {...sparklineProps}
             />
             <input
