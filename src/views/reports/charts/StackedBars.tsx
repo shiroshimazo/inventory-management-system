@@ -28,7 +28,6 @@ import { stockPeriods, type Period } from './StockPeriods'
 
 type StockProps = { inventory: InventorySummary; productCount: number }
 const statuses = ['In stock', 'Low stock', 'Out of stock'] as const
-const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' })
 const barGap = 3
 const densestBars = 30 // Day; Week and Month reuse its bar width
 const plotHeight = 112
@@ -240,11 +239,6 @@ export function StackedBars({ inventory, productCount }: StockProps) {
     () => makeStockBars(period, { inventory, productCount }, now),
     [period, inventory, productCount, now]
   )
-  const range =
-    period === 'Month'
-      ? `${bars[0].label}–${bars[bars.length - 1].label}`
-      : dayFormat.formatRange(bars[0].start, bars[bars.length - 1].snapshot)
-
   return (
     <div className='dashboard-kpis min-w-0 lg:col-start-2'>
       <Card size='sm' className='borderline borderline-surface stb min-w-0 gap-0 py-0'>
@@ -257,10 +251,10 @@ export function StackedBars({ inventory, productCount }: StockProps) {
         {productCount ? (
           <CardContent className='flex min-w-0 flex-col gap-3'>
             <div className='stb-head'>
-              <div className='flex-[1_1_100px]'>
-                <p className='text-muted-foreground text-xs'>
-                  {productCount} products · {range}
-                </p>
+              {/* Stock is a snapshot. Never add the same units across dates. */}
+              <div className='stb-figure'>
+                <strong>{formatCount(inventory.totalUnits)}</strong>
+                <span>units on hand</span>
               </div>
               <div className='stb-seg-ctl' role='group' aria-label='Stock period'>
                 <span className='stb-thumb' data-period={period} aria-hidden />
@@ -270,10 +264,6 @@ export function StackedBars({ inventory, productCount }: StockProps) {
                   </button>
                 ))}
               </div>
-            </div>
-            {/* Stock is a snapshot. Never add the same units across dates. */}
-            <div className='stb-figure'>
-              <strong>{formatCount(inventory.totalUnits)}</strong> units on hand
             </div>
             <StockPlot bars={bars} productCount={productCount} />
           </CardContent>
