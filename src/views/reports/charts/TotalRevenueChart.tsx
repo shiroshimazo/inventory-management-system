@@ -97,7 +97,7 @@ export default function TotalRevenueChart() {
         </CardHeader>
         <CardContent>
           <div
-            className='flex flex-wrap items-center justify-between gap-3'
+            className='mt-2 flex flex-wrap items-center justify-between gap-3'
             style={{ paddingLeft: chartMargin.left, paddingRight: chartMargin.right }}
           >
             <div className='flex flex-wrap items-baseline gap-2 tabular-nums' aria-live='polite'>
