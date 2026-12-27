@@ -9,7 +9,7 @@ import { LegendItem } from '@/components/charts/legend/legend-item'
 import { LegendLabel } from '@/components/charts/legend/legend-label'
 import { LegendMarker } from '@/components/charts/legend/legend-marker'
 import { Line, LineChart } from '@/components/charts/line-chart'
-import { ChartTooltip } from '@/components/charts/tooltip'
+import { ChartTooltip, TooltipContent } from '@/components/charts/tooltip'
 import { XAxis } from '@/components/charts/x-axis'
 import { YAxis } from '@/components/charts/y-axis'
 import { formatCount } from '@/views/reports/ReportsFormat'
@@ -22,21 +22,19 @@ const months = ['This month', 'Last month'] as const
 type Month = (typeof months)[number]
 const totals = { 'This month': 20000, 'Last month': 19000 }
 
-function revenueData(month: Month, today: string) {
-  const date = new Date(today + 'T12:00:00')
+function monthAmounts(date: Date, month: Month) {
   const monthIndex = date.getMonth() - (month === 'Last month' ? 1 : 0)
   const length = Math.min(date.getDate(), new Date(date.getFullYear(), monthIndex + 1, 0).getDate())
-  const samples = Array.from({ length }, (_, day) => {
+  const weights = Array.from({ length }, (_, day) => {
     const i = day + (month === 'Last month' ? 7 : 0)
-    return {
-      date: new Date(date.getFullYear(), monthIndex, day + 1),
-      desktop: Math.max(
+    return (
+      Math.max(
         10,
         Math.floor(
           180 + Math.sin(i / 4.77) * 38 + Math.cos(i / 1.7) * 24 + Math.sin(i / 0.61) * 14 + Math.cos(i / 0.31) * 8
         )
-      ),
-      mobile: Math.max(
+      ) +
+      Math.max(
         10,
         Math.floor(
           198 +
@@ -46,32 +44,35 @@ function revenueData(month: Month, today: string) {
             Math.cos((i + 11) / 0.31) * 8
         )
       )
-    }
+    )
   })
-  const sum = samples.reduce((total, row) => total + row.desktop + row.mobile, 0)
+  const sum = weights.reduce((total, weight) => total + weight, 0)
   // Round cumulative shares so daily amounts add up to the displayed peso total.
   let weight = 0
   let allocated = 0
-  function share(value: number) {
+  return weights.map(value => {
     weight += value
     const next = Math.round((totals[month] * weight) / sum)
     const amount = next - allocated
     allocated = next
     return amount
-  }
-  // Plot each channel's cumulative month-to-date revenue.
-  let cumulativeDesktop = 0
-  let cumulativeMobile = 0
-  return samples.map(row => {
-    cumulativeDesktop += share(row.desktop)
-    cumulativeMobile += share(row.mobile)
-    return { date: row.date, desktop: cumulativeDesktop, mobile: cumulativeMobile }
   })
 }
 
+function revenueData(today: string) {
+  const date = new Date(today + 'T12:00:00')
+  const thisMonth = monthAmounts(date, 'This month')
+  const lastMonth = monthAmounts(date, 'Last month')
+  return thisMonth.map((amount, day) => ({
+    date: new Date(date.getFullYear(), date.getMonth(), day + 1),
+    thisMonth: amount,
+    lastMonth: lastMonth[day] ?? null
+  }))
+}
+
 const series = [
-  { key: 'desktop', label: 'Desktop', color: 'var(--chart-1)' },
-  { key: 'mobile', label: 'Mobile', color: 'var(--chart-2)' }
+  { key: 'thisMonth', label: 'This month', color: 'var(--chart-1)' },
+  { key: 'lastMonth', label: 'Last month', color: 'var(--chart-2)' }
 ] as const
 
 const enterTransition = { type: 'spring', duration: 1.1, bounce: 0.6 } as const
@@ -82,8 +83,9 @@ export default function TotalRevenueChart() {
   const [month, setMonth] = useState<Month>('This month')
   const other = month === 'This month' ? 'Last month' : 'This month'
   const today = getPurchaseOrderToday()
-  const chartData = useMemo(() => revenueData(month, today), [month, today])
-  const legendItems = series.map(item => ({ ...item, value: chartData[chartData.length - 1][item.key] }))
+  const chartData = useMemo(() => revenueData(today), [today])
+  const dayLabels = chartData.map(row => `Day ${row.date.getDate()}`)
+  const legendItems = series.map(item => ({ ...item, value: totals[item.label] }))
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
   return (
@@ -134,7 +136,10 @@ export default function TotalRevenueChart() {
               animationEasing='cubic-bezier(0.85, 0, 0.15, 1)'
               enterTransition={enterTransition}
               margin={chartMargin}
-              yScaleDomainMax={totals[month]}
+              accessibility={{
+                names: { thisMonth: 'This month', lastMonth: 'Last month' },
+                formatValue: formatPeso
+              }}
             >
               <Grid horizontal />
               {series.map(({ key, color }) => (
@@ -142,6 +147,7 @@ export default function TotalRevenueChart() {
                   key={key}
                   dataKey={key}
                   stroke={color}
+                  strokeDasharray={key === 'lastMonth' ? '6 4' : undefined}
                   curve={curveNatural}
                   strokeWidth={2}
                   fadeEdges
@@ -149,8 +155,19 @@ export default function TotalRevenueChart() {
                 />
               ))}
               <YAxis orientation='left' formatValue={formatPeso} />
-              <XAxis />
-              <ChartTooltip />
+              <XAxis labels={chartData.map(row => String(row.date.getDate()))} />
+              <ChartTooltip
+                dateLabels={dayLabels}
+                content={({ point, index }) => (
+                  <TooltipContent
+                    title={dayLabels[index]}
+                    rows={series.map(({ key, label, color }) => {
+                      const value = point[key]
+                      return { color, label, value: typeof value === 'number' ? formatPeso(value) : 'No data' }
+                    })}
+                  />
+                )}
+              />
             </LineChart>
             <Legend
               items={legendItems}
