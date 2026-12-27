@@ -76,6 +76,7 @@ const series = [
 
 const enterTransition = { type: 'spring', duration: 1.1, bounce: 0.6 } as const
 const formatPeso = (value: number) => `₱${formatCount(value)}`
+const chartMargin = { top: 16, left: 64, right: 40 } as const
 
 export default function TotalRevenueChart() {
   const [month, setMonth] = useState<Month>('This month')
@@ -95,7 +96,10 @@ export default function TotalRevenueChart() {
           </h2>
         </CardHeader>
         <CardContent>
-          <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
+          <div
+            className='flex flex-wrap items-center justify-between gap-3'
+            style={{ paddingLeft: chartMargin.left, paddingRight: chartMargin.right }}
+          >
             <div className='flex flex-wrap items-baseline gap-2 tabular-nums' aria-live='polite'>
               <strong className='text-3xl font-semibold tracking-tight'>₱{formatCount(totals[month])}</strong>
               <span className='flex items-center gap-1.5 text-sm text-(--text-secondary)'>
@@ -108,7 +112,7 @@ export default function TotalRevenueChart() {
             <div
               role='group'
               aria-label='Revenue period'
-              className='bg-chart-segment-background grid grid-cols-2 rounded-full p-0.5'
+              className='bg-chart-segment-background relative z-10 ml-auto grid grid-cols-2 rounded-full p-0.5'
             >
               {months.map(value => (
                 <button
@@ -129,7 +133,7 @@ export default function TotalRevenueChart() {
               animationDuration={enterTransition.duration * 1000}
               animationEasing='cubic-bezier(0.85, 0, 0.15, 1)'
               enterTransition={enterTransition}
-              margin={{ left: 64 }}
+              margin={chartMargin}
               yScaleDomainMax={totals[month]}
             >
               <Grid horizontal />
