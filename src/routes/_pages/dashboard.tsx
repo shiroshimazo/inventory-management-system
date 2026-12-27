@@ -54,7 +54,7 @@ const statistics = withMockStatisticsHistory([
 
 function InventoryDashboard() {
   return (
-    <section aria-labelledby='inventory-dashboard-title' className='borderline min-w-0 space-y-6 p-4 sm:p-6'>
+    <section aria-labelledby='inventory-dashboard-title' className='borderline min-w-0 space-y-4 p-4 sm:p-6'>
       <header className='space-y-1'>
         <h1 id='inventory-dashboard-title' className='text-3xl font-semibold'>
           Inventory dashboard
@@ -64,7 +64,7 @@ function InventoryDashboard() {
         </p>
       </header>
       <StatisticsGrid label='Inventory statistics' statistics={statistics} className='sm:grid-cols-2 xl:grid-cols-5' />
-      <div className='grid items-stretch gap-6 xl:grid-cols-3'>
+      <div className='grid items-stretch gap-4 xl:grid-cols-3'>
         <LowStockAlerts products={inventoryProducts} />
         <div className='min-w-0 xl:col-span-2'>
           <StockMovementChart movements={stockMovements} dates={movementDates} />
