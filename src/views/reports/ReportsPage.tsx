@@ -13,6 +13,7 @@ import {
   getSalesSummary
 } from '@/views/reports/ReportsData'
 import ReportsSummary from '@/views/reports/ReportsSummary'
+import PopularProductChart from '@/views/reports/charts/PopularProductChart'
 import { StackedBars } from '@/views/reports/charts/StackedBars'
 import TotalRevenueChart from '@/views/reports/charts/TotalRevenueChart'
 
@@ -42,9 +43,10 @@ export default function ReportsPage() {
         poSpendCentavos={poSpendCentavos}
       />
 
-      <div className='grid gap-4 lg:grid-cols-[2fr_300px]'>
+      <div className='grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px] lg:grid-rows-[auto_1fr]'>
         <TotalRevenueChart />
         <StackedBars inventory={inventorySummary} productCount={categoryProducts.length} />
+        <PopularProductChart />
       </div>
     </section>
   )

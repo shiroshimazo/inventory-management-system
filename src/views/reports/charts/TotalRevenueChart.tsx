@@ -89,15 +89,15 @@ export default function TotalRevenueChart() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
   return (
-    <div className='dashboard-kpis min-w-0'>
-      <Card size='sm' className='borderline borderline-surface min-w-0 gap-0 py-0'>
-        <CardHeader className='grow py-2.5'>
+    <div className='dashboard-kpis min-w-0 lg:row-span-2'>
+      <Card size='sm' className='borderline borderline-surface h-full min-w-0 gap-0 py-0'>
+        <CardHeader className='py-2.5'>
           <h2 className='flex items-center gap-2 font-semibold wrap-anywhere'>
             <HugeiconsIcon icon={Money01Icon} className='size-4 shrink-0' aria-hidden='true' />
             Total Revenue
           </h2>
         </CardHeader>
-        <CardContent>
+        <CardContent className='flex grow flex-col'>
           <div
             className='mt-2 flex flex-wrap items-center justify-between gap-3'
             style={{ paddingLeft: chartMargin.left, paddingRight: chartMargin.right }}
@@ -131,6 +131,7 @@ export default function TotalRevenueChart() {
           </div>
           <ChartLegendHoverProvider hoveredIndex={hoveredIndex} onHoverChange={setHoveredIndex}>
             <LineChart
+              className='grow'
               data={chartData}
               animationDuration={enterTransition.duration * 1000}
               animationEasing='cubic-bezier(0.85, 0, 0.15, 1)'
