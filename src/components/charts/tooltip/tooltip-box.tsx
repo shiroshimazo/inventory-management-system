@@ -517,8 +517,7 @@ function readPanelBoxSize(
   return changed;
 }
 
-/** Panel position beside the cursor: flips left near the right edge and is
- * clamped vertically inside the container. */
+/** Keep the panel inside the chart even when neither side has enough room. */
 function resolveTooltipTarget({
   x,
   flipX = x,
@@ -539,9 +538,10 @@ function resolveTooltipTarget({
   containerHeight: number;
 }) {
   const flipped = flipX + width + offset > containerWidth;
+  const left = flipped ? x - offset - width : x + offset;
   return {
     flipped,
-    left: flipped ? x - offset - width : x + offset,
+    left: Math.max(0, Math.min(left, containerWidth - width)),
     top: Math.max(
       offset,
       Math.min(y - height / 2, containerHeight - height - offset)
