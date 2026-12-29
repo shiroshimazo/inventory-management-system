@@ -47,7 +47,6 @@ export type ReportFilters = { datePreset: ReportDatePreset; category: string }
 export type SalesSummary = {
   revenueCentavos: number
   orderCount: number
-  averageOrderCentavos: number
 }
 export type InventorySummary = {
   inventoryValueCentavos: number
@@ -133,12 +132,7 @@ export function getSalesSummary(sales: Sale[]): SalesSummary {
     (total, sale) => total + sale.lines.reduce((sum, line) => sum + getLineRevenueCentavos(line), 0),
     0
   )
-  const orderCount = sales.length
-  return {
-    revenueCentavos,
-    orderCount,
-    averageOrderCentavos: orderCount ? Math.round(revenueCentavos / orderCount) : 0
-  }
+  return { revenueCentavos, orderCount: sales.length }
 }
 
 export function getInventorySummary(products: FruitProduct[]): InventorySummary {

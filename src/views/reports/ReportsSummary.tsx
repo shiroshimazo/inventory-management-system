@@ -3,6 +3,7 @@ import { formatCentavos, formatCount } from '@/views/reports/ReportsFormat'
 import {
   Alert02Icon,
   ClipboardIcon,
+  Invoice01Icon,
   PackageIcon,
   ShoppingCart01Icon
 } from '@hugeicons/core-free-icons'
@@ -27,11 +28,11 @@ export default function ReportsSummary({
       formatValue: formatCentavos
     },
     {
-      icon: ClipboardIcon,
-      label: 'Average order value',
-      description: 'Filtered sales revenue divided by the number of sales.',
-      value: sales.averageOrderCentavos,
-      formatValue: formatCentavos
+      icon: Invoice01Icon,
+      label: 'Total Orders',
+      description: 'Sales orders in the selected period. Each order counts once.',
+      value: sales.orderCount,
+      formatValue: formatCount
     },
     {
       icon: PackageIcon,
